@@ -1,0 +1,6 @@
+[
+  { "id": "p1", "name": "Crimson Fuzz", "price": 189, "released": "2024-11-02", "isHot": true },
+  { "id": "p2", "name": "Night Delay", "price": 249, "released": "2023-06-14", "isHot": false },
+  { "id": "p3", "name": "Glass Reverb", "price": 329, "released": "2025-01-30", "isHot": true },
+  { "id": "p4", "name": "Mud Octaver", "price": 145, "released": "2022-03-08", "isHot": false }
+]

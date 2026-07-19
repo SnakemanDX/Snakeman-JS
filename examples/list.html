@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — list example</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 56rem; margin: 3rem auto 6rem; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 2.5rem 0 .75rem; }
+    p  { color: #4b5563; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .card {
+      padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+      display: grid; gap: .35rem;
+    }
+    .card h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .card .meta  { color: #6b7280; font-size: .85rem; }
+    .card .price { color: #f82929; font-weight: 600; font-family: ui-monospace, monospace; }
+    .card.is-featured { border-color: #f82929; background: #fef2f2; }
+    .card.is-draft { opacity: .55; }
+    .card.is-draft::after {
+      content: "DRAFT";
+      font-size: .65rem; letter-spacing: .1em; color: #9ca3af; font-weight: 700;
+    }
+    .empty, .loading, .err {
+      padding: 1.25rem; border-radius: 8px; text-align: center; font-size: .9rem;
+    }
+    .empty   { background: #f3f4f6; color: #6b7280; }
+    .loading { background: #eff6ff; color: #1e40af; }
+    .err     { background: #fef2f2; color: #991b1b; }
+
+    .controls { display: flex; gap: .5rem; margin-bottom: .75rem; }
+    .controls button {
+      padding: .35rem .75rem; border: 1px solid #d1d5db; background: white; border-radius: 6px;
+      font: inherit; font-size: .85rem; cursor: pointer;
+    }
+    .controls button:hover { background: #f3f4f6; }
+
+    .log {
+      margin-top: 1.5rem; padding: .75rem 1rem; background: #1f2937; color: #d1d5db;
+      font-family: ui-monospace, monospace; font-size: .8rem; border-radius: 6px;
+      white-space: pre-wrap; max-height: 14rem; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>supa-bind list</h1>
+  <p>
+    One module, three sources. Same <code>data-supa-text</code> /
+    <code>data-supa-attr</code> / <code>data-supa-class</code> markup binds
+    rows from a Supabase table, an edge function, or the Webflow CMS API
+    (via your proxy edge function that adds the API token server-side).
+  </p>
+  <p>
+    All three lists below render against mocked clients defined in this page —
+    no real Supabase or Webflow needed. Open the network tab to confirm
+    nothing leaves your browser.
+  </p>
+
+  <!-- ─────────────────── Source 1: edge function ─────────────────── -->
+  <h2>1. Edge function source</h2>
+  <p>
+    <code>data-supa-source="edge"</code> +
+    <code>data-supa-endpoint="dealers"</code>. Goes through the framework's
+    <code>apiGet</code>, hits <code>__CFG.apiBase + "/dealers"</code>.
+  </p>
+  <div class="controls">
+    <button onclick="SupaBind.list.reload(document.getElementById('list-edge'))">Reload</button>
+  </div>
+  <div id="list-edge"
+       data-supa-list
+       data-supa-source="edge"
+       data-supa-endpoint="dealers"
+       data-supa-limit="6">
+    <div class="grid">
+      <article class="card" data-supa-template
+               data-supa-class="is-featured:isPlatinum">
+        <h3 data-supa-text="name"></h3>
+        <span class="meta" data-supa-text="city"></span>
+        <span class="meta">Joined <time data-supa-text="created_at" data-supa-format="date:long"></time></span>
+      </article>
+    </div>
+    <div class="loading" data-supa-loading hidden>Loading dealers…</div>
+    <div class="empty"   data-supa-empty   hidden>No dealers found.</div>
+    <div class="err"     data-supa-error   hidden>Couldn't load. Try again?</div>
+  </div>
+
+  <!-- ─────────────────── Source 2: supabase-table ─────────────────── -->
+  <h2>2. Supabase table source</h2>
+  <p>
+    <code>data-supa-source="supabase-table"</code> +
+    <code>data-supa-table="products"</code>. Uses <code>window.supa</code>
+    directly. Custom formatter <code>price</code> formats cents → dollars
+    with the currency symbol.
+  </p>
+  <div class="controls">
+    <button onclick="SupaBind.list.reload(document.getElementById('list-supabase'))">Reload</button>
+  </div>
+  <div id="list-supabase"
+       data-supa-list
+       data-supa-source="supabase-table"
+       data-supa-table="products"
+       data-supa-order="price.desc"
+       data-supa-limit="8">
+    <div class="grid">
+      <article class="card" data-supa-template>
+        <h3 data-supa-text="name"></h3>
+        <span class="meta" data-supa-text="category"></span>
+        <span class="price" data-supa-text="price_cents" data-supa-format-fn="price"></span>
+      </article>
+    </div>
+    <div class="loading" data-supa-loading hidden>Loading products…</div>
+    <div class="empty"   data-supa-empty   hidden>No products.</div>
+    <div class="err"     data-supa-error   hidden>Couldn't load.</div>
+  </div>
+
+  <!-- ─────────────────── Source 3: webflow ─────────────────── -->
+  <h2>3. Webflow CMS source</h2>
+  <p>
+    <code>data-supa-source="webflow"</code> +
+    <code>data-supa-collection="abc123…"</code>. Goes through the proxy edge
+    function (<code>__CFG.webflowProxyEndpoint</code>). The Webflow response
+    shape (<code>{ items: [{ id, fieldData: {…}, isDraft }] }</code>) is
+    auto-flattened so <code>data-supa-text="title"</code> works the same way
+    it does for the other sources. Draft items get a <code>is-draft</code> class.
+  </p>
+  <div class="controls">
+    <button onclick="SupaBind.list.reload(document.getElementById('list-webflow'))">Reload</button>
+  </div>
+  <div id="list-webflow"
+       data-supa-list
+       data-supa-source="webflow"
+       data-supa-collection="6700000000abc123def456789"
+       data-supa-limit="6">
+    <div class="grid">
+      <article class="card" data-supa-template
+               data-supa-class="is-draft:isDraft">
+        <h3 data-supa-text="name"></h3>
+        <span class="meta" data-supa-text="author"></span>
+        <span class="meta">Updated <time data-supa-text="lastUpdated" data-supa-format="date:mm.dd.yy"></time></span>
+      </article>
+    </div>
+    <div class="loading" data-supa-loading hidden>Loading from Webflow…</div>
+    <div class="empty"   data-supa-empty   hidden>No items.</div>
+    <div class="err"     data-supa-error   hidden>Couldn't load.</div>
+  </div>
+
+  <!-- Live event log -->
+  <h2>Lifecycle events</h2>
+  <div class="log" id="log">Listening for supa-list:loading / loaded / error…</div>
+
+  <script>
+    // ─────────── Mock window.__CFG so apiGet has an apiBase ───────────
+    window.__CFG = {
+      supabaseUrl:     'https://demo.supabase.co',
+      supabaseAnonKey: 'demo-anon-key',
+      apiBase:         'https://demo.supabase.co/functions/v1',
+      webflowProxyEndpoint: 'webflow/cms',
+      debug: true,
+    };
+
+    // ─────────── Mock fetch so we don't actually call any network ───────────
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    const realFetch = window.fetch.bind(window);
+    window.fetch = async (url, init) => {
+      const u = String(url);
+      console.log('[mock fetch]', u);
+      await sleep(400 + Math.random() * 600); // simulate latency
+
+      if (u.includes('/functions/v1/dealers')) {
+        return jsonResponse({ rows: dealersFixture });
+      }
+      if (u.includes('/webflow/cms')) {
+        // Webflow API v2 response shape — supa-list will auto-flatten this.
+        return jsonResponse({
+          items: webflowItemsFixture,
+          pagination: { offset: 0, limit: 6, total: 6 },
+        });
+      }
+      return realFetch(url, init);
+    };
+
+    function jsonResponse(body) {
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    // ─────────── Mock window.supa for the supabase-table example ───────────
+    window.supa = {
+      from(table) {
+        return {
+          _opts: { table, where: [], order: null, limit: null },
+          select(_cols) { return this; },
+          eq(col, val) { this._opts.where.push([col, val]); return this; },
+          order(col, opts) { this._opts.order = { col, ascending: opts?.ascending !== false }; return this; },
+          limit(n) { this._opts.limit = n; return this; },
+          async then(resolve) {
+            await sleep(500);
+            let rows = (table === 'products' ? productsFixture : []).slice();
+            if (this._opts.order) {
+              const { col, ascending } = this._opts.order;
+              rows.sort((a, b) => ascending ? (a[col] > b[col] ? 1 : -1) : (a[col] < b[col] ? 1 : -1));
+            }
+            if (this._opts.limit) rows = rows.slice(0, this._opts.limit);
+            resolve({ data: rows, error: null });
+          },
+        };
+      },
+      auth: {
+        async getSession() { return { data: { session: null } }; },
+        async getUser()    { return { data: { user: null }, error: null }; },
+        onAuthStateChange() { return { data: { subscription: { unsubscribe(){} } } }; },
+      },
+    };
+
+    // ─────────── Custom formatter for the price column ───────────
+    window.SupaBind = window.SupaBind || {};
+    window.SupaBind.formatters = window.SupaBind.formatters || {};
+    window.SupaBind.formatters.price = (cents) => {
+      const n = parseFloat(cents);
+      if (isNaN(n)) return '';
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n / 100);
+    };
+
+    // ─────────── Lifecycle event log ───────────
+    const logEl = document.getElementById('log');
+    const stamp = () => new Date().toLocaleTimeString();
+    const logLine = (text) => { logEl.textContent += `\n[${stamp()}] ${text}`; };
+
+    document.addEventListener('supa-list:loading', e => {
+      logLine(`LOADING  ${e.detail.source.padEnd(15)} #${e.detail.el.id}`);
+    });
+    document.addEventListener('supa-list:loaded', e => {
+      logLine(`LOADED   ${e.detail.source.padEnd(15)} #${e.detail.el.id} (${e.detail.count} rows)`);
+    });
+    document.addEventListener('supa-list:error', e => {
+      logLine(`ERROR    ${e.detail.source.padEnd(15)} #${e.detail.el.id} — ${e.detail.error?.message || e.detail.error}`);
+    });
+
+    // ─────────── Fixtures ───────────
+    const dealersFixture = [
+      { id: '1', name: 'Pacific Door & Window',  city: 'Seattle, WA',     created_at: '2023-01-15', isPlatinum: true  },
+      { id: '2', name: 'Cascade Millworks',      city: 'Portland, OR',    created_at: '2024-06-08', isPlatinum: false },
+      { id: '3', name: 'Sierra Custom',          city: 'San Jose, CA',    created_at: '2022-11-22', isPlatinum: true  },
+      { id: '4', name: 'Sound View Glass',       city: 'Bellevue, WA',    created_at: '2025-03-04', isPlatinum: false },
+      { id: '5', name: 'Cordwood Architectural', city: 'Bend, OR',        created_at: '2024-09-30', isPlatinum: false },
+      { id: '6', name: 'Lakeside Closures',      city: 'San Diego, CA',   created_at: '2023-08-12', isPlatinum: true  },
+    ];
+
+    const productsFixture = [
+      { id: 1, name: 'Pico Cabinet 36"',     category: 'Cabinets',  price_cents: 89900 },
+      { id: 2, name: 'Pico Cabinet 24"',     category: 'Cabinets',  price_cents: 64900 },
+      { id: 3, name: 'Vista Slider 8\'',     category: 'Doors',     price_cents: 249900 },
+      { id: 4, name: 'Vista Slider 6\'',     category: 'Doors',     price_cents: 189900 },
+      { id: 5, name: 'Pivot Door — Walnut',  category: 'Doors',     price_cents: 449000 },
+      { id: 6, name: 'Half-Round Window',    category: 'Windows',   price_cents: 129500 },
+      { id: 7, name: 'Awning Window 30x18',  category: 'Windows',   price_cents: 79900 },
+      { id: 8, name: 'Casement Window 24x36',category: 'Windows',   price_cents: 99900 },
+    ];
+
+    const webflowItemsFixture = [
+      {
+        id: '660abc111',
+        isDraft: false,
+        isArchived: false,
+        createdOn:   '2025-02-14T10:00:00Z',
+        lastUpdated: '2025-04-10T14:32:00Z',
+        fieldData: { name: 'Designing for Coastal Glare', author: 'Mara K.', slug: 'coastal-glare' },
+      },
+      {
+        id: '660abc222',
+        isDraft: true,
+        isArchived: false,
+        createdOn:   '2025-04-15T09:00:00Z',
+        lastUpdated: '2025-04-16T11:18:00Z',
+        fieldData: { name: 'Spring 2026 Hardware Trends', author: 'Tomás L.', slug: 'spring-2026-hardware' },
+      },
+      {
+        id: '660abc333',
+        isDraft: false,
+        isArchived: false,
+        createdOn:   '2024-11-02T08:30:00Z',
+        lastUpdated: '2025-03-20T16:00:00Z',
+        fieldData: { name: 'Dealer Spotlight: Cascade Millworks', author: 'AGM Team', slug: 'spotlight-cascade' },
+      },
+      {
+        id: '660abc444',
+        isDraft: false,
+        isArchived: false,
+        createdOn:   '2024-08-19T12:00:00Z',
+        lastUpdated: '2025-01-12T10:45:00Z',
+        fieldData: { name: 'How to Spec a Pivot Door', author: 'Engineering', slug: 'spec-pivot-door' },
+      },
+    ];
+  </script>
+
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

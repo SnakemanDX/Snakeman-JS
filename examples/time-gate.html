@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — time gate example</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    p  { color: #4b5563; }
+    form { display: grid; gap: 1rem; padding: 1.5rem; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; margin-top: 1rem; }
+    label { display: grid; gap: .25rem; font-weight: 500; }
+    input, textarea { padding: .5rem .75rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { background: #f82929; color: white; border: 0; padding: .6rem 1rem; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #c41e1e; }
+    .visually-hidden {
+      position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;
+    }
+    .log {
+      margin-top: 1rem; padding: .75rem 1rem; background: #1f2937; color: #d1d5db;
+      font-family: ui-monospace, monospace; font-size: .85rem; border-radius: 6px;
+      white-space: pre-wrap; min-height: 4rem;
+    }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <h1>supa-bind time gate</h1>
+  <p>
+    Two cheap bot-protection signals: a minimum time-to-submit
+    (<code>data-supa-time-gate="2000"</code>) and an invisible honeypot field that
+    bots will fill but humans won't see. Both block submission and fire a
+    <code>supa:gate-blocked</code> event with the reason.
+  </p>
+  <p>
+    Try: submit immediately (under 2s) → blocked. Wait 2s and submit → goes
+    through. Open devtools, type a value into the honeypot field
+    (<code>document.querySelector('[name=website]').value = 'spam'</code>),
+    submit → blocked.
+  </p>
+
+  <form data-supa-time-gate="2000">
+    <label>
+      Email
+      <input name="email" type="email" required>
+    </label>
+    <label>
+      Message
+      <textarea name="message" rows="4" required></textarea>
+    </label>
+
+    <!-- Honeypot — visually hidden, semantically present. Bots fill these. -->
+    <label class="visually-hidden" aria-hidden="true">
+      Website (leave blank)
+      <input type="text" name="website" tabindex="-1" autocomplete="off" data-honeypot>
+    </label>
+
+    <button>Send</button>
+  </form>
+
+  <div class="log" id="log">Watching for submit / supa:gate-blocked events…</div>
+
+  <script>
+    const log = document.getElementById('log');
+    const stamp = () => new Date().toLocaleTimeString();
+
+    document.addEventListener('supa:gate-blocked', (e) => {
+      log.textContent += `\n[${stamp()}] BLOCKED — ${JSON.stringify(e.detail)}`;
+    });
+
+    document.querySelector('form').addEventListener('submit', (e) => {
+      // The gate may have already prevented; if not, prevent here so the demo
+      // doesn't reload the page.
+      e.preventDefault();
+      log.textContent += `\n[${stamp()}] SUBMIT passed — would POST now`;
+    });
+  </script>
+
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

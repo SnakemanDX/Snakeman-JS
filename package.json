@@ -1,0 +1,30 @@
+{
+  "name": "snakeman-ux",
+  "version": "0.6.0",
+  "description": "Snakeman-UX (SDX) — attribute-driven UX library for Webflow and no-code sites. Finsweet-shape API with a component lane, a zero-backend list engine, and an optional Supabase lane (supa-bind). One IIFE sitewide or named ESM exports per page.",
+  "type": "module",
+  "main": "dist/snakeman-ux.esm.js",
+  "browser": "dist/snakeman-ux.iife.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/snakeman-ux.esm.js",
+      "browser": "./dist/snakeman-ux.iife.min.js"
+    },
+    "./iife": "./dist/snakeman-ux.iife.min.js",
+    "./esm": "./dist/snakeman-ux.esm.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "dev": "node esbuild.config.js --watch",
+    "sync:mtek": "node -e \"const fs=require('fs');fs.mkdirSync('../M-Tek Framework/vendor',{recursive:true});for(const f of ['snakeman-ux.iife.min.js','snakeman-ux.iife.min.js.map'])fs.copyFileSync('dist/'+f,'../M-Tek Framework/vendor/'+f);console.log('synced to M-Tek vendor/')\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "license": "MIT"
+}

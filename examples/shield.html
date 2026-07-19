@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — shield + form + attribution composition</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 56rem; margin: 3rem auto 6rem; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 2.5rem 0 .75rem; }
+    p  { color: #4b5563; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+    form { display: grid; gap: 1rem; padding: 1.5rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; }
+    label { display: grid; gap: .25rem; font-weight: 500; font-size: .9rem; }
+    input, textarea { padding: .5rem .75rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px; }
+    input:focus, textarea:focus { outline: 2px solid #f82929; outline-offset: 1px; border-color: #f82929; }
+    [data-error-for] { color: #dc2626; font-size: .8rem; min-height: 1rem; }
+    [aria-invalid="true"] { border-color: #dc2626; }
+    button { background: #f82929; color: white; border: 0; padding: .6rem 1rem; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover:not(:disabled) { background: #c41e1e; }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .controls {
+      display: flex; gap: .5rem; flex-wrap: wrap; padding: 1rem;
+      background: #fef3c7; border: 1px solid #fde68a; border-radius: 8px; margin-bottom: 1.5rem;
+    }
+    .controls strong { margin-right: .5rem; }
+    .controls button {
+      padding: .35rem .8rem; background: white; color: #1a1a1a;
+      border: 1px solid #d1d5db; font-size: .85rem; font-weight: 400;
+    }
+    .controls button:hover { background: #f3f4f6; }
+
+    .log {
+      margin-top: 1.5rem; padding: .75rem 1rem; background: #1f2937; color: #d1d5db;
+      font-family: ui-monospace, monospace; font-size: .8rem; border-radius: 6px;
+      white-space: pre-wrap; max-height: 18rem; overflow-y: auto;
+    }
+    .log .blocked  { color: #fca5a5; }
+    .log .passed   { color: #86efac; }
+    .log .submit   { color: #fef08a; }
+    .log .attr     { color: #93c5fd; }
+
+    .w-form-done { padding: 1rem; background: #ecfdf5; color: #065f46; border-radius: 6px; text-align: center; display: none; }
+    .checkbox-row { display: flex; align-items: center; gap: .5rem; font-weight: normal; }
+  </style>
+</head>
+<body>
+  <h1>supa-bind shield + form + attribution</h1>
+  <p>
+    One form, three modules composed automatically. <code>supa-shield</code> gates submission
+    behind honeypot + time-gate + interaction fingerprint + server preflight.
+    <code>supa-attribution</code> captures UTMs and merges them into the preflight payload.
+    <code>supa-form</code> submits via the edge mock once the shield passes.
+  </p>
+
+  <div class="controls">
+    <strong>Try:</strong>
+    <button onclick="document.querySelector('form').requestSubmit()">Submit immediately (blocks: too_fast)</button>
+    <button onclick="fillHoneypot()">Fill honeypot then submit (blocks: honeypot)</button>
+    <button onclick="addAttribution()">Set fake UTMs in URL</button>
+    <button onclick="clearAttribution()">Clear attribution storage</button>
+    <button onclick="window.SupaBind.attribution.debug()">Debug attribution → console</button>
+  </div>
+
+  <div class="w-form">
+    <form id="contact-form"
+          data-supa-form
+          data-supa-source="edge"
+          data-supa-endpoint="contact"
+          data-supa-validate
+          data-supa-shield
+          data-supa-shield-min-ms="3000"
+          data-supa-shield-min-interactions="2"
+          data-supa-shield-preflight="https://demo.supabase.co/functions/v1/preflight"
+          data-supa-shield-token-field="ursa_token"
+          data-supa-attach-attribution
+          data-supa-success-action="hide:#contact-form,show:.w-form-done">
+      <label>
+        Name
+        <input name="name" required>
+        <span data-error-for="name"></span>
+      </label>
+      <label>
+        Email
+        <input name="email" type="email" required>
+        <span data-error-for="email"></span>
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="3" required minlength="10" placeholder="Type something — interaction count needs to clear 2"></textarea>
+        <span data-error-for="message"></span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="newsletter">
+        Subscribe to the newsletter
+      </label>
+      <button type="submit" data-supa-submit-text="Sending…">Send message</button>
+    </form>
+    <div class="w-form-done">Thanks! We'll be in touch.</div>
+  </div>
+
+  <h2>Live event log</h2>
+  <div class="log" id="log">Ready. Watching for shield + form + attribution events…</div>
+
+  <script>
+    // ─── __CFG ───
+    window.__CFG = {
+      supabaseUrl:     'https://demo.supabase.co',
+      supabaseAnonKey: 'demo',
+      apiBase:         'https://demo.supabase.co/functions/v1',
+      debug: true,
+    };
+
+    // ─── Mocked fetch: preflight + contact endpoints ───
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const realFetch = window.fetch.bind(window);
+    window.fetch = async (url, init) => {
+      const u = String(url);
+      const method = (init?.method || 'GET').toUpperCase();
+      const body = init?.body ? JSON.parse(init.body) : null;
+
+      // Mock the preflight endpoint
+      if (u.includes('/functions/v1/preflight')) {
+        await sleep(300);
+        log('attr', `PREFLIGHT received attribution: ${JSON.stringify(body?.attribution || {}, null, 2).slice(0, 400)}`);
+        // Simulate scoring: reject if message looks like SEO spam
+        const message = (body?.form_data?.message || '').toLowerCase();
+        const seoHits = ['seo','traffic','backlink','ranking','digital marketing'].filter(w => message.includes(w)).length;
+        if (seoHits >= 2) return jsonResponse({ ok: false, reason: 'spam_content', score: 80 });
+        // Otherwise issue a fake signed token
+        return jsonResponse({ ok: true, token: 'fake.preflight.token.' + Date.now().toString(36) });
+      }
+
+      // Mock the contact endpoint
+      if (u.includes('/functions/v1/contact')) {
+        await sleep(400);
+        log('submit', `CONTACT received payload:\n${JSON.stringify(body, null, 2)}`);
+        return jsonResponse({ ok: true, id: 'msg-' + Date.now() });
+      }
+
+      console.warn('[mock fetch] unmatched:', method, u);
+      return jsonResponse({ error: 'no mock' }, 404);
+    };
+    function jsonResponse(b, status = 200) {
+      return new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } });
+    }
+
+    // ─── Logging ───
+    const logEl = document.getElementById('log');
+    const stamp = () => new Date().toLocaleTimeString();
+    function log(kind, msg) {
+      const span = document.createElement('span');
+      span.className = kind || '';
+      span.textContent = `\n[${stamp()}] ${msg}`;
+      logEl.appendChild(span);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    document.addEventListener('supa:gate-blocked', e => {
+      log('blocked', `BLOCKED reason=${e.detail.reason} signals=${JSON.stringify(e.detail.signals)}`);
+    });
+    document.addEventListener('supa-shield:passed', e => {
+      log('passed', `SHIELD PASSED token=${e.detail.token?.slice(0, 24) || 'no-token'}…`);
+    });
+    document.addEventListener('supa-form:submitting', e => {
+      log('submit', `FORM SUBMITTING source=${e.detail.source}`);
+    });
+    document.addEventListener('supa-form:success', e => {
+      log('submit', `FORM SUCCESS response=${JSON.stringify(e.detail.response).slice(0, 80)}…`);
+    });
+    document.addEventListener('supa-form:error', e => {
+      log('blocked', `FORM ERROR ${e.detail.error?.message || e.detail.error}`);
+    });
+
+    // ─── Demo helpers ───
+    function fillHoneypot() {
+      const hp = document.querySelector('[data-supa-honeypot] input');
+      if (hp) {
+        hp.value = 'spam-bot-was-here.com';
+        log('blocked', 'HONEYPOT filled programmatically');
+        document.querySelector('form').requestSubmit();
+      }
+    }
+    function addAttribution() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('utm_source', 'demo');
+      url.searchParams.set('utm_medium', 'docs');
+      url.searchParams.set('utm_campaign', 'shield-example');
+      url.searchParams.set('gclid', 'fake-google-click-id-123');
+      window.history.replaceState({}, '', url);
+      window.SupaBind.attribution.refresh();
+      log('attr', 'Set fake UTMs and refreshed attribution. Submit form to see it merged.');
+    }
+    function clearAttribution() {
+      window.SupaBind.attribution.clear();
+      log('attr', 'Cleared attribution cookies + sessionStorage');
+    }
+  </script>
+
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+/* ============================================
+   M-TEK FRAMEWORK - Base Styles
+   Fluid, modern CSS framework for Webflow.
+
+   Tokens (color, spacing, radius, typography scale) live in
+   mtek-tokens.css and are imported below — that file is also the
+   "components-only" install entry point.
+
+   This file adds the M-Tek typography opinions (heading/prose styles,
+   dark theme, ::selection) and layout primitives (.container, .section,
+   .stack, .flex-row, .grid-*, etc.).
+   ============================================ */
+
+@import url("./mtek-tokens.css");
+
+:root {
+  /* ===== M-TEK-SPECIFIC TOKENS (not part of the components-only SKU) ===== */
+
+  /* Container sizes */
+  --container-xs: 42rem; /* ~65ch – comfy reading column */
+  --container-sm: 60rem; /* blog layouts, docs */
+  --container-md: 80rem; /* standard marketing pages */
+  --container-lg: 100rem; /* dashboards */
+  --container-xl: 120rem; /* hero bleed but still boxed */
+
+  /* Gutters & safe areas */
+  --gutter-x: clamp(1rem, 4vw, 2rem);
+  --safe-left: calc(env(safe-area-inset-left, 0px) + var(--gutter-x));
+  --safe-right: calc(env(safe-area-inset-right, 0px) + var(--gutter-x));
+
+  /* Letter spacing */
+  --ls-tight: -0.015em; /* big display */
+  --ls-body: 0em;
+  --ls-loose: 0.05em; /* uppercase buttons */
+
+  /* Section spacing */
+  --section-y-sm: var(--step-3);
+  --section-y-md: var(--step-4);
+  --section-y-lg: var(--step-5);
+}
+
+/* ===== BASE TYPOGRAPHY ===== */
+html {
+  line-height: 1.5; /* unitless, used as base for vertical rhythm */
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-regular);
+  letter-spacing: var(--ls-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Text Selection */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* ===== HEADINGS ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: var(--ls-tight);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-tight);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-tight);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h4 {
+  font-size: var(--fs-h4);
+  letter-spacing: var(--ls-body);
+  line-height: 1.3;
+}
+
+h5 {
+  font-size: var(--fs-h5);
+  letter-spacing: var(--ls-body);
+  line-height: 1.35;
+}
+
+h6 {
+  font-size: var(--fs-h6);
+  letter-spacing: var(--ls-loose);
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-soft);
+}
+
+/* ===== PROSE ===== */
+p,
+ul,
+ol,
+blockquote {
+  /* margin-block: 0 1lh; converted to em for Webflow compatibility */
+  margin-block: 0 1.5em; /* 1lh × 1.5 (inherited line-height) */
+  text-wrap: pretty;
+}
+
+small,
+figcaption {
+  font-size: var(--fs-tiny);
+  /* margin-block: 0 .75lh; converted to em for Webflow compatibility */
+  margin-block: 0 1.125em; /* 0.75lh × 1.5 (inherited line-height) */
+}
+
+/* ===== CONTAINERS =====
+   Containers are bare max-width wrappers. Horizontal padding belongs to the
+   parent section (.section, .chapter, .nav, .page-head, etc.) so .container
+   stays box-sizing-agnostic and renders identically in Webflow's border-box
+   reset and a hand-rolled site's content-box default. */
+.container {
+  margin-inline: auto;
+  max-width: var(--container-md);
+}
+
+.container[data-size="xs"] {
+  max-width: var(--container-xs);
+}
+.container[data-size="sm"] {
+  max-width: var(--container-sm);
+}
+.container[data-size="lg"] {
+  max-width: var(--container-lg);
+}
+.container[data-size="xl"] {
+  max-width: var(--container-xl);
+}
+
+/* Container class variants for convenience */
+.container-narrow {
+  margin-inline: auto;
+  max-width: var(--container-xs);
+}
+
+.container-wide {
+  margin-inline: auto;
+  max-width: var(--container-lg);
+}
+
+/* ===== BLEED PATTERN ===== */
+.bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-inline-start: -50vw;
+  margin-inline-end: -50vw;
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding-block: var(--section-y-md);
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+
+.section-y-sm {
+  padding-block: var(--section-y-sm);
+}
+.section-y-lg {
+  padding-block: var(--section-y-lg);
+}
+.section-y-none {
+  padding-block: 0;
+}
+
+/* ===== STACK UTILITIES ===== */
+.stack,
+.stack-xs,
+.stack-sm,
+.stack-md,
+.stack-lg,
+.stack-xl {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack,
+.stack-md {
+  gap: var(--step-3);
+}
+.stack-xs {
+  gap: var(--step-1);
+}
+.stack-sm {
+  gap: var(--step-2);
+}
+.stack-lg {
+  gap: var(--step-4);
+}
+.stack-xl {
+  gap: var(--step-5);
+}
+
+/* ===== INLINE STACK ===== */
+.inline-sm,
+.inline-md,
+.inline-lg,
+.inline-xl,
+.inline-2x {
+  display: inline-flex;
+  align-items: center;
+}
+
+.inline-sm {
+  gap: var(--step-1);
+}
+.inline-md {
+  gap: var(--step-2);
+}
+.inline-lg {
+  gap: var(--step-3);
+}
+.inline-xl {
+  gap: var(--step-4);
+}
+.inline-2x {
+  gap: var(--step-5);
+}
+
+/* ===== FLEX UTILITIES ===== */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+
+/* ===== GAP UTILITIES ===== */
+.gap-xs {
+  gap: var(--step-1);
+}
+.gap-sm {
+  gap: var(--step-2);
+}
+.gap-md {
+  gap: var(--step-3);
+}
+.gap-lg {
+  gap: var(--step-4);
+}
+.gap-xl {
+  gap: var(--step-5);
+}
+
+/* ===== GRID ===== */
+.grid,
+.grid-2,
+.grid-3,
+.grid-4,
+.grid-auto {
+  display: grid;
+  gap: var(--step-3);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-auto {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+/* ===== MARGIN UTILITIES ===== */
+.mt-xs {
+  margin-top: var(--step-1);
+}
+.mt-sm {
+  margin-top: var(--step-2);
+}
+.mt-md {
+  margin-top: var(--step-3);
+}
+.mt-lg {
+  margin-top: var(--step-4);
+}
+.mt-xl {
+  margin-top: var(--step-5);
+}
+
+.mb-xs {
+  margin-bottom: var(--step-1);
+}
+.mb-sm {
+  margin-bottom: var(--step-2);
+}
+.mb-md {
+  margin-bottom: var(--step-3);
+}
+.mb-lg {
+  margin-bottom: var(--step-4);
+}
+.mb-xl {
+  margin-bottom: var(--step-5);
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+/* Tablet ≥48rem */
+@media (min-width: 48rem) {
+  :root {
+    --gutter-x: clamp(2rem, 6vw, 3rem);
+  }
+}
+
+/* Desktop ≥64rem */
+@media (min-width: 64rem) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+
+/* Ultra ≥96rem */
+@media (min-width: 96rem) {
+  .page {
+    max-width: none;
+  }
+
+  .grid-main {
+    column-gap: var(--step-5);
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+/* Focus States — only visible focus, no mouse halos */
+:focus-visible {
+  outline: 0.125rem solid var(--color-accent);
+  outline-offset: 0.125rem;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== TEXT WRAP FALLBACKS ===== */
+@supports not (text-wrap: balance) {
+  h1,
+  h2,
+  h3 {
+    text-wrap: wrap;
+  }
+}
+
+@supports not (text-wrap: pretty) {
+  p,
+  li,
+  blockquote {
+    text-wrap: wrap;
+  }
+}

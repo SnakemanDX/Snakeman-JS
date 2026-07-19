@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 3 — component lane self-test</title>
+<link rel="stylesheet" href="./vendor/base-style.css">
+<link rel="stylesheet" href="./vendor/components.css">
+<script>
+  window.__CFG = { debug: true };
+</script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+<style>
+  body { padding: 2rem; }
+  main { max-width: 900px; margin-inline: auto; display: grid; gap: 1.5rem; }
+  section.demo { border: 1px solid var(--color-border, #26262c); border-radius: 10px; padding: 1.25rem; }
+  .mono { font: .78rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-all;
+          background: rgba(0,0,0,.35); border-radius: 6px; padding: .75rem 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Component lane self-test</h1>
+  <p>This page drives every Phase 3 module programmatically and reflects the results below. It runs on the real M-Tek CSS.</p>
+
+  <section class="demo">
+    <button class="btn" data-modal-open="demo-modal" id="t-modal-open">Open modal</button>
+    <dialog class="modal" data-modal="demo-modal">
+      <div class="modal__body">A modal. <button class="btn" data-modal-close>Close</button></div>
+    </dialog>
+
+    <button class="btn" data-toast="Toast fired!" data-toast-variant="success" id="t-toast">Toast</button>
+    <button class="btn" data-copy="hello world" data-copy-feedback="Copied!" id="t-copy">Copy</button>
+
+    <div class="popover">
+      <button class="btn" data-popover-trigger="demo-pop" id="t-pop">Menu</button>
+      <div class="popover__panel" data-popover-panel data-placement="bottom-start">
+        <button class="popover__item">Item one</button>
+      </div>
+    </div>
+
+    <button class="btn" data-drawer-toggle="demo-drawer" id="t-drawer">Drawer</button>
+    <nav class="nav__drawer" data-drawer="demo-drawer"><a href="#">Link</a></nav>
+  </section>
+
+  <section class="demo">
+    <div class="tabs" data-tabs data-tabs-sync="demo-tab" id="t-tabs">
+      <div class="tabs__list">
+        <button class="tabs__tab is-active" data-tab-target="alpha">Alpha</button>
+        <button class="tabs__tab" data-tab-target="beta" id="t-tab-beta">Beta</button>
+      </div>
+      <div class="tabs__panel" data-tab-panel="alpha">Panel alpha</div>
+      <div class="tabs__panel" data-tab-panel="beta">Panel beta</div>
+    </div>
+
+    <div data-tabs-sync="work-tab" id="t-work-tabs">
+      <button data-tab-id="one" data-tab-panel="#wt-one" class="btn">One</button>
+      <button data-tab-id="two" data-tab-panel="#wt-two" class="btn" id="t-work-tab-two">Two</button>
+    </div>
+    <div id="wt-one">Work panel one</div>
+    <div id="wt-two" hidden>Work panel two</div>
+
+    <div class="accordion" data-accordion="single" id="t-accordion">
+      <details class="accordion__item" open>
+        <summary class="accordion__header">First</summary>
+        <div class="accordion__panel"><div class="accordion__panel-inner">Body 1</div></div>
+      </details>
+      <details class="accordion__item" id="t-acc-2">
+        <summary class="accordion__header">Second</summary>
+        <div class="accordion__panel"><div class="accordion__panel-inner">Body 2</div></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="cmdk" data-cmdk="demo-cmdk">
+      <input data-cmdk-input placeholder="Search…">
+      <div data-cmdk-group>
+        <button class="cmdk__item" data-cmdk-item data-cmdk-value="settings">Settings</button>
+        <button class="cmdk__item" data-cmdk-item data-cmdk-value="profile">Profile</button>
+      </div>
+      <div data-cmdk-empty hidden>No results.</div>
+    </div>
+
+    <div class="combobox" data-combobox id="t-combobox">
+      <input class="combobox__input" placeholder="Fruit…">
+      <div class="combobox__list" hidden>
+        <button class="combobox__option" data-value="apple">Apple</button>
+        <button class="combobox__option" data-value="banana">Banana</button>
+        <button class="combobox__option" data-value="cherry">Cherry</button>
+      </div>
+      <div class="combobox__empty" hidden>No matches.</div>
+    </div>
+
+    <div class="number-input" id="t-stepper">
+      <button data-number-step="-1" aria-label="Decrease">−</button>
+      <input class="number-input__input" type="number" min="0" max="5" step="1">
+      <button data-number-step="1" aria-label="Increase">+</button>
+    </div>
+
+    <div class="otp" data-otp id="t-otp">
+      <input class="otp__digit" maxlength="1"><input class="otp__digit" maxlength="1"><input class="otp__digit" maxlength="1">
+    </div>
+
+    <label class="range" data-bubble id="t-range">
+      <input type="range" class="range__input" min="0" max="100">
+      <output class="range__value"></output>
+    </label>
+
+    <label class="dropzone" id="t-dropzone"><input type="file" hidden>Drop files</label>
+
+    <input data-date-picker data-date-format="iso" id="t-date">
+
+    <div class="carousel" data-carousel id="t-carousel">
+      <div class="carousel__track">
+        <div class="carousel__slide">1</div><div class="carousel__slide">2</div><div class="carousel__slide">3</div>
+      </div>
+      <button data-carousel-prev>‹</button><button data-carousel-next>›</button>
+      <div data-carousel-dots></div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2>Results</h2>
+    <div class="mono" id="results">running…</div>
+  </section>
+</main>
+
+<script>
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const R = {};
+
+  async function run() {
+    const $ = (s) => document.querySelector(s);
+
+    // MTek alias owned by the bundle
+    R.mtekAlias = !!(window.MTek && window.MTek.__sdx && typeof window.MTek.toast === 'function');
+    R.sdxToastApi = typeof window.SDX?.toast === 'function';
+
+    // Modal: open via trigger, assert, close via Escape
+    $('#t-modal-open').click();
+    await sleep(100);
+    const modal = $('[data-modal="demo-modal"]');
+    R.modalOpens = modal.hasAttribute('open');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await sleep(450);
+    R.modalEscCloses = !modal.hasAttribute('open');
+
+    // Toast trigger
+    $('#t-toast').click();
+    await sleep(50);
+    R.toastShows = !!document.querySelector('.toast-stack .toast .toast__body');
+
+    // Copy — stub the clipboard write (headless never resolves the permission
+    // prompt) so the test exercises our success path deterministically.
+    if (navigator.clipboard) {
+      try { navigator.clipboard.writeText = () => Promise.resolve(); } catch (_) {}
+    }
+    $('#t-copy').click();
+    await sleep(150);
+    R.copyWired = $('#t-copy').getAttribute('data-copy-state') === 'success'
+      && $('#t-copy').textContent === 'Copied!';
+
+    // Popover: toggle open, outside click closes
+    $('#t-pop').click();
+    await sleep(50);
+    const pop = $('#t-pop').closest('.popover');
+    R.popoverOpens = pop.classList.contains('is-open')
+      && $('#t-pop').getAttribute('aria-expanded') === 'true';
+    document.body.click();
+    await sleep(50);
+    R.popoverOutsideCloses = !pop.classList.contains('is-open');
+
+    // Drawer
+    $('#t-drawer').click();
+    await sleep(50);
+    R.drawerOpens = $('[data-drawer="demo-drawer"]').classList.contains('is-open');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await sleep(50);
+    R.drawerEscCloses = !$('[data-drawer="demo-drawer"]').classList.contains('is-open');
+
+    // Tabs (M-Tek dialect): roles + switch + URL sync
+    R.tabsRoles = !!document.querySelector('#t-tabs [role="tab"]')
+      && !!document.querySelector('#t-tabs [role="tabpanel"]');
+    $('#t-tab-beta').click();
+    await sleep(50);
+    R.tabsSwitch = $('#t-tab-beta').classList.contains('is-active')
+      && $('#t-tabs [data-tab-panel="beta"]').classList.contains('is-active')
+      && new URL(location.href).searchParams.get('demo-tab') === 'beta';
+
+    // Tabs (work dialect)
+    $('#t-work-tab-two').click();
+    await sleep(50);
+    R.workTabsSwitch = !$('#wt-two').hidden && $('#wt-one').hidden
+      && new URL(location.href).searchParams.get('work-tab') === 'two';
+
+    // Accordion single mode
+    const acc2 = $('#t-acc-2');
+    acc2.open = true;
+    await sleep(50);
+    R.accordionSingle = acc2.open && !$('#t-accordion details:first-of-type').open;
+
+    // Cmdk: open via API, filter, Escape close
+    window.SDX.openCmdk($('[data-cmdk="demo-cmdk"]'));
+    await sleep(80);
+    const cmdk = $('[data-cmdk="demo-cmdk"]');
+    R.cmdkOpens = cmdk.classList.contains('is-open');
+    const cmdkInput = cmdk.querySelector('[data-cmdk-input]');
+    cmdkInput.value = 'sett';
+    cmdkInput.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(50);
+    R.cmdkFilters = cmdk.querySelector('[data-cmdk-value="profile"]').hidden === true
+      && cmdk.querySelector('[data-cmdk-value="settings"]').hidden === false;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await sleep(50);
+    R.cmdkEscCloses = !cmdk.classList.contains('is-open');
+
+    // Combobox: filter + select
+    const cbInput = $('#t-combobox .combobox__input');
+    cbInput.dispatchEvent(new Event('focus'));
+    cbInput.value = 'ban';
+    cbInput.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(50);
+    const banana = $('#t-combobox [data-value="banana"]');
+    R.comboboxFilters = !banana.hidden && $('#t-combobox [data-value="cherry"]').hidden;
+    banana.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    await sleep(50);
+    R.comboboxSelects = cbInput.value === 'Banana' && cbInput.getAttribute('data-value') === 'banana';
+
+    // Stepper
+    const stepPlus = $('#t-stepper [data-number-step="1"]');
+    stepPlus.click(); stepPlus.click();
+    R.stepperSteps = $('#t-stepper input').value === '2';
+
+    // OTP
+    let otpValue = null;
+    $('#t-otp').addEventListener('otp:complete', (e) => { otpValue = e.detail.value; });
+    const otpDigits = document.querySelectorAll('#t-otp .otp__digit');
+    otpDigits.forEach((d, i) => {
+      d.value = String(i + 1);
+      d.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await sleep(50);
+    R.otpCompletes = otpValue === '123';
+
+    // Range
+    const rangeInput = $('#t-range .range__input');
+    rangeInput.value = '75';
+    rangeInput.dispatchEvent(new Event('input', { bubbles: true }));
+    R.rangeProgress = rangeInput.style.getPropertyValue('--range-progress') === '75%'
+      && $('#t-range .range__value').textContent === '75';
+
+    // Dropzone dragover class
+    const zone = $('#t-dropzone');
+    zone.dispatchEvent(new Event('dragenter', { bubbles: true, cancelable: true }));
+    R.dropzoneDragClass = zone.classList.contains('is-dragover');
+    zone.dispatchEvent(new Event('dragleave', { bubbles: true }));
+
+    // Date picker: open on click, pick today, ISO value written
+    let dateEvent = null;
+    $('#t-date').addEventListener('date:change', (e) => { dateEvent = e.detail; });
+    $('#t-date').click();
+    await sleep(100);
+    const dp = document.querySelector('.date-picker.is-open');
+    R.datePickerOpens = !!dp;
+    if (dp) {
+      dp.querySelector('.date-picker__cell.is-today').click();
+      await sleep(80);
+      R.datePickerSelects = /^\d{4}-\d{2}-\d{2}$/.test($('#t-date').value)
+        && dateEvent && dateEvent.value === $('#t-date').value;
+    }
+
+    // Carousel: dots generated, prev disabled at start (no loop)
+    R.carouselDots = document.querySelectorAll('#t-carousel .carousel__dot').length === 3;
+    R.carouselPrevDisabled = $('#t-carousel [data-carousel-prev]').disabled === true;
+
+    // Reflect
+    const passed = Object.values(R).filter(Boolean).length;
+    const total = Object.keys(R).length;
+    R._summary = `${passed}/${total} checks passed`;
+    document.getElementById('results').textContent = JSON.stringify(R, null, 2);
+
+    const dump = document.createElement('script');
+    dump.id = 'verify-dump';
+    dump.type = 'application/json';
+    dump.textContent = JSON.stringify(R);
+    document.body.appendChild(dump);
+  }
+
+  window.addEventListener('load', () => setTimeout(run, 300));
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — form example</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 56rem; margin: 3rem auto 6rem; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 2.5rem 0 .75rem; }
+    p  { color: #4b5563; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+
+    form {
+      display: grid; gap: 1rem; padding: 1.5rem; background: #f9fafb;
+      border: 1px solid #e5e7eb; border-radius: 8px;
+    }
+    label { display: grid; gap: .25rem; font-weight: 500; font-size: .9rem; }
+    .row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 32rem) { .row { grid-template-columns: 1fr; } }
+
+    input, select, textarea {
+      padding: .5rem .75rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #f82929; outline-offset: 1px; border-color: #f82929; }
+    [data-error-for] { color: #dc2626; font-size: .8rem; min-height: 1rem; }
+    [aria-invalid="true"] { border-color: #dc2626; }
+    .checkbox-row { display: flex; align-items: center; gap: .5rem; font-weight: normal; }
+    button {
+      background: #f82929; color: white; border: 0; padding: .6rem 1rem; border-radius: 6px;
+      font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #c41e1e; }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    [data-supa-state="success"] { border-color: #10b981; background: #ecfdf5; }
+    [data-supa-state="error"]   { border-color: #f82929; background: #fef2f2; }
+
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-top: 1rem; }
+    .card {
+      padding: 1rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px;
+      display: grid; gap: .35rem; position: relative;
+    }
+    .card.is-draft   { opacity: .65; }
+    .card.is-draft::before { content: "DRAFT"; position: absolute; top: .5rem; right: .5rem; font-size: .65rem; color: #9ca3af; font-weight: 700; letter-spacing: .1em; }
+    .card h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .card .meta { color: #6b7280; font-size: .85rem; }
+    .card .author { color: #f82929; font-weight: 500; font-size: .8rem; }
+
+    .empty, .loading {
+      padding: 1rem; text-align: center; color: #6b7280; background: #f3f4f6; border-radius: 6px;
+    }
+
+    #toast {
+      position: fixed; bottom: 1rem; right: 1rem; padding: .75rem 1rem;
+      background: #10b981; color: white; border-radius: 6px; font-weight: 600;
+      transform: translateY(150%); transition: transform .25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    #toast.show { transform: translateY(0); }
+    #toast.danger { background: #dc2626; }
+
+    .log {
+      margin-top: 1.5rem; padding: .75rem 1rem; background: #1f2937; color: #d1d5db;
+      font-family: ui-monospace, monospace; font-size: .8rem; border-radius: 6px;
+      white-space: pre-wrap; max-height: 14rem; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>supa-bind form</h1>
+  <p>
+    Forms compose with <code>data-supa-validate</code> (validity-gating),
+    <code>data-supa-time-gate</code> (bot block) and <code>data-supa-list</code>
+    (auto-reload on success). One submit handler, no per-page glue. The Webflow form
+    below auto-wraps fields in <code>fieldData</code> so the same payload shape
+    works whether you're hitting a generic edge function or the Webflow CMS API.
+  </p>
+
+  <!-- ─────────────────── 1. Edge form ─────────────────── -->
+  <h2>1. Edge function source</h2>
+  <p>
+    Plain edge function POST. Try submitting empty (validate blocks). Try
+    submitting in &lt;2 seconds (time-gate blocks). Submit a valid form &gt;2s
+    after page load and see the success toast + the form switching out for a
+    thank-you panel.
+  </p>
+
+  <form data-supa-form
+        data-supa-source="edge"
+        data-supa-endpoint="contact"
+        data-supa-validate
+        data-supa-time-gate="2000"
+        data-supa-success-toast="Thanks! We'll be in touch."
+        data-supa-success-action="hide:#contact-form-wrap,show:#contact-thank-you"
+        data-supa-error-action="show:#contact-error">
+    <div id="contact-form-wrap">
+      <div class="row">
+        <label>
+          Name
+          <input name="name" required>
+          <span data-error-for="name"></span>
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required>
+          <span data-error-for="email"></span>
+        </label>
+      </div>
+      <label>
+        Message
+        <textarea name="message" rows="3" required minlength="10"></textarea>
+        <span data-error-for="message"></span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="newsletter">
+        Subscribe to the newsletter
+      </label>
+      <input type="hidden" name="utm_source" value="docs-example">
+      <button type="submit" data-supa-submit-text="Sending…">Send message</button>
+    </div>
+    <div id="contact-thank-you" hidden style="text-align: center; padding: 2rem;">
+      <strong>Got it.</strong> Reply coming within a day.
+    </div>
+    <div id="contact-error" hidden style="color: #dc2626; padding: 1rem;">
+      Something broke. Try again?
+    </div>
+  </form>
+
+  <!-- ─────────────────── 2. Webflow CMS source ─────────────────── -->
+  <h2>2. Webflow CMS source</h2>
+  <p>
+    Posts a new blog item to the Webflow CMS through your proxy edge function.
+    Fields auto-wrap in <code>fieldData</code> to match the
+    <code>POST /collections/{id}/items</code> body shape you documented in DOCS.
+    On success, the supa-list below reloads via <code>reload-list:#blog-list</code>.
+  </p>
+
+  <form data-supa-form
+        data-supa-source="webflow"
+        data-supa-collection="6700000000abc123def456789"
+        data-supa-validate
+        data-supa-success-toast="Blog post created"
+        data-supa-success-action="reload-list:#blog-list"
+        data-supa-reset-on-success>
+    <label>
+      Title
+      <input name="name" required>
+      <span data-error-for="name"></span>
+    </label>
+    <label>
+      Slug
+      <input name="slug" required pattern="[a-z0-9\-]+">
+      <span data-error-for="slug"></span>
+    </label>
+    <label>
+      Author
+      <input name="author" required>
+      <span data-error-for="author"></span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="isFeatured">
+      Featured (sets <code>fieldData.isFeatured = true</code>)
+    </label>
+    <button type="submit" data-supa-submit-text="Publishing…">Create post</button>
+  </form>
+
+  <!-- ─────────────────── 3. supa-list paired with the form above ─────── -->
+  <h2>3. supa-list paired with the form</h2>
+  <p>
+    Same Webflow collection. When the form above succeeds, this list refreshes
+    automatically (the form's <code>data-supa-success-action</code> calls
+    <code>reload-list:#blog-list</code>).
+  </p>
+
+  <div id="blog-list"
+       data-supa-list
+       data-supa-source="webflow"
+       data-supa-collection="6700000000abc123def456789"
+       data-supa-limit="6">
+    <div class="grid">
+      <article class="card" data-supa-template
+               data-supa-class="is-draft:isDraft">
+        <h3 data-supa-text="name"></h3>
+        <span class="author" data-supa-text="author"></span>
+        <span class="meta">Updated <time data-supa-text="lastUpdated" data-supa-format="date:mm.dd.yy"></time></span>
+      </article>
+    </div>
+    <div class="loading" data-supa-loading hidden>Loading…</div>
+    <div class="empty"   data-supa-empty   hidden>No posts yet — create one above.</div>
+  </div>
+
+  <!-- ─────────────────── 4. Edit form (PATCH via data-supa-id) ─────── -->
+  <h2>4. Edit existing item</h2>
+  <p>
+    Same form pattern, but with <code>data-supa-id</code> set. supa-form
+    switches the method to PATCH automatically. (For brevity, this demo just
+    logs the resulting payload + URL instead of mocking a real PATCH response.)
+  </p>
+
+  <form data-supa-form
+        data-supa-source="edge"
+        data-supa-endpoint="dealers"
+        data-supa-id="dealer-42"
+        data-supa-validate
+        data-supa-success-toast="Updated">
+    <div class="row">
+      <label>
+        Dealer name
+        <input name="name" value="Cascade Millworks" required>
+      </label>
+      <label>
+        Tier
+        <select name="tier">
+          <option value="standard">Standard</option>
+          <option value="platinum" selected>Platinum</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Notes
+      <textarea name="notes" rows="2">Top-tier customer — handle gently.</textarea>
+    </label>
+    <button type="submit" data-supa-submit-text="Saving…">Save changes</button>
+  </form>
+
+  <!-- ─────────────────── Live event log ─────────────────── -->
+  <h2>Form lifecycle events</h2>
+  <div class="log" id="log">Listening for supa-form:submitting / success / error…</div>
+
+  <!-- A toast surface our toast() shim writes into. supa-form looks for
+       SupaBind.toast (or MTek.toast) at runtime and calls it on success. -->
+  <div id="toast"></div>
+
+  <script>
+    // ─────────── Mock window.__CFG ───────────
+    window.__CFG = {
+      supabaseUrl:     'https://demo.supabase.co',
+      supabaseAnonKey: 'demo-anon-key',
+      apiBase:         'https://demo.supabase.co/functions/v1',
+      webflowProxyEndpoint: 'webflow/cms',
+      debug: true,
+    };
+
+    // ─────────── Toast shim ───────────
+    window.SupaBind = window.SupaBind || {};
+    window.SupaBind.toast = (opts) => {
+      const t = document.getElementById('toast');
+      t.textContent = opts.message;
+      t.className = (opts.variant === 'danger' ? 'danger ' : '') + 'show';
+      setTimeout(() => { t.className = t.className.replace('show', ''); }, 3000);
+    };
+
+    // ─────────── Mock fetch ───────────
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    const blogStore = [
+      { id: 'a1', isDraft: false, isArchived: false, createdOn: '2025-02-14T10:00:00Z', lastUpdated: '2025-04-10T14:32:00Z',
+        fieldData: { name: 'Designing for Coastal Glare', author: 'Mara K.', slug: 'coastal-glare' } },
+      { id: 'a2', isDraft: true,  isArchived: false, createdOn: '2025-04-15T09:00:00Z', lastUpdated: '2025-04-16T11:18:00Z',
+        fieldData: { name: 'Spring 2026 Hardware Trends', author: 'Tomás L.', slug: 'spring-2026-hardware' } },
+      { id: 'a3', isDraft: false, isArchived: false, createdOn: '2024-11-02T08:30:00Z', lastUpdated: '2025-03-20T16:00:00Z',
+        fieldData: { name: 'Dealer Spotlight: Cascade Millworks', author: 'AGM Team', slug: 'spotlight-cascade' } },
+    ];
+
+    const realFetch = window.fetch.bind(window);
+    window.fetch = async (url, init) => {
+      const u = String(url);
+      const method = (init?.method || 'GET').toUpperCase();
+      console.log('[mock fetch]', method, u, init?.body ? `\n  body: ${init.body}` : '');
+      await sleep(500 + Math.random() * 600);
+
+      // Contact form (edge)
+      if (u.includes('/functions/v1/contact')) {
+        return jsonResponse({ ok: true, id: 'contact-' + Date.now() });
+      }
+
+      // Webflow proxy — handles GET (list) and POST (create) and PATCH (update)
+      if (u.includes('/webflow/cms')) {
+        if (method === 'GET') {
+          return jsonResponse({
+            items: blogStore,
+            pagination: { offset: 0, limit: 6, total: blogStore.length },
+          });
+        }
+        if (method === 'POST' || method === 'PATCH') {
+          const body = JSON.parse(init.body);
+          const item = body.items[0];
+          if (method === 'POST') {
+            const newId = 'a' + (blogStore.length + 1);
+            blogStore.unshift({
+              id: newId,
+              isDraft: item.isDraft,
+              isArchived: false,
+              createdOn:   new Date().toISOString(),
+              lastUpdated: new Date().toISOString(),
+              fieldData:   item.fieldData,
+            });
+            return jsonResponse({ id: newId, ...item });
+          }
+          // PATCH
+          const target = blogStore.find(b => b.id === item.id);
+          if (target) {
+            target.fieldData = { ...target.fieldData, ...item.fieldData };
+            target.lastUpdated = new Date().toISOString();
+          }
+          return jsonResponse({ id: item.id, ...item });
+        }
+      }
+
+      // Dealer edit (edge PATCH)
+      if (u.includes('/functions/v1/dealers/dealer-42')) {
+        return jsonResponse({ ok: true, id: 'dealer-42', updated: JSON.parse(init.body) });
+      }
+
+      console.warn('[mock fetch] unmatched:', method, u);
+      return jsonResponse({ error: 'Mock not configured for this URL' }, 404);
+    };
+
+    function jsonResponse(body, status = 200) {
+      return new Response(JSON.stringify(body), {
+        status,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    // ─────────── Lifecycle event log ───────────
+    const logEl = document.getElementById('log');
+    const stamp = () => new Date().toLocaleTimeString();
+    const logLine = (text) => { logEl.textContent += `\n[${stamp()}] ${text}`; };
+
+    document.addEventListener('supa-form:submitting', e => {
+      logLine(`SUBMITTING ${e.detail.source.padEnd(15)} payload: ${JSON.stringify(e.detail.payload)}`);
+    });
+    document.addEventListener('supa-form:success', e => {
+      logLine(`SUCCESS    ${e.detail.source.padEnd(15)} response: ${JSON.stringify(e.detail.response).slice(0, 100)}…`);
+    });
+    document.addEventListener('supa-form:error', e => {
+      logLine(`ERROR      ${e.detail.source.padEnd(15)} ${e.detail.error?.message || e.detail.error}`);
+    });
+    document.addEventListener('supa-form:gate-blocked', e => {
+      logLine(`GATE BLOCK ${JSON.stringify(e.detail)}`);
+    });
+    document.addEventListener('supa:gate-blocked', e => {
+      logLine(`GATE BLOCK ${JSON.stringify(e.detail)}`);
+    });
+    document.addEventListener('supa-list:loaded', e => {
+      logLine(`LIST LOAD  ${e.detail.source.padEnd(15)} #${e.detail.el.id} (${e.detail.count} rows)`);
+    });
+  </script>
+
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

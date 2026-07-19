@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — auth gate example</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin-top: 2rem; }
+    p { color: #4b5563; }
+    .panel { padding: 1rem 1.25rem; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 1rem; }
+    .panel h3 { margin: 0 0 .25rem; font-size: 1rem; }
+    .panel p { margin: 0; font-size: .9rem; color: #6b7280; }
+    .controls { display: flex; gap: .5rem; flex-wrap: wrap; padding: 1rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; margin-bottom: 2rem; }
+    button { padding: .4rem .8rem; border: 1px solid #d1d5db; background: white; border-radius: 6px; font: inherit; cursor: pointer; }
+    button:hover { background: #f3f4f6; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <h1>supa-bind auth gate</h1>
+  <p>
+    Show / hide elements by signed-in state and role membership. Normally backed by
+    Supabase auth on <code>window.supa</code>; this demo uses a fake stub so you can
+    flip states without a backend.
+  </p>
+
+  <div class="controls">
+    <strong style="margin-right: .5rem;">Mock state:</strong>
+    <button onclick="setMock({ signedIn: false })">Sign out</button>
+    <button onclick="setMock({ signedIn: true,  roles: [] })">Sign in (no roles)</button>
+    <button onclick="setMock({ signedIn: true,  roles: ['editor'] })">Sign in as editor</button>
+    <button onclick="setMock({ signedIn: true,  roles: ['admin'] })">Sign in as admin</button>
+    <button onclick="setMock({ signedIn: true,  roles: ['admin', 'editor'] })">Sign in as admin + editor</button>
+  </div>
+
+  <h2>Auth state</h2>
+  <div class="panel" data-supa-auth="signed-out">
+    <h3>Not signed in</h3>
+    <p>Click "Sign in" above to flip the state.</p>
+  </div>
+  <div class="panel" data-supa-auth="signed-in">
+    <h3>Signed in</h3>
+    <p>You're seeing this because you're authenticated.</p>
+  </div>
+
+  <h2>Role membership</h2>
+  <div class="panel" data-supa-role="editor">
+    <h3>Editor-only panel</h3>
+    <p><code>data-supa-role="editor"</code></p>
+  </div>
+  <div class="panel" data-supa-role="admin">
+    <h3>Admin-only panel</h3>
+    <p><code>data-supa-role="admin"</code></p>
+  </div>
+  <div class="panel" data-supa-role="admin,editor">
+    <h3>Admin OR editor</h3>
+    <p><code>data-supa-role="admin,editor"</code> (default mode: any)</p>
+  </div>
+  <div class="panel" data-supa-role="admin,editor" data-supa-role-mode="all">
+    <h3>Admin AND editor</h3>
+    <p><code>data-supa-role="admin,editor" data-supa-role-mode="all"</code></p>
+  </div>
+
+  <script>
+    // Stub Supabase client. Real apps would use the official client:
+    //   window.supa = supabase.createClient(URL, ANON_KEY);
+    // We just mimic the .auth.getUser() and .auth.onAuthStateChange() methods.
+
+    const listeners = [];
+    let mockUser = null;
+
+    window.supa = {
+      auth: {
+        async getUser() {
+          return { data: { user: mockUser }, error: null };
+        },
+        onAuthStateChange(fn) {
+          listeners.push(fn);
+          return { data: { subscription: { unsubscribe() { /* no-op */ } } } };
+        },
+      },
+    };
+
+    window.setMock = ({ signedIn, roles = [] }) => {
+      mockUser = signedIn
+        ? { id: 'demo-user', email: 'demo@example.com', app_metadata: { roles } }
+        : null;
+      listeners.forEach(fn => fn());
+    };
+  </script>
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

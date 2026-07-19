@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1 smoke test — sdx ports + aliases</title>
+<script>
+  // Site config — set BEFORE the bundle loads (same as Webflow head code).
+  window.__CFG = {
+    debug: true,
+    iconsSpriteUrl: './icons.svg'
+  };
+</script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.5rem 6rem;
+    background: #111114; color: #e8e8ea;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 860px; margin-inline: auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  h1 span { color: #f82929; }
+  .sub { color: #9a9aa2; margin: 0 0 2.5rem; }
+  section {
+    border: 1px solid #26262c; border-radius: 10px;
+    padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.5rem; background: #17171b;
+  }
+  h2 { font-size: 1.02rem; margin: 0 0 .2rem; }
+  h2 code { color: #f82929; font-size: .92em; }
+  .note { color: #9a9aa2; font-size: .85rem; margin: 0 0 1rem; }
+  label { display: block; font-size: .8rem; color: #b8b8c0; margin: .8rem 0 .25rem; }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    width: 100%; max-width: 340px; padding: .5rem .65rem;
+    background: #1f1f25; color: #e8e8ea;
+    border: 1px solid #33333b; border-radius: 6px; font: inherit;
+  }
+  input:focus, select:focus { outline: 2px solid #f82929; outline-offset: 1px; }
+  button {
+    padding: .5rem .9rem; border: 1px solid #3a3a44; border-radius: 6px;
+    background: #232329; color: #e8e8ea; font: inherit; cursor: pointer;
+  }
+  button:hover { border-color: #f82929; }
+  button.primary { background: #f82929; border-color: #f82929; color: #fff; }
+  .row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+  .tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  .tabs button.is-active { background: #f82929; border-color: #f82929; color: #fff; }
+  .panel { padding: .75rem 1rem; background: #1f1f25; border-radius: 6px; }
+  .strip {
+    display: flex; gap: .75rem; overflow-x: auto; padding: .5rem 0;
+    scrollbar-width: thin;
+  }
+  .strip > div {
+    flex: 0 0 180px; height: 90px; border-radius: 8px;
+    background: #232329; border: 1px solid #33333b;
+    display: grid; place-items: center; color: #9a9aa2; font-size: .85rem;
+  }
+  .err { color: #ff7a7a; font-size: .8rem; display: block; min-height: 1em; margin-top: .2rem; }
+  .ok { color: #6fdd8b; }
+  .mono {
+    font: .78rem/1.5 ui-monospace, Consolas, monospace;
+    background: #0d0d10; border: 1px solid #26262c; border-radius: 6px;
+    padding: .75rem 1rem; white-space: pre-wrap; word-break: break-all;
+  }
+  .icon-row { display: flex; gap: 1.25rem; align-items: center; font-size: 1.6rem; }
+  .icon-row span[data-icon] { display: inline-flex; }
+  .pill {
+    display: inline-block; font-size: .72rem; padding: .1rem .5rem;
+    border: 1px solid #3a3a44; border-radius: 99px; color: #9a9aa2; margin-left: .5rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Phase 1 smoke test <span>sdx</span> ports + aliases</h1>
+  <p class="sub">One bundle: <code>dist/snakeman-ux.iife.min.js</code>. Every module below is attribute-driven — view source, there's no per-feature script.</p>
+
+  <!-- ─── Icons ─────────────────────────────────────── -->
+  <section>
+    <h2><code>data-icon</code> — sprite icons <span class="pill">ported: sdx-icon</span></h2>
+    <p class="note">Sprite from <code>__CFG.iconsSpriteUrl</code> (local <code>icons.svg</code>). Size / color / title via attributes.</p>
+    <div class="icon-row">
+      <span data-icon="arrow-right"></span>
+      <span data-icon="check" data-icon-color="#6fdd8b" data-icon-title="Success"></span>
+      <span data-icon="close" data-icon-size="34" data-icon-color="#f82929"></span>
+    </div>
+  </section>
+
+  <!-- ─── Masks ─────────────────────────────────────── -->
+  <section>
+    <h2><code>data-mask</code> — input masks <span class="pill">ported: sdx-mask</span></h2>
+    <p class="note">IMask loads from CDN automatically. Third input uses the <em>legacy</em> <code>data-supa-mask-preset</code> spelling — aliases at work. The preset-only inputs also prove the port fix (they never fired in the work version).</p>
+    <label>phone-us-optional-int (type <code>1</code> or <code>+</code> first for intl)</label>
+    <input type="tel" data-mask-preset="phone-us-optional-int" placeholder="(555) 123-4567">
+    <label>Pattern mask <code>data-mask="000-000-0000"</code></label>
+    <input type="text" data-mask="000-000-0000" placeholder="123-456-7890">
+    <label>Legacy spelling <code>data-supa-mask-preset="date"</code></label>
+    <input type="text" data-supa-mask-preset="date" placeholder="mm/dd/yyyy">
+  </section>
+
+  <!-- ─── Select placeholder ────────────────────────── -->
+  <section>
+    <h2><code>data-hide-placeholder</code> <span class="pill">ported: sdx-select-placeholder</span></h2>
+    <p class="note">First option shows closed, but is hidden in the open list.</p>
+    <select data-hide-placeholder>
+      <option value="">choose a thing…</option>
+      <option value="one">one</option>
+      <option value="two">two</option>
+      <option value="three">three</option>
+    </select>
+  </section>
+
+  <!-- ─── Tabs + URL sync ───────────────────────────── -->
+  <section>
+    <h2><code>data-tabs-sync</code> — linkable tabs <span class="pill">ported: sdx-tabs</span></h2>
+    <p class="note">Click a tab, watch <code>?demo=…</code> appear in the URL. Reload keeps the tab.</p>
+    <div class="tabs" data-tabs-sync="demo">
+      <button data-tab-id="alpha" data-tab-panel="#tab-alpha" class="is-active">Alpha</button>
+      <button data-tab-id="beta"  data-tab-panel="#tab-beta">Beta</button>
+      <button data-tab-id="gamma" data-tab-panel="#tab-gamma">Gamma</button>
+    </div>
+    <div class="panel" id="tab-alpha">Panel <strong>alpha</strong> — default.</div>
+    <div class="panel" id="tab-beta" hidden>Panel <strong>beta</strong> — deep-linkable.</div>
+    <div class="panel" id="tab-gamma" hidden>Panel <strong>gamma</strong> — synced to the URL.</div>
+  </section>
+
+  <!-- ─── Horizontal scroll ─────────────────────────── -->
+  <section>
+    <h2><code>data-hscroll</code> — momentum scroll <span class="pill">ported: sdx-hscroll</span></h2>
+    <p class="note">Mouse-wheel over the strip (vertical wheel scrolls it horizontally), arrow keys when focused, touch drag enabled.</p>
+    <div class="strip" data-hscroll data-hscroll-drag="true" aria-label="demo scroller">
+      <div>card 1</div><div>card 2</div><div>card 3</div><div>card 4</div>
+      <div>card 5</div><div>card 6</div><div>card 7</div><div>card 8</div>
+      <div>card 9</div><div>card 10</div><div>card 11</div><div>card 12</div>
+    </div>
+  </section>
+
+  <!-- ─── Stacked form: validate + time-gate ────────── -->
+  <section>
+    <h2><code>data-sdx-validate</code> + <code>data-sdx-time-gate</code> stacked <span class="pill">sentinel fix</span></h2>
+    <p class="note">Both modules on ONE form — the old shared <code>data-supa-init</code> sentinel made that impossible. Submit within 2 s to see the time-gate block; leave email empty to see accessible validation.</p>
+    <form id="stacked-form" data-sdx-validate data-sdx-time-gate="2000" action="#">
+      <label>Email (required)</label>
+      <input name="email" type="email" required placeholder="you@site.com">
+      <span class="err" data-error-for="email"></span>
+      <input type="text" name="website" tabindex="-1" autocomplete="off"
+             style="position:absolute; left:-10000px; opacity:0;" data-honeypot>
+      <div class="row" style="margin-top:.75rem">
+        <button type="submit" class="primary">Submit</button>
+        <span id="form-msg" class="note" style="margin:0"></span>
+      </div>
+    </form>
+    <p class="note" style="margin-top:1rem">Init sentinels on the form: <code id="sentinel-dump">…</code></p>
+  </section>
+
+  <!-- ─── Legacy validate spelling ──────────────────── -->
+  <section>
+    <h2>Legacy <code>data-supa-validate</code> still wires <span class="pill">alias check</span></h2>
+    <form id="legacy-form" data-supa-validate action="#">
+      <label>Name (required, old attribute spelling)</label>
+      <input name="name" type="text" required placeholder="required field">
+      <span class="err" data-error-for="name"></span>
+      <button type="submit" style="margin-top:.5rem">Submit legacy form</button>
+    </form>
+  </section>
+
+  <!-- ─── Attribution ───────────────────────────────── -->
+  <section>
+    <h2><code>SDX.attribution</code> — merged module <span class="pill">fork killed</span></h2>
+    <p class="note">First/last-touch + 5 click IDs (home fork) + hidden-field injection into native Webflow-style forms (work fork). The form below matches <code>form[data-name]</code> — fields are injected automatically.</p>
+    <div class="row" style="margin-bottom:1rem">
+      <a href="?utm_source=demo&utm_medium=smoke-test&utm_campaign=phase1&gclid=G-12345"><button type="button">Reload with UTM + gclid</button></a>
+      <button type="button" id="attr-clear">Clear stored attribution</button>
+    </div>
+    <div class="mono" id="attr-dump">…</div>
+    <form data-name="Fake Webflow Form" style="margin-top:1rem" action="#" onsubmit="return false">
+      <label>A "native Webflow" form — injected hidden fields:</label>
+      <div class="mono" id="injected-dump">…</div>
+    </form>
+  </section>
+
+  <!-- ─── Boot report ───────────────────────────────── -->
+  <section>
+    <h2>Registered modules</h2>
+    <div class="mono" id="module-dump">…</div>
+  </section>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Runs after the bundle's own DOMContentLoaded handler (registered first).
+    const $ = (s) => document.querySelector(s);
+
+    // Module registry dump
+    $('#module-dump').textContent = (window.SDX && SDX.modules)
+      ? SDX.modules().map(m => m.name).join('  ·  ')
+      : 'SDX global missing — bundle failed to boot';
+
+    // Attribution dump + injected fields
+    const renderAttr = () => {
+      $('#attr-dump').textContent = JSON.stringify(SDX.attribution.get(), null, 2);
+      const injected = document.querySelectorAll('form[data-name] input[data-attr-injected]');
+      $('#injected-dump').textContent = injected.length
+        ? Array.from(injected).map(i => `${i.name} = ${i.value}`).join('\n')
+        : '(none injected yet)';
+    };
+    renderAttr();
+    $('#attr-clear').addEventListener('click', () => { SDX.attribution.clear(); renderAttr(); });
+
+    // Sentinel proof: both modules initialized the same form
+    const stacked = $('#stacked-form');
+    $('#sentinel-dump').textContent = stacked.getAttributeNames()
+      .filter(n => n.startsWith('data-sdx-init')).join(' + ') || '(none!)';
+
+    // Stacked form outcome messaging
+    const msg = $('#form-msg');
+    stacked.addEventListener('supa:gate-blocked', (e) => {
+      msg.textContent = `⛔ time-gate blocked: ${e.detail.reason}`;
+      msg.className = 'err';
+    });
+    stacked.addEventListener('submit', (e) => {
+      if (e.defaultPrevented) return; // validate or time-gate already said no
+      e.preventDefault();             // demo page — don't navigate
+      msg.textContent = '✓ passed validate + time-gate';
+      msg.className = 'ok';
+    });
+    document.querySelector('#legacy-form').addEventListener('submit', (e) => e.preventDefault());
+  });
+</script>
+</body>
+</html>

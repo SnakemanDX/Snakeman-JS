@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supa-bind — validation example</title>
+  <style>
+    body { font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin-top: 2rem; }
+    p  { color: #4b5563; }
+    form { display: grid; gap: 1rem; padding: 1.5rem; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; }
+    label { display: grid; gap: .25rem; font-weight: 500; }
+    input, select, textarea {
+      padding: .5rem .75rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #f82929; outline-offset: 1px; border-color: #f82929; }
+    [data-error-for] {
+      color: #dc2626; font-size: .875rem; min-height: 1.25rem;
+    }
+    [aria-invalid="true"] { border-color: #dc2626; }
+    button { background: #f82929; color: white; border: 0; padding: .6rem 1rem; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #c41e1e; }
+    .hint { color: #9ca3af; font-size: .85rem; }
+    .status { padding: .75rem 1rem; border-radius: 6px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  </style>
+</head>
+<body>
+  <h1>supa-bind validation</h1>
+  <p>HTML5 validation, accessible error rendering, focus-on-first-invalid, optional async checks. The browser does the validation; supa-bind makes it presentable.</p>
+
+  <h2>Submit-time validation (default)</h2>
+  <form data-supa-validate>
+    <label>
+      Email
+      <input name="email" type="email" required placeholder="jane@example.com">
+      <span data-error-for="email"></span>
+    </label>
+    <label>
+      Password
+      <input name="password" type="password" required minlength="8" pattern="(?=.*\d)(?=.*[A-Z]).+">
+      <span data-error-for="password"></span>
+      <span class="hint">8+ chars, at least one number and one uppercase letter</span>
+    </label>
+    <label>
+      Tier
+      <select name="tier" required>
+        <option value="">Choose…</option>
+        <option>Starter</option>
+        <option>Growth</option>
+        <option>Scale</option>
+      </select>
+      <span data-error-for="tier"></span>
+    </label>
+    <button>Submit</button>
+  </form>
+
+  <h2>Live validation + async custom validator</h2>
+  <form data-supa-validate="live">
+    <label>
+      Username
+      <input name="username" type="text" required minlength="3"
+             data-validate-fn="usernameAvailable" autocomplete="off">
+      <span data-error-for="username"></span>
+      <span class="hint">Try "admin" or "root" — they're "taken" in this demo.</span>
+    </label>
+    <button>Claim username</button>
+  </form>
+
+  <div id="success" class="status" hidden>Form submitted! (Check the console for the data.)</div>
+
+  <script>
+    // Define the async validator BEFORE supa-bind boots, since the validator
+    // is registered globally and looked up by name. It's just a function.
+    window.SupaBind = window.SupaBind || {};
+    window.SupaBind.validators = window.SupaBind.validators || {};
+    window.SupaBind.validators.usernameAvailable = async (value) => {
+      // Simulate a server check
+      await new Promise(r => setTimeout(r, 300));
+      const taken = ['admin', 'root', 'support'];
+      return taken.includes(value.toLowerCase())
+        ? `"${value}" is already taken`
+        : null; // null = valid
+    };
+
+    // Demo: prevent actual navigation, show a success banner
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', (e) => {
+        if (form.checkValidity()) {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(form));
+          console.log('Form data:', data);
+          document.getElementById('success').hidden = false;
+        }
+      });
+    });
+  </script>
+
+  <script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</body>
+</html>

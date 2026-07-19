@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2 — list engine (dom + json sources)</title>
+<script>
+  window.__CFG = { debug: true };
+</script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.5rem 6rem;
+    background: #111114; color: #e8e8ea;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 940px; margin-inline: auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  h1 span { color: #f82929; }
+  .sub { color: #9a9aa2; margin: 0 0 2.5rem; }
+  section {
+    border: 1px solid #26262c; border-radius: 10px;
+    padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.5rem; background: #17171b;
+  }
+  h2 { font-size: 1.02rem; margin: 0 0 .2rem; }
+  h2 code { color: #f82929; font-size: .92em; }
+  .note { color: #9a9aa2; font-size: .85rem; margin: 0 0 1rem; }
+  .controls { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .controls fieldset { border: 1px solid #26262c; border-radius: 8px; padding: .6rem .9rem; margin: 0; min-width: 130px; }
+  .controls legend { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #9a9aa2; padding-inline: .3rem; }
+  .controls label.opt { display: flex; gap: .45rem; align-items: center; font-size: .85rem; padding: .15rem 0; cursor: pointer; }
+  .controls .opt.is-disabled { opacity: .35; }
+  [data-filter-count] { color: #9a9aa2; font-size: .75rem; }
+  .opt input { accent-color: #f82929; }
+  input[type="search"], select {
+    padding: .5rem .65rem; background: #1f1f25; color: #e8e8ea;
+    border: 1px solid #33333b; border-radius: 6px; font: inherit;
+  }
+  input:focus, select:focus { outline: 2px solid #f82929; outline-offset: 1px; }
+  button {
+    padding: .45rem .85rem; border: 1px solid #3a3a44; border-radius: 6px;
+    background: #232329; color: #e8e8ea; font: inherit; cursor: pointer;
+  }
+  button:hover { border-color: #f82929; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+  .w-dyn-item {
+    background: #1f1f25; border: 1px solid #2c2c33; border-radius: 8px;
+    padding: .9rem 1rem;
+  }
+  .w-dyn-item h3 { margin: 0 0 .3rem; font-size: .95rem; }
+  .meta { color: #9a9aa2; font-size: .78rem; }
+  .statusline { color: #9a9aa2; font-size: .85rem; margin: .75rem 0; }
+  .statusline strong { color: #e8e8ea; }
+  .pager { display: flex; gap: .4rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; }
+  .pager .page-btn[data-state="active"] { background: #f82929; border-color: #f82929; color: #fff; }
+  .mono {
+    font: .78rem/1.5 ui-monospace, Consolas, monospace;
+    background: #0d0d10; border: 1px solid #26262c; border-radius: 6px;
+    padding: .75rem 1rem; white-space: pre-wrap; word-break: break-all; max-height: 180px; overflow: auto;
+  }
+  .badge-hot { color: #f82929; font-weight: 600; }
+  [data-no-results] { padding: 1.5rem; text-align: center; color: #9a9aa2; }
+  .w-pagination-wrapper { display: none; } /* native Webflow pagination — sdx-load consumes it */
+</style>
+</head>
+<body>
+<main>
+  <h1>Phase 2 <span>list engine</span> — dom + json sources</h1>
+  <p class="sub">A fake Webflow CMS list (8 items server-rendered, 12 more behind fake pagination) with zero backend: <code>sdx-load</code> merges the pages, then filter / search / sort / paginate / facet counts / CSV export all run client-side.</p>
+
+  <!-- ═══ A. Zero-backend Webflow list + 100-item breaker ═══ -->
+  <section data-filter-scope>
+    <h2><code>data-sdx-list</code> + <code>data-sdx-load="all"</code> — the Finsweet lane</h2>
+    <p class="note">Watch the item count: 8 at parse time → <strong>20</strong> once the two fake pagination pages merge. Facet counts update live; the Drum checkbox greys out when other filters exclude all drums (<code>data-filter-zero="disable"</code>).</p>
+
+    <div class="controls" data-filter-zero="disable">
+      <fieldset>
+        <legend>Search</legend>
+        <input type="search" data-search-input placeholder="Search gear…">
+      </fieldset>
+      <fieldset data-filter-group="type">
+        <legend>Type</legend>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Guitar">Guitar</span> <span data-filter-count></span></label>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Bass">Bass</span> <span data-filter-count></span></label>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Synth">Synth</span> <span data-filter-count></span></label>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Drum">Drum</span> <span data-filter-count></span></label>
+      </fieldset>
+      <fieldset data-filter-group="era">
+        <legend>Era</legend>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="era" data-filter-value="Vintage">Vintage</span> <span data-filter-count></span></label>
+        <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="era" data-filter-value="Modern">Modern</span> <span data-filter-count></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Sort</legend>
+        <select data-sort-select>
+          <option value="">Default order</option>
+          <option value="name.asc">Name A→Z</option>
+          <option value="name.desc">Name Z→A</option>
+          <option value="price.asc">Price low→high</option>
+          <option value="price.desc">Price high→low</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Actions</legend>
+        <button type="button" data-clear-all>Clear all</button>
+        <button type="button" data-sdx-export data-sdx-target="gear" data-sdx-filename="gear.csv">Export CSV</button>
+      </fieldset>
+    </div>
+
+    <p class="statusline">Showing <strong data-visible-results>…</strong> of <strong data-total-results>…</strong> items · load-all: <strong id="load-status">pending…</strong></p>
+
+    <div id="gear" data-sdx-list="gear" data-sdx-load="all" data-sdx-limit="6">
+      <div class="w-dyn-items grid">
+        <article class="w-dyn-item"><h3 data-supa-text="name">Salt Guitar Custom</h3><p class="meta">Guitar · Vintage · $1,299</p>
+          <span hidden data-filter-category="type" data-filter-value="Guitar"></span>
+          <span hidden data-filter-category="era" data-filter-value="Vintage"></span>
+          <span hidden data-filter-category="price" data-filter-value="1299"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Echo Synth 8</h3><p class="meta">Synth · Modern · $999</p>
+          <span hidden data-filter-category="type" data-filter-value="Synth"></span>
+          <span hidden data-filter-category="era" data-filter-value="Modern"></span>
+          <span hidden data-filter-category="price" data-filter-value="999"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Iron Bass Precision</h3><p class="meta">Bass · Vintage · $1,150</p>
+          <span hidden data-filter-category="type" data-filter-value="Bass"></span>
+          <span hidden data-filter-category="era" data-filter-value="Vintage"></span>
+          <span hidden data-filter-category="price" data-filter-value="1150"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Ghost Drum Machine</h3><p class="meta">Drum · Modern · $749</p>
+          <span hidden data-filter-category="type" data-filter-value="Drum"></span>
+          <span hidden data-filter-category="era" data-filter-value="Modern"></span>
+          <span hidden data-filter-category="price" data-filter-value="749"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Cedar Guitar Parlor</h3><p class="meta">Guitar · Modern · $880</p>
+          <span hidden data-filter-category="type" data-filter-value="Guitar"></span>
+          <span hidden data-filter-category="era" data-filter-value="Modern"></span>
+          <span hidden data-filter-category="price" data-filter-value="880"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Analog Synth Duo</h3><p class="meta">Synth · Vintage · $2,200</p>
+          <span hidden data-filter-category="type" data-filter-value="Synth"></span>
+          <span hidden data-filter-category="era" data-filter-value="Vintage"></span>
+          <span hidden data-filter-category="price" data-filter-value="2200"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Slate Bass Short</h3><p class="meta">Bass · Modern · $620</p>
+          <span hidden data-filter-category="type" data-filter-value="Bass"></span>
+          <span hidden data-filter-category="era" data-filter-value="Modern"></span>
+          <span hidden data-filter-category="price" data-filter-value="620"></span></article>
+        <article class="w-dyn-item"><h3 data-supa-text="name">Brass Drum Kit '71</h3><p class="meta">Drum · Vintage · $1,750</p>
+          <span hidden data-filter-category="type" data-filter-value="Drum"></span>
+          <span hidden data-filter-category="era" data-filter-value="Vintage"></span>
+          <span hidden data-filter-category="price" data-filter-value="1750"></span></article>
+      </div>
+      <div data-no-results hidden>No gear matches those filters.</div>
+      <!-- Fake Webflow native pagination — sdx-load follows + consumes it -->
+      <div class="w-pagination-wrapper">
+        <a href="list-engine-page2.html" class="w-pagination-next">Next</a>
+      </div>
+    </div>
+
+    <div class="pager" data-supa-pagination="gear" data-supa-pagination-mode="pages">
+      <button type="button" data-supa-pagination-prev>‹ Prev</button>
+      <span data-supa-pagination-pages>
+        <button type="button" class="page-btn" data-supa-pagination-page-template><span data-supa-pagination-page-num>1</span></button>
+        <span data-supa-pagination-ellipsis-template>…</span>
+      </span>
+      <button type="button" data-supa-pagination-next>Next ›</button>
+    </div>
+  </section>
+
+  <!-- ═══ B. JSON source (fetch path: slots, transform, bindings) ═══ -->
+  <section>
+    <h2><code>data-sdx-source="json"</code> — fetch path, zero Supabase</h2>
+    <p class="note">Template cloning + bindings (<code>data-supa-text/attr/class/format/format-fn</code>), state slots, and the <code>supa-list:transform</code> hook — all against a static JSON file.</p>
+    <div id="pedals" data-sdx-list data-sdx-source="json" data-sdx-url="./pedals.json">
+      <div class="grid">
+        <article class="w-dyn-item" data-supa-template>
+          <h3><span data-supa-text="name"></span> <span class="badge-hot" data-supa-class="badge-hot:isHot" data-supa-text="hotLabel"></span></h3>
+          <p class="meta">
+            <span data-supa-text="price" data-supa-format="currency"></span> ·
+            released <time data-supa-text="released" data-supa-format="date:mm.dd.yy"></time> ·
+            <span data-supa-text="name" data-supa-format-fn="shout"></span>
+          </p>
+        </article>
+      </div>
+      <div data-supa-loading hidden>Loading pedals…</div>
+      <div data-supa-empty hidden>No pedals.</div>
+      <div data-supa-error hidden>Couldn't load pedals.</div>
+    </div>
+  </section>
+
+  <!-- ═══ Event log ═══ -->
+  <section>
+    <h2>Event log</h2>
+    <div class="mono" id="event-log"></div>
+  </section>
+</main>
+
+<script>
+  // Custom formatter for data-supa-format-fn="shout"
+  window.SDX = window.SDX || {};
+  SDX.formatters = SDX.formatters || {};
+  SDX.formatters.shout = (value) => String(value).toUpperCase();
+
+  const log = (msg) => {
+    const el = document.getElementById('event-log');
+    el.textContent += msg + '\n';
+    el.scrollTop = el.scrollHeight;
+  };
+
+  // Transform hook (home supa-list semantics preserved): derive a field pre-render.
+  document.getElementById('pedals').addEventListener('supa-list:transform', (e) => {
+    e.detail.rows = e.detail.rows.map(row => ({ ...row, hotLabel: row.isHot ? '● hot' : '' }));
+    log(`transform: ${e.detail.rows.length} pedal rows (derived hotLabel)`);
+  });
+
+  document.addEventListener('supa-list:loaded', (e) => {
+    log(`supa-list:loaded  source=${e.detail.source}  count=${e.detail.count ?? e.detail.total}`);
+  });
+  document.addEventListener('sdx-load:page', (e) => {
+    log(`sdx-load:page  +${e.detail.added} items (page ${e.detail.page})`);
+  });
+  document.addEventListener('sdx-load:done', (e) => {
+    log(`sdx-load:done  ${e.detail.total} items after ${e.detail.pages} merged pages`);
+    document.getElementById('load-status').textContent = `${e.detail.total} items (${e.detail.pages} pages merged)`;
+  });
+  document.addEventListener('sdx-export:done', (e) => {
+    log(`sdx-export:done  ${e.detail.count} rows → ${e.detail.filename}`);
+  });
+
+  // State reflector — serializes live state into the DOM so headless
+  // verification (--dump-dom) can assert it. Harmless on normal loads.
+  const reflect = () => {
+    let el = document.getElementById('verify-dump');
+    if (!el) {
+      el = document.createElement('script');
+      el.id = 'verify-dump';
+      el.type = 'application/json';
+      document.body.appendChild(el);
+    }
+    const shown = [...document.querySelectorAll('#gear .w-dyn-item')].filter(n => n.style.display !== 'none');
+    el.textContent = JSON.stringify({
+      gearItems: document.querySelectorAll('#gear .w-dyn-item').length,
+      shownCount: shown.length,
+      shownFirst: shown[0]?.querySelector('h3')?.textContent?.trim() || null,
+      shownOrder: shown.map(n => n.querySelector('[data-filter-category="price"]')?.getAttribute('data-filter-value')),
+      vintageChecked: !![...document.querySelectorAll('[data-filter-label]')]
+        .find(l => l.getAttribute('data-filter-value') === 'Vintage')
+        ?.closest('[data-filter-option]')?.querySelector('input')?.checked,
+      sortSelect: document.querySelector('[data-sort-select]')?.value,
+      facetCounts: [...document.querySelectorAll('.controls .opt')].map(o =>
+        `${o.querySelector('[data-filter-label]')?.textContent}=${o.querySelector('[data-filter-count]')?.textContent}`),
+      pedalsState: document.getElementById('pedals')?.getAttribute('data-supa-state'),
+      pedalsCount: document.querySelectorAll('#pedals .w-dyn-item:not([data-supa-template])').length,
+      loadStatus: document.getElementById('load-status')?.textContent,
+      // Layout proof: filtered-out items must leave NO gap. display:none removes
+      // them from flow, so the first visible card must sit in the grid's first
+      // cell and visible cards must tile consecutive columns.
+      geometry: (() => {
+        const all = [...document.querySelectorAll('#gear .w-dyn-item')];
+        const hidden = all.filter(n => n.style.display === 'none');
+        const visible = all.filter(n => n.style.display !== 'none');
+        if (!visible.length) return null;
+        const rects = visible.map(n => n.getBoundingClientRect());
+        const firstRowTop = Math.min(...rects.map(r => r.top));
+        const firstRow = rects.filter(r => Math.abs(r.top - firstRowTop) < 4)
+                              .sort((a, b) => a.left - b.left);
+        const grid = document.querySelector('#gear .w-dyn-items').getBoundingClientRect();
+        const colStep = firstRow.length > 1 ? Math.round(firstRow[1].left - firstRow[0].left) : 0;
+        return {
+          hiddenCount: hidden.length,
+          hiddenComputedDisplay: hidden[0] ? getComputedStyle(hidden[0]).display : null,
+          firstVisibleStartsAtCell1: Math.abs(firstRow[0].left - grid.left) < 4
+            && Math.abs(firstRowTop - grid.top) < 4,
+          firstRowContiguous: firstRow.every((r, i) =>
+            i === 0 || Math.abs(r.left - (firstRow[0].left + i * colStep)) < 4),
+          firstRowCount: firstRow.length,
+        };
+      })(),
+    });
+  };
+  document.addEventListener('sdx-load:done', () => setTimeout(reflect, 400));
+  document.addEventListener('supa-list:render', () => setTimeout(reflect, 400));
+  window.addEventListener('load', () => setTimeout(reflect, 2500));
+</script>
+</body>
+</html>

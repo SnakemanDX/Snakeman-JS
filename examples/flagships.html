@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 4 — flagships self-test</title>
+<script>
+  window.__CFG = { debug: true };
+</script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 1.5rem; background: #111114; color: #e8e8ea;
+         font: 15px/1.5 system-ui, sans-serif; }
+  section { border: 1px solid #26262c; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  .mono { font: .75rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap;
+          background: #0d0d10; border-radius: 6px; padding: .7rem; }
+  [data-sdx-inview] { opacity: 0; transition: opacity .3s; }
+  [data-sdx-inview].is-inview { opacity: 1; }
+  .spacer { height: 1400px; background: linear-gradient(#17171b, #111114); }
+</style>
+</head>
+<body data-sdx-anchor-offset="60" data-sdx-external>
+
+<nav data-sdx-current-nav="partial" id="t-nav">
+  <a href="/examples/flagships.html" id="nav-self">This page</a>
+  <a href="/examples/" id="nav-parent">examples</a>
+  <a href="https://webflow.com" id="nav-ext">Webflow</a>
+</nav>
+
+<div class="read-progress" data-sdx-progress id="t-progress" style="position:fixed;top:0;left:0;height:3px;background:#f82929;z-index:9"></div>
+<header data-sdx-header="hide" id="t-header" style="position:sticky;top:0;background:#17171b;padding:.5rem">Header</header>
+
+<main>
+  <h1>Phase 4 flagships self-test</h1>
+
+  <!-- form-steps + show-when + prefill + extras -->
+  <section>
+    <form data-sdx-form-steps="step" id="t-wizard" action="#">
+      <fieldset data-step>
+        <input name="email" type="email" required placeholder="email" id="wiz-email">
+        <input name="company" data-sdx-prefill="company" id="wiz-company">
+      </fieldset>
+      <fieldset data-step hidden>
+        <select name="plan" id="wiz-plan">
+          <option value="free">free</option><option value="pro">pro</option>
+        </select>
+        <div data-sdx-show-when="plan:pro" id="wiz-pro-block">
+          <input name="vat" placeholder="VAT number">
+        </div>
+        <textarea name="bio" data-sdx-count="20" data-sdx-autogrow id="wiz-bio"></textarea>
+        <span data-count-for="bio" id="wiz-counter"></span>
+      </fieldset>
+      <fieldset data-step hidden><p>Review.</p></fieldset>
+      <button type="button" data-step-prev id="wiz-prev">Back</button>
+      <span data-step-progress id="wiz-progress"></span>
+      <button type="button" data-step-next id="wiz-next">Next</button>
+      <button type="submit" data-step-submit hidden id="wiz-submit">Send</button>
+    </form>
+  </section>
+
+  <!-- swap + ab -->
+  <section>
+    <h2>We build sites for <span data-sdx-swap="utm_term" data-sdx-swap-default="everyone" id="t-swap"></span></h2>
+    <p data-sdx-swap="utm_campaign" data-sdx-swap-map="spring:Spring sale!" data-sdx-swap-default="Welcome" id="t-swap-default"></p>
+    <div data-sdx-ab="heroTest" data-sdx-ab-variant="a" id="ab-a">Variant A</div>
+    <div data-sdx-ab="heroTest" data-sdx-ab-variant="b" hidden id="ab-b">Variant B</div>
+    <button data-sdx-ab-goal="heroTest" id="ab-goal">Start trial</button>
+  </section>
+
+  <!-- favorites -->
+  <section>
+    <span data-sdx-favorites-count id="fav-count">0</span>
+    <button data-sdx-favorite="p1" id="fav-1">♥</button>
+    <button data-sdx-favorite="p2" id="fav-2">♥</button>
+    <div data-sdx-favorites-list id="fav-list">
+      <article><span>Item 1</span><button data-sdx-favorite="p1">♥</button></article>
+      <article><span>Item 2</span><button data-sdx-favorite="p2">♥</button></article>
+      <article><span>Item 3</span><button data-sdx-favorite="p3">♥</button></article>
+      <div data-favorites-empty hidden id="fav-empty">Nothing saved.</div>
+    </div>
+  </section>
+
+  <!-- video + lightbox + inview + countup -->
+  <section>
+    <div data-sdx-video="dQw4w9WgXcQ" id="t-video" style="max-width:320px"></div>
+    <img src="../examples/icons.svg" width="60" data-sdx-lightbox="g1" id="lb-1" alt="one">
+    <img src="../examples/icons.svg" width="60" data-sdx-lightbox="g1" id="lb-2" alt="two">
+    <div data-sdx-inview data-sdx-inview-stagger="50" id="t-inview"><span>a</span><span>b</span></div>
+    <span data-sdx-countup="400" id="t-countup">1,284</span>
+  </section>
+
+  <!-- time + countdown -->
+  <section>
+    <time data-sdx-time="ago" id="t-ago"></time>
+    <span data-sdx-time="date:mm.dd.yy" id="t-date">2026-07-01T12:00:00</span>
+    <div data-sdx-countdown id="t-countdown">
+      <b data-countdown-hours></b>:<b data-countdown-minutes></b>:<b data-countdown-seconds></b>
+    </div>
+    <div data-sdx-countdown="2020-01-01" id="t-countdown-past">over</div>
+  </section>
+
+  <!-- cmdk indexing + hotkey + share -->
+  <section>
+    <div class="cmdk" data-cmdk="pal" data-sdx-cmdk-index="nav,headings" id="t-cmdk">
+      <input data-cmdk-input>
+      <div data-cmdk-empty hidden>No results.</div>
+    </div>
+    <button data-sdx-hotkey="mod+j" id="t-hotkey" onclick="window.__hotkeyFired = true">J</button>
+    <button data-sdx-share data-sdx-share-copied="Copied link" id="t-share">Share</button>
+  </section>
+
+  <!-- accordion upgrades -->
+  <section>
+    <div class="accordion" data-accordion="multiple" id="t-acc">
+      <input data-accordion-search id="acc-search" placeholder="Search FAQ">
+      <details class="accordion__item"><summary class="accordion__header">Alpha question</summary>
+        <div class="accordion__panel"><div class="accordion__panel-inner" id="acc-deep">Alpha body</div></div></details>
+      <details class="accordion__item"><summary class="accordion__header">Beta question</summary>
+        <div class="accordion__panel"><div class="accordion__panel-inner">Beta body</div></div></details>
+      <div data-accordion-no-results hidden id="acc-none">No matches</div>
+    </div>
+  </section>
+
+  <nav data-sdx-scrollspy id="t-spy">
+    <a href="#scroll-target" id="spy-1">Target</a>
+    <a href="#deep-section" id="spy-2">Deep</a>
+  </nav>
+  <a href="#deep-section" id="t-anchor-link">Jump deep</a>
+
+  <section id="scroll-target" style="min-height:600px"><h2 id="h-scroll-target">Scroll target</h2><div class="spacer" style="height:800px"></div></section>
+  <section id="deep-section" style="min-height:1200px"><h2 id="h-deep-section">Deep section</h2><div class="spacer"></div></section>
+
+  <!-- auto-modals -->
+  <dialog class="modal" data-modal="auto1" data-sdx-modal-trigger="delay:300ms" data-sdx-modal-frequency="7d" id="t-auto-modal">
+    <div>Delayed modal <button data-modal-close>×</button></div>
+  </dialog>
+
+  <section><h2>Results</h2><div class="mono" id="results">running…</div></section>
+</main>
+
+<script>
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const $ = (s) => document.querySelector(s);
+  const R = {};
+
+  // Countdown target ~90s out, set before the bundle boots.
+  document.getElementById('t-countdown').setAttribute('data-sdx-countdown',
+    new Date(Date.now() + 90_000).toISOString());
+  // "2 days ago" source for sdx-time.
+  document.getElementById('t-ago').setAttribute('datetime',
+    new Date(Date.now() - 2 * 864e5).toISOString());
+
+  async function run() {
+    // ── wizard: step gating + validation + progress
+    R.wizardStep1 = !$('#t-wizard [data-step]').hidden
+      && $('#wiz-progress').textContent === '1 / 3'
+      && $('#wiz-prev').hidden && $('#wiz-submit').hidden;
+    $('#wiz-next').click(); // email empty → blocked
+    await sleep(30);
+    R.wizardBlocksInvalid = !$('#t-wizard [data-step]').hidden;
+    $('#wiz-email').value = 'a@b.co';
+    $('#wiz-email').dispatchEvent(new Event('input', { bubbles: true }));
+    $('#wiz-next').click();
+    await sleep(30);
+    R.wizardAdvances = $('#t-wizard [data-step]').hidden
+      && $('#wiz-progress').textContent === '2 / 3'
+      && new URL(location.href).searchParams.get('step') === '2';
+
+    // draft persistence (input already fired above; wait out the 400ms debounce)
+    await sleep(600);
+    R.wizardDraftSaved = !!localStorage.getItem('sdx-draft:t-wizard');
+
+    // ── prefill from ?company=Acme
+    R.prefill = $('#wiz-company').value === 'Acme';
+
+    // ── show-when
+    $('#wiz-plan').value = 'pro';
+    $('#wiz-plan').dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(30);
+    R.showWhenShows = !$('#wiz-pro-block').hidden;
+    $('#wiz-plan').value = 'free';
+    $('#wiz-plan').dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(30);
+    R.showWhenHides = $('#wiz-pro-block').hidden
+      && $('#wiz-pro-block input').disabled;
+
+    // ── form extras: counter + autogrow
+    const bio = $('#wiz-bio');
+    const h0 = bio.offsetHeight;
+    bio.value = 'hello there, this is a long bio\nline two\nline three';
+    bio.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(30);
+    R.counter = $('#wiz-counter').textContent.includes('/ 20')
+      && $('#wiz-counter').classList.contains('is-over-limit');
+    R.autogrow = bio.offsetHeight > h0;
+
+    // ── swap (?utm_term=roof-repair) + default path
+    R.swapParam = $('#t-swap').textContent === 'roof repair'
+      && $('#t-swap').getAttribute('data-sdx-swap-matched') === 'param';
+    R.swapDefault = $('#t-swap-default').textContent === 'Welcome';
+
+    // ── ab (?ab-heroTest=b forces variant b)
+    R.abVariant = $('#ab-a').hidden && !$('#ab-b').hidden
+      && document.body.classList.contains('ab-heroTest-b')
+      && SDX.ab.get('heroTest') === 'b';
+    let conv = null;
+    document.addEventListener('sdx-ab:conversion', (e) => { conv = e.detail; }, { once: true });
+    $('#ab-goal').click();
+    await sleep(30);
+    R.abConversion = !!conv && conv.variant === 'b' && conv.test === 'heroTest';
+
+    // ── favorites
+    $('#fav-1').click(); $('#fav-2').click();
+    await sleep(30);
+    R.favToggle = $('#fav-count').textContent === '2'
+      && $('#fav-1').classList.contains('is-favorited')
+      && $('#fav-1').getAttribute('aria-pressed') === 'true';
+    const items = $('#fav-list').querySelectorAll('article');
+    R.favList = !items[0].hidden && !items[1].hidden && items[2].hidden
+      && $('#fav-empty').hidden;
+    SDX.favorites.clear();
+    await sleep(30);
+    R.favClear = $('#fav-count').textContent === '0' && !$('#fav-empty').hidden;
+
+    // ── video facade
+    const facade = $('#t-video .sdx-video-facade');
+    R.videoFacade = !!facade && facade.style.backgroundImage.includes('i.ytimg.com');
+    facade.click();
+    await sleep(30);
+    R.videoSwaps = !!$('#t-video iframe')
+      && $('#t-video iframe').src.includes('youtube-nocookie.com/embed/dQw4w9WgXcQ');
+
+    // ── lightbox
+    $('#lb-1').click();
+    await sleep(60);
+    const lb = document.querySelector('.sdx-lightbox');
+    R.lightboxOpens = !!lb && lb.open
+      && lb.querySelector('[data-lb-counter]').textContent === '1 / 2';
+    lb.querySelector('[data-lb-next]').click();
+    await sleep(30);
+    R.lightboxSteps = lb.querySelector('[data-lb-counter]').textContent === '2 / 2';
+    lb.close();
+
+    // ── inview (element is on-screen region at load? ensure visible)
+    $('#t-inview').scrollIntoView();
+    await sleep(250);
+    R.inview = $('#t-inview').classList.contains('is-inview')
+      && $('#t-inview span:nth-child(2)').style.transitionDelay === '50ms';
+
+    // ── countup (duration 400ms)
+    $('#t-countup').scrollIntoView();
+    await sleep(900);
+    R.countup = $('#t-countup').textContent === '1,284';
+
+    // ── time
+    R.timeAgo = $('#t-ago').textContent.includes('2 days ago');
+    R.timeDate = $('#t-date').textContent === '07.01.26';
+
+    // ── countdown
+    const cdText = $('#t-countdown').textContent.replace(/\s+/g, '');
+    R.countdown = /00:01:[23]\d/.test(cdText) && !$('#t-countdown').classList.contains('is-ended');
+    R.countdownEnded = $('#t-countdown-past').classList.contains('is-ended');
+
+    // ── cmdk indexing
+    R.cmdkIndex = !!$('#t-cmdk [data-sdx-cmdk-generated="nav"]')
+      && !!$('#t-cmdk [data-sdx-cmdk-generated="headings"]')
+      && $('#t-cmdk [data-cmdk-item]') !== null;
+
+    // ── hotkey
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'j', ctrlKey: true, bubbles: true }));
+    await sleep(30);
+    R.hotkey = window.__hotkeyFired === true;
+
+    // ── share (clipboard stubbed)
+    if (navigator.clipboard) {
+      try { navigator.clipboard.writeText = () => Promise.resolve(); } catch (_) {}
+    }
+    $('#t-share').click();
+    await sleep(120);
+    R.share = $('#t-share').textContent === 'Copied link';
+
+    // ── external links (body[data-sdx-external])
+    R.externalLinks = $('#nav-ext').target === '_blank'
+      && ($('#nav-ext').getAttribute('rel') || '').includes('noopener')
+      && !$('#nav-self').target;
+
+    // ── current-nav
+    R.currentNav = $('#nav-self').classList.contains('is-current')
+      && $('#nav-self').getAttribute('aria-current') === 'page'
+      && $('#nav-parent').classList.contains('is-current-parent');
+
+    // ── accordion search + deep link
+    const accSearch = $('#acc-search');
+    accSearch.value = 'beta';
+    accSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(250);
+    const accItems = document.querySelectorAll('#t-acc details');
+    R.accordionSearch = accItems[0].hidden && !accItems[1].hidden && accItems[1].open;
+    accSearch.value = '';
+    accSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(250);
+    location.hash = '#acc-deep';
+    await sleep(150);
+    R.accordionDeepLink = accItems[0].open;
+    history.replaceState(null, '', location.pathname + location.search);
+
+    // ── anchor offset (body offset 60)
+    $('#t-anchor-link').click();
+    await sleep(900);
+    const deep = $('#deep-section');
+    const expected = deep.getBoundingClientRect().top; // should sit ~60px from viewport top
+    R.anchorOffset = Math.abs(expected - 60) < 40;
+
+    // ── scrollspy — headless dump-dom doesn't reliably deliver scroll-induced
+    // IntersectionObserver updates, but the INITIAL callback on observe()
+    // always fires. Inject a fresh spy nav at this scroll position: the
+    // registry MutationObserver auto-wires it (dogfooding), and its initial IO
+    // pass must mark the deep section active.
+    const spy2 = document.createElement('nav');
+    spy2.setAttribute('data-sdx-scrollspy', '');
+    spy2.innerHTML = '<a href="#scroll-target" id="spy2-a">T</a><a href="#deep-section" id="spy2-b">D</a>';
+    $('#t-spy').after(spy2);
+    await sleep(500); // registry re-init debounce (150ms) + IO initial callback
+    R.scrollspy = $('#spy2-b').classList.contains('is-active')
+      && $('#spy2-b').getAttribute('aria-current') === 'true'
+      && !$('#spy2-a').classList.contains('is-active');
+
+    // ── header + progress: scroll listeners are real-browser territory;
+    // dispatch the scroll event the compositor owes us and let their rAF run.
+    window.dispatchEvent(new Event('scroll'));
+    await sleep(120);
+    R.headerHides = $('#t-header').classList.contains('is-hidden');
+    R.progress = parseFloat($('#t-progress').style.width) > 10;
+
+    // ── auto modal (delay:300ms + frequency 7d)
+    R.modalAutoOpen = $('#t-auto-modal').hasAttribute('open');
+    R.modalFrequency = parseInt(localStorage.getItem('sdx-modal-seen:auto1') || '0', 10) > Date.now();
+    SDX.closeModal($('#t-auto-modal'));
+
+    // ── reflect
+    const passed = Object.values(R).filter(Boolean).length;
+    R._summary = `${passed}/${Object.keys(R).length} checks passed`;
+    $('#results').textContent = JSON.stringify(R, null, 2);
+    const dump = document.createElement('script');
+    dump.id = 'verify-dump';
+    dump.type = 'application/json';
+    dump.textContent = JSON.stringify(R);
+    document.body.appendChild(dump);
+  }
+
+  window.addEventListener('load', () => setTimeout(run, 600));
+</script>
+</body>
+</html>
