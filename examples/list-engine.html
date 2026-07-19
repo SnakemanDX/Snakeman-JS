@@ -78,10 +78,15 @@
     <div class="controls" data-filter-zero="disable">
       <fieldset>
         <legend>Search</legend>
-        <input type="search" data-search-input placeholder="Search gear…">
+        <div data-search-wrapper style="position:relative">
+          <input type="search" data-search-input placeholder="Search gear…">
+          <button type="button" data-search-clear title="Clear search">×</button>
+          <div data-suggestions-wrapper style="display:none;position:absolute;top:100%;left:0;right:0;z-index:5;background:#1f1f25;border:1px solid #33333b;border-radius:6px;padding:.35rem;font-size:.82rem"></div>
+        </div>
       </fieldset>
       <fieldset data-filter-group="type">
         <legend>Type</legend>
+        <label class="opt"><input type="checkbox" data-select-all="type" id="type-select-all"><em>All types</em></label>
         <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Guitar">Guitar</span> <span data-filter-count></span></label>
         <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Bass">Bass</span> <span data-filter-count></span></label>
         <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="type" data-filter-value="Synth">Synth</span> <span data-filter-count></span></label>
@@ -91,6 +96,7 @@
         <legend>Era</legend>
         <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="era" data-filter-value="Vintage">Vintage</span> <span data-filter-count></span></label>
         <label class="opt" data-filter-option><input type="checkbox" data-filter-checkbox><span data-filter-label data-filter-category="era" data-filter-value="Modern">Modern</span> <span data-filter-count></span></label>
+        <button type="button" data-clear-category data-filter-category="era" style="margin-top:.4rem;font-size:.75rem">Clear era</button>
       </fieldset>
       <fieldset>
         <legend>Sort</legend>
@@ -107,6 +113,12 @@
         <button type="button" data-clear-all>Clear all</button>
         <button type="button" data-sdx-export data-sdx-target="gear" data-sdx-filename="gear.csv">Export CSV</button>
       </fieldset>
+    </div>
+
+    <!-- Active-filter tag chips (template cloned per active value) -->
+    <div data-tag-container style="display:flex;gap:.4rem;flex-wrap:wrap;min-height:1.6rem;margin-bottom:.5rem"></div>
+    <div data-tag-template style="display:none;align-items:center;gap:.35rem;background:#232329;border:1px solid #3a3a44;border-radius:99px;padding:.15rem .6rem;font-size:.78rem">
+      <span data-tag-text></span><button type="button" data-tag-remove style="all:unset;cursor:pointer;color:#f82929">×</button>
     </div>
 
     <p class="statusline">Showing <strong data-visible-results>…</strong> of <strong data-total-results>…</strong> items · load-all: <strong id="load-status">pending…</strong></p>
@@ -160,6 +172,28 @@
         <span data-supa-pagination-ellipsis-template>…</span>
       </span>
       <button type="button" data-supa-pagination-next>Next ›</button>
+    </div>
+  </section>
+
+  <!-- ═══ A2. Second list — load-more pagination, isolated from gear ═══ -->
+  <section>
+    <h2><code>load-more</code> pagination — second list on the same page</h2>
+    <p class="note">Independent list, its own pagination (paired by name), no cross-talk with the gear list above.</p>
+    <div id="amps" data-sdx-list="amps" data-sdx-limit="3">
+      <div class="w-dyn-items grid">
+        <article class="w-dyn-item"><h3>Amp One</h3></article>
+        <article class="w-dyn-item"><h3>Amp Two</h3></article>
+        <article class="w-dyn-item"><h3>Amp Three</h3></article>
+        <article class="w-dyn-item"><h3>Amp Four</h3></article>
+        <article class="w-dyn-item"><h3>Amp Five</h3></article>
+        <article class="w-dyn-item"><h3>Amp Six</h3></article>
+        <article class="w-dyn-item"><h3>Amp Seven</h3></article>
+        <article class="w-dyn-item"><h3>Amp Eight</h3></article>
+      </div>
+    </div>
+    <div class="pager" data-supa-pagination="amps" data-supa-pagination-mode="load-more">
+      <button type="button" data-supa-pagination-load-more>Load more <span data-supa-pagination-count></span></button>
+      <button type="button" data-supa-pagination-load-all>Load all</button>
     </div>
   </section>
 
@@ -277,6 +311,122 @@
   document.addEventListener('sdx-load:done', () => setTimeout(reflect, 400));
   document.addEventListener('supa-list:render', () => setTimeout(reflect, 400));
   window.addEventListener('load', () => setTimeout(reflect, 2500));
+
+  // ─── Filter-surface self-test (opt-in: ?selftest=1) ───────────
+  // Drives the full filter UI ported from the work repo's filter.js lineage:
+  // select-all, tag chips, clear-category/clear-all, suggestions, recent
+  // searches, search-clear — plus load-more/load-all pagination on a second
+  // list. Results land in #verify-dump2 for headless assertion.
+  if (new URL(location.href).searchParams.get('selftest')) (async () => {
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    const T = {};
+
+    const gearShown = () => $$('#gear .w-dyn-item').filter(n => n.style.display !== 'none').length;
+    const ampsShown = () => $$('#amps .w-dyn-item').filter(n => n.style.display !== 'none').length;
+    const tags = () => $$('[data-tag-container] [data-tag]');
+    const typeCbs = () => $$('[data-filter-group="type"] [data-filter-checkbox]');
+
+    // Wait for sdx-load to merge all gear pages
+    for (let i = 0; i < 60 && !document.getElementById('load-status').textContent.includes('20'); i++) await sleep(200);
+    await sleep(600);
+
+    // select-all: one click activates every type value + creates tags
+    $('#type-select-all').click();
+    await sleep(250);
+    T.selectAllChecks = typeCbs().every(cb => cb.checked);
+    T.selectAllTags = tags().length === 4;
+
+    // partial deselect → indeterminate
+    typeCbs()[0].click(); // uncheck Guitar
+    await sleep(250);
+    T.indeterminate = $('#type-select-all').indeterminate === true && tags().length === 3;
+
+    // tag chip remove → unchecks its checkbox
+    const bassTag = $('[data-tag-container] [data-tag][data-tag-value="Bass"]');
+    bassTag.querySelector('[data-tag-remove]').click();
+    await sleep(250);
+    T.tagRemove = tags().length === 2 && !typeCbs()[1].checked;
+
+    // clear-category only clears its own group
+    $$('[data-filter-group="era"] [data-filter-checkbox]')[0].click(); // Vintage on
+    await sleep(250);
+    const tagsBeforeClear = tags().length; // 2 type + 1 era = 3
+    $('[data-clear-category]').click();
+    await sleep(250);
+    T.clearCategory = tagsBeforeClear === 3 && tags().length === 2
+      && !$$('[data-filter-group="era"] [data-filter-checkbox]')[0].checked;
+
+    // clear-all resets everything
+    $('[data-clear-all]').click();
+    await sleep(300);
+    T.clearAll = tags().length === 0
+      && typeCbs().every(cb => !cb.checked)
+      && gearShown() === 6;
+
+    // suggestions: type 2+ chars → matching items with highlight
+    const search = $('[data-search-input]');
+    const sugg = $('[data-suggestions-wrapper]');
+    search.dispatchEvent(new Event('focus'));
+    search.value = 'salt';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(150);
+    const item = sugg.querySelector('[data-suggestion-item][data-value="Salt Guitar Custom"]');
+    T.suggestionsShow = sugg.style.display === 'block' && !!item
+      && sugg.innerHTML.includes('<strong>');
+
+    // clicking a suggestion applies it as the search
+    item.click();
+    await sleep(500);
+    T.suggestionApplies = search.value === 'Salt Guitar Custom'
+      && gearShown() === 1
+      && $('[data-search-wrapper]').classList.contains('has-value');
+    T.recentSaved = (localStorage.getItem('recentSearches') || '').includes('Salt Guitar Custom');
+
+    // search-clear button
+    $('[data-search-clear]').click();
+    await sleep(500);
+    T.searchClear = search.value === '' && gearShown() === 6
+      && !$('[data-search-wrapper]').classList.contains('has-value');
+
+    // recent searches on empty focus
+    search.dispatchEvent(new Event('focus'));
+    await sleep(150);
+    T.recentShows = sugg.style.display === 'block'
+      && !!sugg.querySelector('[data-recent-searches-label]')
+      && !!sugg.querySelector('[data-suggestion-item="recent"][data-value="Salt Guitar Custom"]');
+    document.body.click(); // outside click hides
+    await sleep(100);
+    T.suggestionsOutsideClose = sugg.style.display === 'none';
+
+    // amps: load-more mode (3-per-page over 8 items)
+    const loadMoreBtn = $('[data-supa-pagination="amps"] [data-supa-pagination-load-more]');
+    const loadAllBtn = $('[data-supa-pagination="amps"] [data-supa-pagination-load-all]');
+    T.ampsInitial = ampsShown() === 3
+      && loadMoreBtn.querySelector('[data-supa-pagination-count]').textContent === '5 more';
+    loadMoreBtn.click();
+    await sleep(250);
+    T.ampsLoadMore = ampsShown() === 6
+      && loadMoreBtn.querySelector('[data-supa-pagination-count]').textContent === '2 more';
+    loadAllBtn.click();
+    await sleep(250);
+    T.ampsLoadAll = ampsShown() === 8
+      && loadMoreBtn.style.display === 'none'
+      && loadAllBtn.style.display === 'none';
+
+    // the two lists never cross-talk
+    T.listsIsolated = gearShown() === 6;
+
+    const passed = Object.values(T).filter(Boolean).length;
+    T._summary = `${passed}/${Object.keys(T).length} filter-surface checks passed`;
+    const dump = document.createElement('script');
+    dump.id = 'verify-dump2';
+    dump.type = 'application/json';
+    dump.textContent = JSON.stringify(T);
+    document.body.appendChild(dump);
+    log(T._summary);
+  })();
 </script>
 </body>
 </html>

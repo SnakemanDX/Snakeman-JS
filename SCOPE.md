@@ -291,6 +291,13 @@ verified against a MutationObserver churn test · events documented · behavior 
 - [x] Verified headless (Chrome `--dump-dom` + in-page state reflector): URL deep-link
       restores filter+sort, sort actually reorders, facet math correct (own-category
       exclusion), json source renders w/ transform + format-fn.
+- [x] **Full filter surface pinned (2026-07-13, post-Phase-4):** the ported-but-unexercised
+      UI from the filter.js lineage now has 16/16 assertions in
+      `examples/list-engine.html?selftest=1` — select-all (+indeterminate), tag chips
+      (create / remove-unchecks), clear-category isolation, clear-all, suggestions with
+      match highlighting, suggestion-click applies search, recent searches (persist +
+      show on empty focus + outside-click close), search-clear, load-more counts,
+      load-all, and two-lists-one-page isolation.
 
 **Latent work-repo bugs found & fixed during the port:**
 1. `Pagination.paginateItems()` called `state.notify()` from inside the pipeline's
