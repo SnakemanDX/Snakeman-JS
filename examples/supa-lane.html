@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 5 — supa lane self-test (mocked client)</title>
+<script>
+  // ─── Mock supabase-js v2 client — installed BEFORE the bundle ───
+  // Every Phase 5 module talks to window.supa; this mock records the calls
+  // and serves fixtures so the contracts are assertable without a backend.
+  window.__MOCK = {
+    calls: [],
+    channels: [],
+    tables: {
+      gear_rt: [
+        { id: 'r1', name: 'Alpha Amp' },
+        { id: 'r2', name: 'Beta Amp' },
+        { id: 'r3', name: 'Gamma Amp' },
+      ],
+      favorites: [
+        { user_id: 'user-1', item_id: 'srv1' },
+      ],
+    },
+  };
+
+  function makeBuilder(table) {
+    const M = window.__MOCK;
+    const state = { table, op: 'select', filters: [], values: null, opts: null, notIn: null, inList: null };
+    const b = {
+      select(cols, opts) { state.op = 'select'; state.opts = opts || null; return b; },
+      eq(col, val) { state.filters.push([col, String(val)]); return b; },
+      in(col, list) { state.inList = [col, list.map(String)]; return b; },
+      not() { return b; },
+      order() { return b; },
+      limit() { return b; },
+      range() { return b; },
+      update(values) { state.op = 'update'; state.values = values; return b; },
+      upsert(rows, opts) { state.op = 'upsert'; state.values = rows; state.opts = opts || null; return b; },
+      delete() { state.op = 'delete'; return b; },
+      then(resolve) {
+        const rows = (M.tables[table] || []).filter(r =>
+          state.filters.every(([c, v]) => String(r[c]) === v));
+        if (state.op === 'select') {
+          if (state.opts && state.opts.head && state.opts.count) {
+            resolve({ count: rows.length, data: null, error: null });
+          } else {
+            resolve({ data: rows.map(r => ({ ...r })), error: null, count: rows.length });
+          }
+        } else if (state.op === 'update') {
+          M.calls.push({ op: 'update', table, values: state.values, filters: state.filters });
+          rows.forEach(r => Object.assign(r, state.values));
+          resolve({ data: null, error: null });
+        } else if (state.op === 'upsert') {
+          M.calls.push({ op: 'upsert', table, rows: state.values, opts: state.opts });
+          const all = M.tables[table] = M.tables[table] || [];
+          for (const row of state.values) {
+            if (!all.some(r => r.user_id === row.user_id && r.item_id === row.item_id)) all.push({ ...row });
+          }
+          resolve({ data: null, error: null });
+        } else if (state.op === 'delete') {
+          M.calls.push({ op: 'delete', table, filters: state.filters, inList: state.inList });
+          if (state.inList) {
+            const [col, list] = state.inList;
+            M.tables[table] = (M.tables[table] || []).filter(r =>
+              !(state.filters.every(([c, v]) => String(r[c]) === v) && list.includes(String(r[col]))));
+          }
+          resolve({ data: null, error: null });
+        }
+      },
+    };
+    return b;
+  }
+
+  window.supa = {
+    from: makeBuilder,
+    storage: {
+      from(bucket) {
+        return {
+          upload(path, file) {
+            window.__MOCK.calls.push({ op: 'storage.upload', bucket, path, size: file.size });
+            return Promise.resolve({ data: { path }, error: null });
+          },
+          getPublicUrl(path) {
+            return { data: { publicUrl: 'https://mock.storage/' + path } };
+          },
+        };
+      },
+    },
+    channel(name) {
+      const ch = {
+        name, table: null, _cbs: [],
+        on(type, params, cb) { this.table = params.table; this._cbs.push(cb); return this; },
+        subscribe() { window.__MOCK.channels.push(this); return this; },
+        unsubscribe() {},
+      };
+      return ch;
+    },
+    auth: {
+      getUser: () => Promise.resolve({ data: { user: { id: 'user-1', email: 'test@test.dev' } }, error: null }),
+      getSession: () => Promise.resolve({ data: { session: { access_token: 'mock-token' } } }),
+      onAuthStateChange(cb) { window.__authCb = cb; return { data: { subscription: { unsubscribe() {} } } }; },
+    },
+  };
+
+  // Local favorites BEFORE the bundle: 'loc1' exists only locally,
+  // 'srv1' exists only on the (mock) server — the merge must union them.
+  try { localStorage.setItem('sdx-favorites', JSON.stringify(['loc1'])); } catch (e) {}
+
+  window.__CFG = { debug: true, supabaseUrl: 'https://mock.supabase.co', supabaseAnonKey: 'mock' };
+</script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 1.5rem; background: #111114; color: #e8e8ea; font: 15px/1.5 system-ui, sans-serif; }
+  section { border: 1px solid #26262c; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  .mono { font: .75rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; background: #0d0d10; border-radius: 6px; padding: .7rem; }
+  [data-supa-edit] { cursor: text; }
+  .is-editing { outline: 2px solid #f82929; }
+</style>
+</head>
+<body data-supa-favorites-sync>
+<main>
+  <h1>Phase 5 supa lane self-test</h1>
+
+  <section>
+    <h2>realtime + inline edit</h2>
+    <div id="rt" data-supa-list data-supa-source="supabase-table" data-supa-table="gear_rt"
+         data-supa-limit="10" data-supa-realtime data-supa-realtime-debounce="50">
+      <article class="w-dyn-item" data-supa-template>
+        <h3 data-supa-text="name" data-supa-edit="name"></h3>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>live count</h2>
+    <span id="cnt" data-supa-count="gear_rt" data-supa-count-realtime>…</span> items in gear_rt
+  </section>
+
+  <section>
+    <h2>upload</h2>
+    <label class="dropzone" id="up-ok" data-supa-upload data-supa-bucket="assets"
+           data-supa-path="up/{user.id}/{name}" data-supa-accept="image/*" data-supa-max-size="1MB">
+      <input type="file">
+      <progress hidden></progress>
+      <img data-supa-upload-result hidden width="40" alt="">
+    </label>
+    <input type="text" data-supa-fills id="up-url" placeholder="uploaded url lands here">
+
+    <label class="dropzone" id="up-reject" data-supa-upload data-supa-bucket="assets"
+           data-supa-max-size="1KB">
+      <input type="file">
+    </label>
+  </section>
+
+  <section>
+    <h2>favorites (synced to account)</h2>
+    <button data-sdx-favorite="loc1">♥ loc1</button>
+    <button data-sdx-favorite="srv1">♥ srv1</button>
+    <button data-sdx-favorite="new1" id="fav-new">♥ new1</button>
+    <span data-sdx-favorites-count>0</span>
+  </section>
+
+  <section><h2>Results</h2><div class="mono" id="results">running…</div></section>
+</main>
+
+<script>
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const $ = (s) => document.querySelector(s);
+  const M = window.__MOCK;
+  const R = {};
+
+  const rtRows = () => document.querySelectorAll('#rt [data-supa-row-id]').length;
+
+  async function run() {
+    // Let engine boot + initial merge settle
+    await sleep(800);
+
+    // ── list rendered from the mocked supabase-table source
+    R.listRenders = rtRows() === 3;
+
+    // ── realtime: subscribed, change event fires, list reloads
+    const rtChannel = M.channels.find(c => c.table === 'gear_rt' && c.name.startsWith('sdx-realtime'));
+    R.realtimeSubscribed = !!rtChannel;
+    let rtEvent = null;
+    document.addEventListener('supa-realtime:change', (e) => { rtEvent = e.detail; }, { once: true });
+    const countBefore = $('#cnt').textContent;
+    M.tables.gear_rt.push({ id: 'r4', name: 'Delta Amp' });
+    // Deliver the change to EVERY gear_rt subscriber (the list's channel AND
+    // the counter's) — that's what Supabase Realtime does.
+    M.channels.filter(c => c.table === 'gear_rt').forEach(ch =>
+      ch._cbs.forEach(cb => cb({ eventType: 'INSERT', new: { id: 'r4', name: 'Delta Amp' }, old: null })));
+    await sleep(500);
+    R.realtimeReloads = rtRows() === 4
+      && !!rtEvent && rtEvent.eventType === 'INSERT' && rtEvent.new.id === 'r4';
+
+    // ── count: 3 at boot, refreshed to 4 by its own realtime watcher
+    await sleep(400);
+    R.countLive = countBefore === '3'
+      && $('#cnt').textContent === '4'
+      && $('#cnt').classList.contains('is-loaded');
+
+    // ── inline edit: dblclick → contenteditable → Enter commits an UPDATE
+    const editEl = document.querySelector('#rt [data-supa-row-id] [data-supa-edit]');
+    const rowId = editEl.closest('[data-supa-row-id]').getAttribute('data-supa-row-id');
+    let savedEvent = null;
+    document.addEventListener('supa-edit:saved', (e) => { savedEvent = e.detail; }, { once: true });
+    editEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    await sleep(50);
+    R.editStarts = editEl.getAttribute('contenteditable') === 'true'
+      && editEl.classList.contains('is-editing');
+    editEl.textContent = 'Renamed Amp';
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await sleep(200);
+    const updateCall = M.calls.find(c => c.op === 'update' && c.table === 'gear_rt');
+    R.editSaves = !!updateCall
+      && updateCall.values.name === 'Renamed Amp'
+      && updateCall.filters.some(([c, v]) => c === 'id' && v === rowId)
+      && editEl.textContent === 'Renamed Amp'
+      && !editEl.classList.contains('is-editing')
+      && !!savedEvent;
+
+    // ── upload: file lands in the bucket at the templated path
+    let upEvent = null;
+    document.addEventListener('supa:upload-success', (e) => { upEvent = e.detail; }, { once: true });
+    const okInput = $('#up-ok input');
+    const dt = new DataTransfer();
+    dt.items.add(new File(['fake-image-bytes'], 'pic.png', { type: 'image/png' }));
+    okInput.files = dt.files;
+    okInput.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(400);
+    const upCall = M.calls.find(c => c.op === 'storage.upload');
+    R.uploadStores = !!upCall && upCall.bucket === 'assets' && upCall.path === 'up/user-1/pic.png';
+    R.uploadResult = $('#up-ok [data-supa-upload-result]').src === 'https://mock.storage/up/user-1/pic.png'
+      && !$('#up-ok [data-supa-upload-result]').hidden
+      && $('#up-url').value === 'https://mock.storage/up/user-1/pic.png'
+      && $('#up-ok').classList.contains('is-done')
+      && !!upEvent && upEvent.size > 0;
+
+    // ── upload rejection: over the size cap → error, no storage call
+    let upError = null;
+    document.addEventListener('supa:upload-error', (e) => { upError = e.detail; }, { once: true });
+    const callsBefore = M.calls.filter(c => c.op === 'storage.upload').length;
+    const bigInput = $('#up-reject input');
+    const dt2 = new DataTransfer();
+    dt2.items.add(new File([new Uint8Array(5000)], 'big.bin', { type: 'application/octet-stream' }));
+    bigInput.files = dt2.files;
+    bigInput.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(300);
+    R.uploadRejects = !!upError
+      && $('#up-reject').classList.contains('is-error')
+      && M.calls.filter(c => c.op === 'storage.upload').length === callsBefore;
+
+    // ── favorites merge already ran at boot: server srv1 pulled down,
+    //    local loc1 pushed up
+    R.favoritesPulled = SDX.favorites.has('srv1');
+    const mergeUpsert = M.calls.find(c => c.op === 'upsert' && c.table === 'favorites'
+      && c.rows.some(r => r.item_id === 'loc1' && r.user_id === 'user-1'));
+    R.favoritesPushed = !!mergeUpsert
+      && M.tables.favorites.some(r => r.item_id === 'loc1');
+
+    // ── later change: add → debounced upsert; remove → delete .in()
+    $('#fav-new').click();
+    await sleep(1000);
+    R.favoritesAddSyncs = M.tables.favorites.some(r => r.item_id === 'new1');
+    SDX.favorites.remove('srv1');
+    await sleep(1000);
+    const delCall = M.calls.find(c => c.op === 'delete' && c.table === 'favorites');
+    R.favoritesRemoveSyncs = !!delCall
+      && delCall.inList && delCall.inList[1].includes('srv1')
+      && !M.tables.favorites.some(r => r.item_id === 'srv1');
+
+    // ── reflect
+    const passed = Object.values(R).filter(Boolean).length;
+    R._summary = `${passed}/${Object.keys(R).length} supa-lane checks passed`;
+    $('#results').textContent = JSON.stringify(R, null, 2);
+    const dump = document.createElement('script');
+    dump.id = 'verify-dump';
+    dump.type = 'application/json';
+    dump.textContent = JSON.stringify(R);
+    document.body.appendChild(dump);
+  }
+
+  window.addEventListener('load', () => setTimeout(run, 400));
+</script>
+</body>
+</html>

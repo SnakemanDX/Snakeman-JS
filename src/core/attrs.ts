@@ -63,16 +63,20 @@ export function eachNew(
   fn: (el: HTMLElement) => void
 ): void {
   const sentinel = `data-sdx-init-${name}`;
-  // Elements carrying data-mtek-init were wired by a live global-behaviors.js
-  // this session (its sentinel is runtime-only — server markup never has it).
-  // Skipping them makes element wiring single-owner in ANY script load order
-  // (coexistence, SCOPE.md Phase 3).
   const guarded = selector
     .split(',')
-    .map(part => `${part.trim()}:not([${sentinel}]):not([data-mtek-init])`)
+    .map(part => `${part.trim()}:not([${sentinel}])`)
     .join(',');
 
   (root || document).querySelectorAll<HTMLElement>(guarded).forEach(el => {
+    // Elements stamped data-mtek-init by a live global-behaviors.js are
+    // foreign-owned — skip them so wiring is single-owner in any load order
+    // (coexistence, SCOPE.md Phase 3). Our own component lane stamps the
+    // value "sdx", which must NOT block sibling sdx modules from wiring the
+    // same element (e.g. supa-upload on an sdx-dropzone) — so the check is
+    // value-aware and lives here rather than in the selector.
+    const mtek = el.getAttribute('data-mtek-init');
+    if (mtek !== null && mtek !== 'sdx') return;
     fn(el);
     el.setAttribute(sentinel, '');
   });

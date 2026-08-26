@@ -177,9 +177,11 @@ e.g. a form with validate + time-gate + shield stacked.
 > whole lane — the generated equivalent of global-behaviors.js. When the bundle owns
 > the page it also aliases `window.MTek`, so existing `MTek.toast()`-style page code
 > keeps working after a script swap. |
-| `data-supa-realtime` / `initRealtime` | 🔭 planned | Supabase Realtime channel subscription, re-binds matching elements on change |
-| `data-supa-edit` / `initEdit` | 🔭 planned | Click-to-edit on a bound element, PATCHes the row inline |
-| `data-supa-upload` / `initUpload` | 🔭 planned | Drag-and-drop to a storage bucket via your `uploadFile` function with progress |
+| `data-supa-realtime` / `initRealtime` | ✅ shipped (Phase 5) | Live lists: Postgres-changes subscription reloads the engine list (debounced); cancelable `supa-realtime:change` for surgical updates; auto-unsubscribes on element removal; RLS applies |
+| `data-supa-edit` / `initEdit` | ✅ shipped (Phase 5) | Inline click/dblclick-to-edit on bound fields; Enter/blur saves via table update or `PATCH endpoint/<id>`; Esc cancels; cancelable commit event for custom backends |
+| `data-supa-upload` / `initUpload` | ✅ shipped (Phase 5) | Storage-bucket or multipart-endpoint uploads with `{user.id}/{ts}/{ext}` path templating, accept/max-size validation, result preview + `[data-supa-fills]` autofill; composes with sdx-dropzone |
+| `data-supa-count` / `initCount` | ✅ shipped (Phase 5) | Live "1,284 members" counters from a table (RLS-scoped, `data-supa-where` filters) or edge endpoint; `data-supa-count-realtime` keeps them fresh; pairs with sdx-countup |
+| `data-supa-favorites-sync` / `initFavoritesSync` | ✅ shipped (Phase 5) ⭐ | The sdx→supa bridge: local favorites merge with the signed-in user's server set (union), then stay synced on every change |
 
 The ported list-engine core (hook pipeline, typed emitter/refs, URL-state
 read/write) lives under `src/core/` and is exported from the ESM flavor
@@ -379,6 +381,7 @@ The `examples/` folder has isolated, mocked demos for each module:
 | `examples/list-engine.html` | Phase 2 engine — zero-backend Webflow-style list: sdx-load merges fake pagination pages (8→20 items), then filter + facet counts + search + sort + pagination + CSV export, plus a json-source list with transform/format-fn/slots |
 | `examples/components.html` | Phase 3 component lane self-test on real M-Tek CSS — drives all 14 components programmatically (27 assertions) and reflects results into the page |
 | `examples/flagships.html` | Phase 4 self-test — wizard + drafts, show-when, prefill, swap/AB (via URL params), favorites, video facade, lightbox, cmdk indexing, hotkeys, scroll cluster, time cluster (39 assertions) |
+| `examples/supa-lane.html` | Phase 5 self-test against a scripted supabase-js mock — realtime reload, live counts, inline edit commits, upload path templating + rejection, favorites account merge/sync (13 assertions) |
 
 For a **composition** demo — supa-bind rendering into real marketing components
 rather than minimal sample HTML — see the companion

@@ -81,6 +81,11 @@ const STANDALONE_MODULES = [
   { entry: 'auth',               out: 'supa-auth' },
   { entry: 'list',               out: 'supa-list' },
   { entry: 'form',               out: 'supa-form' },
+  { entry: 'realtime',           out: 'supa-realtime' },
+  { entry: 'edit',               out: 'supa-edit' },
+  { entry: 'upload',             out: 'supa-upload' },
+  { entry: 'supa-count',         out: 'supa-count' },
+  { entry: 'favorites-sync',     out: 'supa-favorites-sync' },
 ];
 
 const builds = [

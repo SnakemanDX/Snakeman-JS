@@ -391,10 +391,40 @@ shuffled the collection a little more (exposed by the unsorted-list regression:
 item #7 rendered first). Reorder now uses the full sort-stage result, so DOM order
 is stable with or without an active sort.
 
-### Phase 5 — supa lane completion (v0.7)
-- [ ] supa-realtime, supa-edit, supa-upload (stub APIs already sketched)
-- [ ] supa-count, favorites→Supabase sync
-- [ ] supa-vote (backlog gate: dedupe strategy)
+### Phase 5 — supa lane completion (v0.7) ✅ DONE 2026-07-13
+- [x] **supa-realtime** — `data-supa-realtime` on a list subscribes to Postgres changes
+      (optional `-filter`, `-debounce`); fires cancelable `supa-realtime:change` then
+      reloads the engine list (preventDefault to take over surgically). Channels close
+      when the element leaves the DOM. RLS applies naturally.
+- [x] **supa-edit** — delegated (clone-safe) inline editing: `data-supa-edit="field"`
+      + `-trigger="click|dblclick"`; contenteditable in place, Enter/blur commits,
+      Esc cancels. Saves via `supa.from(table).update()` or `PATCH endpoint/<id>`
+      (stub's convention); cancelable `supa-edit:commit` for custom backends;
+      revert + `supa-edit:error` on failure.
+- [x] **supa-upload** — bucket mode (Storage upload → getPublicUrl) or multipart
+      endpoint mode; `data-supa-path` templating (`{name} {ext} {ts} {rand}
+      {user.id}` per the stub); accept/max-size validation; `[data-supa-upload-result]`
+      + `[data-supa-fills]` autofill; `supa:upload-start/-success/-error`; composes
+      with sdx-dropzone (drag-drop → change → upload).
+- [x] **supa-count** — `data-supa-count="table"` (head+exact count, `data-supa-where`
+      filters, RLS applies) or edge endpoint; Intl-grouped rendering;
+      `data-supa-count-realtime` keeps it live; composes with sdx-countup.
+- [x] **supa-favorites-sync** ⭐ the sdx→supa bridge — `data-supa-favorites-sync` on
+      body: signed-out stays local; on sign-in the sets MERGE (server-only ids pulled,
+      local-only pushed); later changes push diffs (upsert/delete). Table shape +
+      column names configurable via `__CFG.favoritesSync`.
+- [ ] supa-vote — stays backlog (gate: anonymous dedupe strategy)
+- [x] Verified against a scripted supabase-js mock: `examples/supa-lane.html` —
+      **13/13** (render, subscribe, change→reload, live count, edit commit w/ correct
+      update args, upload path templating + fills + size rejection, merge pull+push,
+      diff push, delete-on-remove). Real-project smoke test remains a user step.
+
+**Bug found & fixed during Phase 5:** the Phase 3 coexistence guard in `eachNew`
+skipped ANY `[data-mtek-init]` element — including our own component lane's "sdx"
+stamps — so sdx modules blocked each other from sharing an element (exposed by
+supa-upload on an sdx-dropzone, the documented pairing). The guard is now
+value-aware: only stamps from the real global-behaviors.js are foreign. Dual-load
+coexistence re-verified both directions.
 
 ### 1.0 criteria
 - [ ] Docs site (module pages generated from the catalog above)

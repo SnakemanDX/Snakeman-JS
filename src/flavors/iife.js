@@ -71,14 +71,14 @@ import '../modules/sdx-share.js';
 import '../modules/sdx-external-links.js';
 import '../modules/sdx-current-nav.js';
 
-// Backend lane (data-supa-*)
+// Backend lane (data-supa-* — Phase 5 complete)
 import '../modules/supa-auth.js';
 import '../modules/supa-form.js';
-
-// Phase 5 stubs (register but no-op until built — see SCOPE.md §7)
 import '../modules/supa-realtime.js';
 import '../modules/supa-edit.js';
 import '../modules/supa-upload.js';
+import '../modules/supa-count.js';
+import '../modules/supa-favorites-sync.js';
 
 // --- Boot ---
 

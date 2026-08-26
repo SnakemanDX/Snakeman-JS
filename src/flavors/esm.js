@@ -111,6 +111,8 @@ export { initCurrentNav } from '../modules/sdx-current-nav.js';
 export { initRealtime } from '../modules/supa-realtime.js';
 export { initEdit }     from '../modules/supa-edit.js';
 export { initUpload }   from '../modules/supa-upload.js';
+export { initCount }    from '../modules/supa-count.js';
+export { initFavoritesSync } from '../modules/supa-favorites-sync.js';
 
 // Format helpers (used internally by supa-list, exported for direct use)
 export { formatValue, formatDate, formatCurrency, formatNumber } from '../utils/format.js';
