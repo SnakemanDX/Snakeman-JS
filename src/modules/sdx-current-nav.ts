@@ -23,9 +23,13 @@ export function initCurrentNav(root?: ParentNode): void {
     const here = normalize(window.location.pathname);
 
     nav.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
-      let path = '';
-      try { path = normalize(new URL(a.href, window.location.href).pathname); } catch (_) { return; }
-      if (new URL(a.href, window.location.href).hostname !== window.location.hostname) return;
+      let url: URL;
+      try { url = new URL(a.href, window.location.href); } catch (_) { return; }
+      if (url.hostname !== window.location.hostname) return;
+      // A same-page fragment link points at a SECTION, not a page — marking it
+      // aria-current="page" would be wrong (that's scrollspy's job).
+      const path = normalize(url.pathname);
+      if (url.hash && path === here) return;
 
       if (path === here) {
         a.setAttribute('aria-current', 'page');

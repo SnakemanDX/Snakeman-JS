@@ -1,4 +1,4 @@
 node_modules/
-dist/
+# dist/ is COMMITTED: jsDelivr and GitHub Pages serve straight from the repo
 *.log
 .DS_Store

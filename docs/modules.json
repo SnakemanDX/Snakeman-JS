@@ -1,0 +1,582 @@
+[
+  {
+    "code": "S-01",
+    "name": "Icons",
+    "lane": "SITE",
+    "trigger": "data-icon",
+    "star": false,
+    "summary": "Sprite-based SVG icons from any static host. Size, color, stroke, and accessible titles via attributes.",
+    "snippet": "<span data-icon=\"arrow-right\"></span>\n<span data-icon=\"check\" data-icon-color=\"#5ecc6e\" data-icon-title=\"Done\"></span>",
+    "id": "S-01"
+  },
+  {
+    "code": "S-02",
+    "name": "Input masks",
+    "lane": "SITE",
+    "trigger": "data-mask",
+    "star": false,
+    "summary": "IMask patterns and presets on any input. The library loads IMask from CDN only when a mask is present.",
+    "snippet": "<input data-mask=\"000-000-0000\">\n<input data-mask-preset=\"phone-us-optional-int\">",
+    "id": "S-02"
+  },
+  {
+    "code": "S-03",
+    "name": "Select placeholder",
+    "lane": "SITE",
+    "trigger": "data-hide-placeholder",
+    "star": false,
+    "summary": "The first empty option shows as the closed label but disappears from the open list.",
+    "snippet": "<select data-hide-placeholder>\n  <option value=\"\">choose one…</option>\n  <option>Alpha</option>\n</select>",
+    "id": "S-03"
+  },
+  {
+    "code": "S-04",
+    "name": "Anchor offset",
+    "lane": "SITE",
+    "trigger": "data-sdx-anchor-offset",
+    "star": false,
+    "summary": "Smooth anchor scrolling that respects a sticky header. Fixed pixel offset or live-measured from a selector.",
+    "snippet": "<body data-sdx-anchor-offset=\"auto:.nav\">",
+    "id": "S-04"
+  },
+  {
+    "code": "S-05",
+    "name": "Scrollspy",
+    "lane": "SITE",
+    "trigger": "data-sdx-scrollspy",
+    "star": false,
+    "summary": "Section-aware navigation: the link whose section is on screen gets is-active and aria-current.",
+    "snippet": "<nav data-sdx-scrollspy>\n  <a href=\"#intro\">Intro</a>\n  <a href=\"#pricing\">Pricing</a>\n</nav>",
+    "id": "S-05"
+  },
+  {
+    "code": "S-06",
+    "name": "Smart header",
+    "lane": "SITE",
+    "trigger": "data-sdx-header",
+    "star": false,
+    "summary": "Hide the header on the way down, bring it back on the way up. Or shrink it past a threshold. CSS owns the animation.",
+    "snippet": "<nav class=\"nav\" data-sdx-header=\"hide\">…</nav>",
+    "id": "S-06"
+  },
+  {
+    "code": "S-07",
+    "name": "Reading progress",
+    "lane": "SITE",
+    "trigger": "data-sdx-progress",
+    "star": false,
+    "summary": "A progress bar tracking scroll through the page or one article. Width and a CSS custom property.",
+    "snippet": "<div class=\"read-progress\" data-sdx-progress=\"#post\"></div>",
+    "id": "S-07"
+  },
+  {
+    "code": "S-08",
+    "name": "In-view reveals",
+    "lane": "SITE",
+    "trigger": "data-sdx-inview",
+    "star": false,
+    "summary": "Scroll-into-view classes with optional child stagger. Replaces hand-built Webflow Interactions for the common case. Reduced-motion safe.",
+    "snippet": "<ul data-sdx-inview data-sdx-inview-stagger=\"80\">\n  <li>…</li><li>…</li>\n</ul>",
+    "id": "S-08"
+  },
+  {
+    "code": "S-09",
+    "name": "Video facades",
+    "lane": "SITE",
+    "trigger": "data-sdx-video",
+    "star": true,
+    "summary": "YouTube and Vimeo embeds as click-to-load posters. The iframe and its megabyte of player code load on click, not at page parse.",
+    "snippet": "<div data-sdx-video=\"dQw4w9WgXcQ\" data-sdx-video-title=\"Product tour\"></div>",
+    "id": "S-09"
+  },
+  {
+    "code": "S-10",
+    "name": "Human time",
+    "lane": "SITE",
+    "trigger": "data-sdx-time",
+    "star": false,
+    "summary": "Relative time and locale date presets on any element. Fixes stiff CMS date rendering without touching the CMS.",
+    "snippet": "<time datetime=\"2026-07-01\" data-sdx-time=\"ago\"></time>\n<span data-sdx-time=\"date:mm.dd.yy\">2026-07-01</span>",
+    "id": "S-10"
+  },
+  {
+    "code": "S-11",
+    "name": "Countdown",
+    "lane": "SITE",
+    "trigger": "data-sdx-countdown",
+    "star": false,
+    "summary": "Countdown to a date with styleable unit slots or plain text. Fires an end event and swaps to an ended state.",
+    "snippet": "<div data-sdx-countdown=\"2026-09-01T10:00:00\">\n  <b data-countdown-days></b>d <b data-countdown-hours></b>h\n</div>",
+    "id": "S-11"
+  },
+  {
+    "code": "S-12",
+    "name": "Count-up stats",
+    "lane": "SITE",
+    "trigger": "data-sdx-countup",
+    "star": false,
+    "summary": "Numbers animate up when scrolled into view. Prefixes, suffixes, decimals, and thousands separators survive.",
+    "snippet": "<span data-sdx-countup>1,284</span>\n<span data-sdx-countup>$4.9M</span>",
+    "id": "S-12"
+  },
+  {
+    "code": "S-13",
+    "name": "Native share",
+    "lane": "SITE",
+    "trigger": "data-sdx-share",
+    "star": false,
+    "summary": "The OS share sheet where it exists, copy-the-link where it does not.",
+    "snippet": "<button data-sdx-share data-sdx-share-title=\"Read this\">Share</button>",
+    "id": "S-13"
+  },
+  {
+    "code": "S-14",
+    "name": "External links",
+    "lane": "SITE",
+    "trigger": "data-sdx-external",
+    "star": false,
+    "summary": "Every outbound link in the container opens in a new tab with rel=noopener noreferrer.",
+    "snippet": "<body data-sdx-external>",
+    "id": "S-14"
+  },
+  {
+    "code": "S-15",
+    "name": "Current nav",
+    "lane": "SITE",
+    "trigger": "data-sdx-current-nav",
+    "star": false,
+    "summary": "Correct current-page marking where Webflow's w--current misses, including collection pages and section parents.",
+    "snippet": "<nav data-sdx-current-nav=\"partial\">…</nav>",
+    "id": "S-15"
+  },
+  {
+    "code": "C-01",
+    "name": "Modal + trigger engine",
+    "lane": "COMPONENTS",
+    "trigger": "data-modal-open",
+    "star": true,
+    "summary": "Native dialog modals with focus management, plus auto-open triggers: exit intent, scroll depth, delay, and frequency capping. A popup tool in four attributes.",
+    "snippet": "<dialog class=\"modal\" data-modal=\"newsletter\"\n        data-sdx-modal-trigger=\"exit, scroll:60\"\n        data-sdx-modal-frequency=\"7d\">…</dialog>",
+    "id": "C-01"
+  },
+  {
+    "code": "C-02",
+    "name": "Toast",
+    "lane": "COMPONENTS",
+    "trigger": "data-toast",
+    "star": false,
+    "summary": "Toast notifications with variants, positions, and durations. Attribute-triggered or SDX.toast() from code. Alerts and banners dismiss through the same module.",
+    "snippet": "<button data-toast=\"Saved.\" data-toast-variant=\"success\">Save</button>",
+    "id": "C-02"
+  },
+  {
+    "code": "C-03",
+    "name": "Copy to clipboard",
+    "lane": "COMPONENTS",
+    "trigger": "data-copy",
+    "star": false,
+    "summary": "Copies the attribute value and swaps the trigger to feedback text for 1.5 seconds.",
+    "snippet": "<button data-copy=\"npm i snakeman-ux\" data-copy-feedback=\"Copied.\">npm i snakeman-ux</button>",
+    "id": "C-03"
+  },
+  {
+    "code": "C-04",
+    "name": "Popover",
+    "lane": "COMPONENTS",
+    "trigger": "data-popover-trigger",
+    "star": false,
+    "summary": "Dropdown panels with viewport-aware placement flipping and outside-click close.",
+    "snippet": "<div class=\"popover\">\n  <button data-popover-trigger=\"m1\">Options</button>\n  <div class=\"popover__panel\" data-popover-panel data-placement=\"bottom-start\">…</div>\n</div>",
+    "id": "C-04"
+  },
+  {
+    "code": "C-05",
+    "name": "Command palette",
+    "lane": "COMPONENTS",
+    "trigger": "data-cmdk",
+    "star": true,
+    "summary": "A cmd+K palette with fuzzy filtering and keyboard navigation. Site indexing builds it from your nav, headings, and CMS lists automatically. This page runs one.",
+    "snippet": "<div class=\"cmdk\" data-cmdk=\"main\" data-sdx-cmdk-index=\"nav, headings, cms\">\n  <input data-cmdk-input>\n  <div data-cmdk-empty hidden>No results.</div>\n</div>",
+    "id": "C-05"
+  },
+  {
+    "code": "C-06",
+    "name": "Hotkeys",
+    "lane": "COMPONENTS",
+    "trigger": "data-sdx-hotkey",
+    "star": false,
+    "summary": "Keyboard chords click elements. mod matches Ctrl or Cmd. Typing-safe by default.",
+    "snippet": "<button data-sdx-hotkey=\"mod+k\" data-cmdk-open=\"main\">Search</button>",
+    "id": "C-06"
+  },
+  {
+    "code": "C-07",
+    "name": "Drawer",
+    "lane": "COMPONENTS",
+    "trigger": "data-drawer-toggle",
+    "star": false,
+    "summary": "Nav drawer with ARIA wiring and Escape to close.",
+    "snippet": "<button data-drawer-toggle=\"nav\">Menu</button>\n<nav class=\"nav__drawer\" data-drawer=\"nav\">…</nav>",
+    "id": "C-07"
+  },
+  {
+    "code": "C-08",
+    "name": "Accordion",
+    "lane": "COMPONENTS",
+    "trigger": "data-accordion",
+    "star": false,
+    "summary": "Native details elements with single-open enforcement, ARIA regions, hash deep links that open the right item, and built-in FAQ search.",
+    "snippet": "<div class=\"accordion\" data-accordion=\"single\">\n  <input data-accordion-search placeholder=\"Search FAQ\">\n  <details class=\"accordion__item\">…</details>\n</div>",
+    "id": "C-08"
+  },
+  {
+    "code": "C-09",
+    "name": "Tabs",
+    "lane": "COMPONENTS",
+    "trigger": "data-tabs",
+    "star": false,
+    "summary": "Two dialects, one module: role-wired tabs with autoplay progress bars, and URL-synced tabs that survive reload and share as links.",
+    "snippet": "<div class=\"tabs\" data-tabs data-tabs-sync=\"view\" data-tabs-autoplay=\"true\">…</div>",
+    "id": "C-09"
+  },
+  {
+    "code": "C-10",
+    "name": "Carousel",
+    "lane": "COMPONENTS",
+    "trigger": "data-carousel",
+    "star": false,
+    "summary": "Scroll-snap carousel: prev/next, generated dots with progress fill, autoplay with hover pause, loop, responsive slides-per-view.",
+    "snippet": "<div class=\"carousel\" data-carousel data-carousel-loop=\"true\" data-slides-md=\"2\">…</div>",
+    "id": "C-10"
+  },
+  {
+    "code": "C-11",
+    "name": "Range slider",
+    "lane": "COMPONENTS",
+    "trigger": ".range",
+    "star": false,
+    "summary": "Progress fill, live value output, and an optional floating bubble that tracks the thumb.",
+    "snippet": "<label class=\"range\" data-bubble>\n  <input type=\"range\" class=\"range__input\" min=\"0\" max=\"100\">\n  <output class=\"range__value\"></output>\n</label>",
+    "id": "C-11"
+  },
+  {
+    "code": "C-12",
+    "name": "Combobox",
+    "lane": "COMPONENTS",
+    "trigger": "data-combobox",
+    "star": false,
+    "summary": "Autocomplete with full ARIA wiring, keyboard navigation, filtering, and an empty state.",
+    "snippet": "<div class=\"combobox\" data-combobox>\n  <input class=\"combobox__input\">\n  <div class=\"combobox__list\" hidden>…</div>\n</div>",
+    "id": "C-12"
+  },
+  {
+    "code": "C-13",
+    "name": "Number stepper",
+    "lane": "COMPONENTS",
+    "trigger": "data-number-step",
+    "star": false,
+    "summary": "Plus/minus stepping that respects min, max, and step precision, and disables buttons at the bounds.",
+    "snippet": "<div class=\"number-input\">\n  <button data-number-step=\"-1\">−</button>\n  <input class=\"number-input__input\" type=\"number\" min=\"0\" max=\"10\">\n  <button data-number-step=\"1\">+</button>\n</div>",
+    "id": "C-13"
+  },
+  {
+    "code": "C-14",
+    "name": "OTP input",
+    "lane": "COMPONENTS",
+    "trigger": "data-otp",
+    "star": false,
+    "summary": "PIN digits with auto-advance, backspace-to-previous, smart paste splitting, and a completion event.",
+    "snippet": "<div class=\"otp\" data-otp>\n  <input class=\"otp__digit\" maxlength=\"1\"> ×6\n</div>",
+    "id": "C-14"
+  },
+  {
+    "code": "C-15",
+    "name": "Dropzone",
+    "lane": "COMPONENTS",
+    "trigger": ".dropzone",
+    "star": false,
+    "summary": "Drag-over styling and dropped files forwarded to the wrapped file input. Pairs with supa-upload for the full pipeline.",
+    "snippet": "<label class=\"dropzone\">\n  <input type=\"file\" hidden>\n  Drop files here\n</label>",
+    "id": "C-15"
+  },
+  {
+    "code": "C-16",
+    "name": "Date picker",
+    "lane": "COMPONENTS",
+    "trigger": "data-date-picker",
+    "star": false,
+    "summary": "Calendar picker on any input: single or range mode, min/max bounds, configurable week start, full keyboard grid navigation. Webflow has nothing native.",
+    "snippet": "<input data-date-picker data-date-mode=\"range\"\n       data-date-target-start=\"start-iso\" data-date-target-end=\"end-iso\">",
+    "id": "C-16"
+  },
+  {
+    "code": "C-17",
+    "name": "Momentum scroll",
+    "lane": "COMPONENTS",
+    "trigger": "data-hscroll",
+    "star": false,
+    "summary": "Horizontal strips with wheel momentum, touch and pen drag, keyboard support, and reduced-motion fallback.",
+    "snippet": "<div data-hscroll data-hscroll-drag=\"true\">…cards…</div>",
+    "id": "C-17"
+  },
+  {
+    "code": "C-18",
+    "name": "Lightbox",
+    "lane": "COMPONENTS",
+    "trigger": "data-sdx-lightbox",
+    "star": false,
+    "summary": "Native-dialog image lightbox. Same attribute value forms a gallery with arrows and keys. Zero CSS dependency.",
+    "snippet": "<img src=\"thumb.jpg\" data-sdx-lightbox=\"gallery\">",
+    "id": "C-18"
+  },
+  {
+    "code": "F-01",
+    "name": "Form wizard",
+    "lane": "FORMS",
+    "trigger": "data-sdx-form-steps",
+    "star": true,
+    "summary": "Multi-step forms with per-step validation, progress, linkable step state, and draft persistence: a half-filled form survives a refresh and restores silently.",
+    "snippet": "<form data-sdx-form-steps=\"step\">\n  <fieldset data-step>…</fieldset>\n  <fieldset data-step hidden>…</fieldset>\n  <button type=\"button\" data-step-next>Next</button>\n</form>",
+    "id": "F-01"
+  },
+  {
+    "code": "F-02",
+    "name": "Conditional fields",
+    "lane": "FORMS",
+    "trigger": "data-sdx-show-when",
+    "star": false,
+    "summary": "Show and hide blocks from form values, with any-of lists and negation. Hidden blocks' fields are disabled so they never submit.",
+    "snippet": "<div data-sdx-show-when=\"plan:pro|team\">Billing fields…</div>",
+    "id": "F-02"
+  },
+  {
+    "code": "F-03",
+    "name": "Prefill",
+    "lane": "FORMS",
+    "trigger": "data-sdx-prefill",
+    "star": false,
+    "summary": "Fill empty inputs from URL params, captured attribution, or the referrer. Never clobbers user input.",
+    "snippet": "<input name=\"campaign\" data-sdx-prefill=\"attribution:utm_campaign\">",
+    "id": "F-03"
+  },
+  {
+    "code": "F-04",
+    "name": "Form extras",
+    "lane": "FORMS",
+    "trigger": "data-sdx-count",
+    "star": false,
+    "summary": "Character counters with soft limits, auto-growing textareas, and confirm-before-submit.",
+    "snippet": "<textarea name=\"bio\" data-sdx-count=\"200\" data-sdx-autogrow></textarea>\n<span data-count-for=\"bio\"></span>",
+    "id": "F-04"
+  },
+  {
+    "code": "F-05",
+    "name": "Validation",
+    "lane": "FORMS",
+    "trigger": "data-sdx-validate",
+    "star": false,
+    "summary": "The browser's Constraint Validation API with accessible error rendering, focus-on-first-invalid, live mode, and async custom validators.",
+    "snippet": "<form data-sdx-validate>\n  <input name=\"email\" type=\"email\" required>\n  <span data-error-for=\"email\"></span>\n</form>",
+    "id": "F-05"
+  },
+  {
+    "code": "F-06",
+    "name": "Time gate",
+    "lane": "FORMS",
+    "trigger": "data-sdx-time-gate",
+    "star": false,
+    "summary": "Cheap bot noise reduction: block submissions faster than a human could read the form, plus a honeypot check.",
+    "snippet": "<form data-sdx-time-gate=\"2000\">…</form>",
+    "id": "F-06"
+  },
+  {
+    "code": "F-07",
+    "name": "Form shield",
+    "lane": "FORMS",
+    "trigger": "data-sdx-shield",
+    "star": false,
+    "summary": "Layered bot defense: injected honeypot, time gate, behavioral fingerprinting, and an optional server preflight with signed tokens. Can show bots a fake success so they stop iterating.",
+    "snippet": "<form data-sdx-shield data-sdx-shield-fail-mode=\"fake-success\">…</form>",
+    "id": "F-07"
+  },
+  {
+    "code": "F-08",
+    "name": "Attribution",
+    "lane": "FORMS",
+    "trigger": "SDX.attribution",
+    "star": false,
+    "summary": "First-touch and last-touch marketing attribution: UTMs plus five ad click IDs, stored 90 days, auto-injected as hidden fields into native Webflow forms.",
+    "snippet": "// automatic on load; read it anywhere:\nSDX.attribution.get()",
+    "id": "F-08"
+  },
+  {
+    "code": "L-01",
+    "name": "List engine",
+    "lane": "LIST",
+    "trigger": "data-sdx-list",
+    "star": true,
+    "summary": "One engine, five sources: items already in the page (zero backend), edge functions, Supabase tables, Webflow CMS via proxy, or any JSON URL. Filter, search, sort, and paginate all of them the same way. This registry is rendered by it.",
+    "snippet": "<div data-sdx-list>\n  <!-- existing .w-dyn-item elements: filter/sort/search just work -->\n</div>",
+    "id": "L-01"
+  },
+  {
+    "code": "L-02",
+    "name": "Filtering",
+    "lane": "LIST",
+    "trigger": "data-filter-button",
+    "star": false,
+    "summary": "Checkboxes, buttons, and selects with URL-synced state, active-filter tag chips, live facet counts, and zero-result option disabling.",
+    "snippet": "<label data-filter-option>\n  <input type=\"checkbox\" data-filter-checkbox>\n  <span data-filter-label data-filter-category=\"type\" data-filter-value=\"Guitar\">Guitar</span>\n  <span data-filter-count></span>\n</label>",
+    "id": "L-02"
+  },
+  {
+    "code": "L-03",
+    "name": "Search",
+    "lane": "LIST",
+    "trigger": "data-search-input",
+    "star": false,
+    "summary": "Instant search across item fields with match-highlighted suggestions and persisted recent searches.",
+    "snippet": "<div data-search-wrapper>\n  <input data-search-input placeholder=\"Search…\">\n  <div data-suggestions-wrapper></div>\n</div>",
+    "id": "L-03"
+  },
+  {
+    "code": "L-04",
+    "name": "Sort",
+    "lane": "LIST",
+    "trigger": "data-sort-select",
+    "star": false,
+    "summary": "Type-aware sorting (numbers, dates, text) from a select or trigger buttons. The DOM actually reorders.",
+    "snippet": "<select data-sort-select>\n  <option value=\"price.desc\">Price high to low</option>\n</select>",
+    "id": "L-04"
+  },
+  {
+    "code": "L-05",
+    "name": "Pagination",
+    "lane": "LIST",
+    "trigger": "data-supa-pagination",
+    "star": false,
+    "summary": "Pages, load-more with remaining counts, load-all, or infinite mode. Client-side slicing or server re-fetch.",
+    "snippet": "<div data-supa-pagination=\"list-name\" data-supa-pagination-mode=\"load-more\">\n  <button data-supa-pagination-load-more>More <span data-supa-pagination-count></span></button>\n</div>",
+    "id": "L-05"
+  },
+  {
+    "code": "L-06",
+    "name": "100-item breaker",
+    "lane": "LIST",
+    "trigger": "data-sdx-load",
+    "star": true,
+    "summary": "Webflow renders 100 CMS items and paginates the rest. This follows the pagination in the background, merges every page into the live list, and hands the full set to the engine.",
+    "snippet": "<div data-sdx-list data-sdx-load=\"all\">\n  <!-- Webflow CMS list with native pagination -->\n</div>",
+    "id": "L-06"
+  },
+  {
+    "code": "L-07",
+    "name": "CSV export",
+    "lane": "LIST",
+    "trigger": "data-sdx-export",
+    "star": false,
+    "summary": "Download the current filtered view, or everything, as CSV. Works on zero-backend DOM lists too.",
+    "snippet": "<button data-sdx-export data-sdx-filename=\"gear.csv\">Export CSV</button>",
+    "id": "L-07"
+  },
+  {
+    "code": "L-08",
+    "name": "Favorites",
+    "lane": "LIST",
+    "trigger": "data-sdx-favorite",
+    "star": true,
+    "summary": "A wishlist with zero backend: toggle buttons, live counts, and saved-items views in localStorage. Signs into the visitor's account when the supa lane bridge is on.",
+    "snippet": "<button data-sdx-favorite=\"prod-42\">♥</button>\n<span data-sdx-favorites-count>0</span>",
+    "id": "L-08"
+  },
+  {
+    "code": "M-01",
+    "name": "Text personalization",
+    "lane": "MARKETING",
+    "trigger": "data-sdx-swap",
+    "star": true,
+    "summary": "The ad's keyword appears in the headline. Reads URL params with attribution fallback, so personalization survives navigation for 90 days. Zero backend.",
+    "snippet": "<h1>Websites for <span data-sdx-swap=\"utm_term\"\n    data-sdx-swap-default=\"local pros\"></span></h1>",
+    "id": "M-01"
+  },
+  {
+    "code": "M-02",
+    "name": "A/B testing",
+    "lane": "MARKETING",
+    "trigger": "data-sdx-ab",
+    "star": false,
+    "summary": "Persisted uniform variant assignment, body classes for CSS, a QA override param, and conversion events that carry attribution into your analytics.",
+    "snippet": "<section data-sdx-ab=\"hero\" data-sdx-ab-variant=\"a\">…</section>\n<section data-sdx-ab=\"hero\" data-sdx-ab-variant=\"b\" hidden>…</section>\n<button data-sdx-ab-goal=\"hero\">Start trial</button>",
+    "id": "M-02"
+  },
+  {
+    "code": "DB-01",
+    "name": "Data-bound forms",
+    "lane": "SUPA",
+    "trigger": "data-supa-form",
+    "star": false,
+    "summary": "Form submission to edge functions, Supabase tables, or Webflow CMS with type coercion, double-submit guards, and success/error actions.",
+    "snippet": "<form data-supa-form data-supa-endpoint=\"contact\"\n      data-supa-success-toast=\"Thanks. We will be in touch.\">…</form>",
+    "id": "DB-01"
+  },
+  {
+    "code": "DB-02",
+    "name": "Auth gates",
+    "lane": "SUPA",
+    "trigger": "data-supa-auth",
+    "star": false,
+    "summary": "Show and hide elements by signed-in state and role membership.",
+    "snippet": "<div data-supa-auth=\"signed-in\" data-supa-role=\"admin\">Admin tools…</div>",
+    "id": "DB-02"
+  },
+  {
+    "code": "DB-03",
+    "name": "Realtime lists",
+    "lane": "SUPA",
+    "trigger": "data-supa-realtime",
+    "star": false,
+    "summary": "A list subscribes to Postgres changes and re-renders when rows change. Row-level security scopes what each visitor sees.",
+    "snippet": "<div data-supa-list data-supa-table=\"orders\" data-supa-realtime>…</div>",
+    "id": "DB-03"
+  },
+  {
+    "code": "DB-04",
+    "name": "Inline editing",
+    "lane": "SUPA",
+    "trigger": "data-supa-edit",
+    "star": false,
+    "summary": "Double-click a bound field, type, press Enter. The row updates in the database. Escape cancels, errors revert.",
+    "snippet": "<h3 data-supa-text=\"name\" data-supa-edit=\"name\"></h3>",
+    "id": "DB-04"
+  },
+  {
+    "code": "DB-05",
+    "name": "File uploads",
+    "lane": "SUPA",
+    "trigger": "data-supa-upload",
+    "star": false,
+    "summary": "Straight to a Storage bucket with path templating, validation, previews, and an autofilled URL field for upload-then-submit flows.",
+    "snippet": "<label class=\"dropzone\" data-supa-upload data-supa-bucket=\"avatars\"\n       data-supa-path=\"u/{user.id}/{ts}.{ext}\" data-supa-max-size=\"5MB\">\n  <input type=\"file\" hidden> Drop a file\n</label>",
+    "id": "DB-05"
+  },
+  {
+    "code": "DB-06",
+    "name": "Live counts",
+    "lane": "SUPA",
+    "trigger": "data-supa-count",
+    "star": false,
+    "summary": "Real numbers from real tables: \"1,284 members\" with optional realtime refresh. Stacks with count-up animation.",
+    "snippet": "<span data-supa-count=\"profiles\" data-supa-count-realtime>…</span> members",
+    "id": "DB-06"
+  },
+  {
+    "code": "DB-07",
+    "name": "Favorites sync",
+    "lane": "SUPA",
+    "trigger": "data-supa-favorites-sync",
+    "star": true,
+    "summary": "The bridge: anonymous favorites live in localStorage; on sign-in the sets merge and follow the account across devices.",
+    "snippet": "<body data-supa-favorites-sync>",
+    "id": "DB-07"
+  }
+]

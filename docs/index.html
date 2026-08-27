@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snakeman-UX — attribute-driven UX for no-code sites</title>
+<meta name="description" content="Snakeman-UX (SDX): an attribute-driven UX library for Webflow and no-code sites. 58 modules, zero dependencies, one script tag. A Millennium Dream Corp product.">
+<link rel="stylesheet" href="docs.css">
+<script> window.__CFG = { debug: false }; </script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</head>
+<body data-sdx-external>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">SNAKEMAN<span class="fang">-</span>UX</a>
+    <nav data-sdx-current-nav>
+      <a href="reference.html">Registry</a>
+      <a href="#field-tests">Field tests</a>
+      <a href="#quick-start">Install</a>
+    </nav>
+    <button class="btn" data-sdx-hotkey="mod+k" data-cmdk-open="site" style="padding:.45rem .7rem">
+      Search <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="desig">MILLENNIUM DREAM CORP · PRODUCT DIRECTORY · UNIT SDX</div>
+    <h1>The attributes your no&#8209;code site was <em>missing</em>.</h1>
+    <p class="lede">
+      Snakeman-UX is an attribute-driven UX library for Webflow and no-code sites.
+      Drop one script in the head, then add features to the elements you already own
+      with <code class="inline">data-*</code> attributes. No per-page scripts. No build step.
+      A backend lane when you want one, and everything else works without it.
+    </p>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+      <a class="btn primary" href="reference.html">View the module registry</a>
+      <a class="btn" href="#quick-start">Quick start</a>
+    </div>
+
+    <div class="register desig">
+      <div>VERSION <b>0.7.0</b></div>
+      <div>MODULES <b data-sdx-countup>58</b></div>
+      <div>RUNTIME DEPENDENCIES <b>0</b></div>
+      <div>MAINTAINER <b>1</b></div>
+      <div>STATUS <b class="ok">SHIPPED</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quick-start">
+  <div class="wrap">
+    <div class="desig">DEPLOYMENT PROCEDURE</div>
+    <h2>Quick start</h2>
+    <p class="sub">One tag in Project Settings → Custom Code → Head. Every module activates
+    from attributes; unused modules cost nothing but bytes.</p>
+
+    <div class="codeblock">
+      <button class="copy" data-copy='<script src="https://cdn.jsdelivr.net/gh/YOUR-USER/snakeman-ux@v0.7.0/dist/snakeman-ux.iife.min.js" defer></script>' data-copy-feedback="COPIED">COPY</button>
+      <pre>&lt;script src="https://cdn.jsdelivr.net/gh/YOUR-USER/snakeman-ux@v0.7.0/dist/snakeman-ux.iife.min.js" defer&gt;&lt;/script&gt;</pre>
+    </div>
+
+    <p class="sub" style="margin-top:1rem">Then use attributes. This is the whole workflow:</p>
+
+    <div class="codeblock">
+      <button class="copy" data-copy='<div data-sdx-list data-sdx-load="all">…your Webflow CMS list…</div>' data-copy-feedback="COPIED">COPY</button>
+      <pre>&lt;!-- filter, search, sort, and paginate a Webflow CMS list past the
+     100-item render limit. Zero backend, zero configuration. --&gt;
+&lt;div data-sdx-list data-sdx-load="all"&gt;
+  …your Webflow CMS list…
+&lt;/div&gt;</pre>
+    </div>
+
+    <p class="sub" style="margin-top:1rem">
+      Prefer cherry-picking? Every module ships as its own standalone under
+      <code class="inline">dist/modules/</code>, and they compose on one page.
+      Self-hosting works anywhere static files do.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="desig">BUILDING DIRECTORY</div>
+    <h2>Six lanes, fifty-eight modules</h2>
+    <p class="sub">Every module in the registry is shipped, assertion-tested, and documented
+    with a copy-paste snippet. The registry page renders itself with the library.</p>
+
+    <div class="directory">
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-06</span>
+        <span class="floor-name">Supa lane</span>
+        <span class="floor-meta">7 UNITS · DATA-BOUND FORMS · REALTIME · UPLOADS</span>
+      </a>
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-05</span>
+        <span class="floor-name">Marketing</span>
+        <span class="floor-meta">2 UNITS · PERSONALIZATION · A/B</span>
+      </a>
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-04</span>
+        <span class="floor-name">List engine</span>
+        <span class="floor-meta">8 UNITS · FILTER · SEARCH · SORT · 100-ITEM BREAKER</span>
+      </a>
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-03</span>
+        <span class="floor-name">Forms</span>
+        <span class="floor-meta">8 UNITS · WIZARD · DRAFTS · SHIELD</span>
+      </a>
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-02</span>
+        <span class="floor-name">Components</span>
+        <span class="floor-meta">18 UNITS · MODAL · CMDK · DATE PICKER</span>
+      </a>
+      <a class="floor" href="reference.html">
+        <span class="floor-code">FL-01</span>
+        <span class="floor-name">Site-wide</span>
+        <span class="floor-meta">15 UNITS · VIDEO FACADES · SCROLL · TIME</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="field-tests">
+  <div class="wrap">
+    <div class="desig">QUALITY ASSURANCE</div>
+    <h2>Field tests</h2>
+    <p class="sub">Live verification pages. Each drives its modules programmatically and
+    reports results on the page. 155 assertions across five chambers, all passing.</p>
+
+    <div class="tests">
+      <a href="../examples/list-engine.html">
+        <div class="desig">CHAMBER 02 · 16 + 12 CHECKS</div>
+        <div class="t-name">List engine</div>
+        <div class="t-desc">Zero-backend Webflow list: merge, filter, facet counts, search, export.</div>
+      </a>
+      <a href="../examples/components.html">
+        <div class="desig">CHAMBER 03 · 27 CHECKS</div>
+        <div class="t-name">Component lane</div>
+        <div class="t-desc">All 14 interactive components driven end to end on real CSS.</div>
+      </a>
+      <a href="../examples/flagships.html">
+        <div class="desig">CHAMBER 04 · 39 CHECKS</div>
+        <div class="t-name">Flagships</div>
+        <div class="t-desc">Wizard with drafts, popup triggers, personalization, favorites.</div>
+      </a>
+      <a href="../examples/supa-lane.html">
+        <div class="desig">CHAMBER 05 · 13 CHECKS</div>
+        <div class="t-name">Supa lane</div>
+        <div class="t-desc">Realtime, inline edit, uploads, live counts against a scripted client.</div>
+      </a>
+      <a href="../examples/phase1.html">
+        <div class="desig">CHAMBER 01 · UNIFICATION</div>
+        <div class="t-name">Core smoke test</div>
+        <div class="t-desc">Ports, aliases, stacked form modules, merged attribution.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Site command palette (indexes the nav and headings on this page) -->
+<div class="cmdk" data-cmdk="site" data-sdx-cmdk-index="nav, headings">
+  <div class="cmdk__panel">
+    <input data-cmdk-input placeholder="Search this site…">
+    <div class="cmdk__list">
+      <div data-cmdk-empty hidden>NO RESULTS.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="seal">
+  <span class="spark" aria-hidden="true">✦</span>
+  <div class="corp">SNAKEMAN-UX IS A <b>MILLENNIUM DREAM CORP</b> PRODUCT</div>
+  <div class="fine">EST. 2026 · SOLE OPERATOR · NO SUBSIDIARIES · MIT LICENSED · ALL SYSTEMS NOMINAL</div>
+</footer>
+
+</body>
+</html>

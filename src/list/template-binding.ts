@@ -58,8 +58,16 @@ export function bindRow(template: HTMLElement, row: Record<string, unknown>): HT
   if (!clone.style.length) clone.removeAttribute("style");
   clone.removeAttribute("aria-hidden");
 
+  // Bindings may sit on the template ROOT itself (e.g. data-supa-class on the
+  // card element) — querySelectorAll never matches the root, so include it.
+  const selfAnd = (selector: string): HTMLElement[] => {
+    const list = Array.from(clone.querySelectorAll<HTMLElement>(selector));
+    if (clone.matches(selector)) list.unshift(clone);
+    return list;
+  };
+
   // Text bindings: data-supa-text="field_name" (+ format / format-fn)
-  clone.querySelectorAll<HTMLElement>("[data-supa-text]").forEach((el) => {
+  selfAnd("[data-supa-text]").forEach((el) => {
     const field = el.getAttribute("data-supa-text");
     if (!field) return;
     const value = resolveValue(row, field);
@@ -79,7 +87,7 @@ export function bindRow(template: HTMLElement, row: Record<string, unknown>): HT
   });
 
   // Attribute bindings: data-supa-attr="href:file_url,src:image.url"
-  clone.querySelectorAll<HTMLElement>("[data-supa-attr]").forEach((el) => {
+  selfAnd("[data-supa-attr]").forEach((el) => {
     const mapping = el.getAttribute("data-supa-attr");
     if (!mapping) return;
 
@@ -100,7 +108,7 @@ export function bindRow(template: HTMLElement, row: Record<string, unknown>): HT
   });
 
   // Class toggle bindings: data-supa-class="active:isFeatured,published:!isDraft"
-  clone.querySelectorAll<HTMLElement>("[data-supa-class]").forEach((el) => {
+  selfAnd("[data-supa-class]").forEach((el) => {
     const mapping = el.getAttribute("data-supa-class");
     if (!mapping) return;
     for (const pair of mapping.split(",")) {

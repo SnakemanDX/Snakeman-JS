@@ -281,8 +281,10 @@ function buildIndex(cmdk: HTMLElement, sources: string[]): void {
       group.appendChild(btn);
     }
 
+    // Insert beside the empty state wherever it lives (markup may nest the
+    // list inside a panel — never assume direct children of the cmdk root).
     const empty = cmdk.querySelector('[data-cmdk-empty]');
-    if (empty) cmdk.insertBefore(group, empty);
+    if (empty && empty.parentElement) empty.parentElement.insertBefore(group, empty);
     else cmdk.appendChild(group);
   }
 }

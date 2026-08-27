@@ -430,8 +430,19 @@ value-aware: only stamps from the real global-behaviors.js are foreign. Dual-loa
 coexistence re-verified both directions.
 
 ### 1.0 criteria
-- [ ] Docs site (module pages generated from the catalog above)
-- [ ] Every module meets definition-of-done; examples for all
+- [x] Docs site (2026-08-26): `docs/` — landing + module registry. Identity: Snakeman-UX
+      as a Millennium Dream Corp product (deadpan-megacorp DNA per the MDC design brief:
+      charcoal, mono designations, building-directory motif; venom green as SDX's own
+      rationed accent, gold reserved for the MDC seal). The registry DOGFOODS the
+      library: 58 modules rendered by `data-sdx-list` from `modules.json`, lane
+      filtering w/ facet counts, search w/ suggestions, ⌘K palette indexed from the
+      rendered items, copy buttons bound via `data-supa-attr`. Zero external requests,
+      no build step. `dist/` is now COMMITTED so jsDelivr + GitHub Pages (root) serve
+      bundles, docs, and example chambers straight from the repo.
+- [x] Definition-of-done coverage: every module documented w/ snippet in the registry;
+      behavior pinned by the five example chambers (155 assertions) + registry
+      self-render checks. (Per-module isolated demo pages beyond the chambers: nice-to-
+      have, not blocking.)
 - [x] CHANGELOG (Keep a Changelog, seeded 0.6.0 + 0.7.0) + semver (package at 0.7.0) +
       versioned CDN URLs via jsDelivr tags (2026-08-26)
 - [x] Alias decision (2026-08-26): **keep `data-supa-*` and bare aliases indefinitely** —

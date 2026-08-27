@@ -83,11 +83,14 @@ export function initCountup(root?: ParentNode): void {
       return;
     }
 
-    el.textContent = formatValue(parsed, 0);
+    // Keep the real number until the animation actually begins — if rAF or IO
+    // ever stalls (background tab, exotic embeds), the element shows the
+    // correct value instead of a zero.
     const io = new IntersectionObserver((entriesList) => {
       for (const entry of entriesList) {
         if (!entry.isIntersecting) continue;
         io.disconnect();
+        el.textContent = formatValue(parsed, 0);
         animate(el, parsed, duration);
       }
     }, { threshold: 0.4 });

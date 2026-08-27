@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module registry — Snakeman-UX</title>
+<meta name="description" content="Every Snakeman-UX module: attributes, snippets, and lanes. This page is rendered, filtered, and searched by the library itself.">
+<link rel="stylesheet" href="docs.css">
+<script> window.__CFG = { debug: false }; </script>
+<script src="../dist/snakeman-ux.iife.min.js" defer></script>
+</head>
+<body data-sdx-external>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">SNAKEMAN<span class="fang">-</span>UX</a>
+    <nav data-sdx-current-nav>
+      <a href="reference.html">Registry</a>
+      <a href="index.html#field-tests">Field tests</a>
+      <a href="index.html#quick-start">Install</a>
+    </nav>
+    <button class="btn" data-sdx-hotkey="mod+k" data-cmdk-open="registry" style="padding:.45rem .7rem">
+      Search <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+
+<div data-filter-scope>
+  <section style="padding:3rem 0 0">
+    <div class="wrap">
+      <div class="desig">MODULE REGISTRY · <b data-total-results>58</b> UNITS · ALL SHIPPED</div>
+      <h1 style="font:700 1.9rem/1.2 var(--prose); letter-spacing:-.01em; margin:.6rem 0 .4rem">
+        Every module, one page
+      </h1>
+      <p class="sub">Full disclosure: this registry is rendered by
+        <code class="inline">data-sdx-list</code> from
+        <a href="modules.json">modules.json</a>, filtered by the filter module,
+        searched by the search module, and indexed into the command palette by the
+        cmdk module. The documentation is the demo.
+        <span class="desig" style="display:inline"><span style="color:var(--gold)">✦</span> marks flagship units.</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;width:100%">
+      <div data-search-wrapper>
+        <input data-search-input type="search" placeholder="Search the registry…" aria-label="Search modules">
+        <button data-search-clear aria-label="Clear search">×</button>
+        <div data-suggestions-wrapper></div>
+      </div>
+      <div class="lane-filter">
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="SITE">Site <span data-filter-count></span></button></span>
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="COMPONENTS">Components <span data-filter-count></span></button></span>
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="FORMS">Forms <span data-filter-count></span></button></span>
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="LIST">List <span data-filter-count></span></button></span>
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="MARKETING">Marketing <span data-filter-count></span></button></span>
+        <span data-filter-option><button data-filter-button data-filter-category="lane" data-filter-value="SUPA">Supa <span data-filter-count></span></button></span>
+        <button data-clear-all style="display:none">Clear</button>
+      </div>
+      <div class="results-line desig">SHOWING <b data-visible-results>…</b> / <b data-total-results>…</b></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="registry" data-sdx-list="registry" data-sdx-source="json"
+         data-sdx-url="./modules.json" data-sdx-limit="0" data-url-strategy="hash">
+      <div class="registry">
+        <article class="module" data-supa-template data-supa-class="is-star:star">
+          <header>
+            <span class="code" data-supa-text="code"></span>
+            <h3 data-supa-text="name"></h3>
+            <span class="star" aria-label="Flagship module">✦</span>
+            <code class="trigger" data-supa-text="trigger"></code>
+            <span class="lane-tag" data-supa-text="lane"></span>
+          </header>
+          <p class="summary" data-supa-text="summary"></p>
+          <div class="codeblock">
+            <button class="copy" data-supa-attr="data-copy:snippet" data-copy-feedback="COPIED">COPY</button>
+            <pre><code data-supa-text="snippet"></code></pre>
+          </div>
+        </article>
+      </div>
+      <div data-supa-loading hidden class="desig" style="padding:3rem 0">LOADING REGISTRY…</div>
+      <div data-supa-error hidden class="desig" style="padding:3rem 0">REGISTRY UNAVAILABLE. REFRESH TO RETRY.</div>
+    </div>
+    <div data-no-results hidden>NO UNITS MATCH. ADJUST FILTERS OR CLEAR THE SEARCH.</div>
+  </div>
+</div>
+
+<!-- Registry command palette: indexes the rendered modules (cms source) -->
+<div class="cmdk" data-cmdk="registry" data-sdx-cmdk-index="cms">
+  <div class="cmdk__panel">
+    <input data-cmdk-input placeholder="Jump to a module…">
+    <div class="cmdk__list">
+      <div data-cmdk-empty hidden>NO RESULTS.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="seal">
+  <span class="spark" aria-hidden="true">✦</span>
+  <div class="corp">SNAKEMAN-UX IS A <b>MILLENNIUM DREAM CORP</b> PRODUCT</div>
+  <div class="fine">EST. 2026 · SOLE OPERATOR · NO SUBSIDIARIES · MIT LICENSED · ALL SYSTEMS NOMINAL</div>
+</footer>
+
+<script>
+  // Passive state reflector for headless verification (same pattern as the
+  // example chambers). Reports what the library rendered, not what we wish.
+  const reflect = () => {
+    let el = document.getElementById('verify-dump');
+    if (!el) {
+      el = document.createElement('script');
+      el.id = 'verify-dump';
+      el.type = 'application/json';
+      document.body.appendChild(el);
+    }
+    const modules = [...document.querySelectorAll('#registry .module:not([data-supa-template])')];
+    const visible = modules.filter(m => m.style.display !== 'none');
+    const firstCopy = visible[0]?.querySelector('.copy');
+    el.textContent = JSON.stringify({
+      rendered: modules.length,
+      visible: visible.length,
+      firstName: visible[0]?.querySelector('h3')?.textContent || null,
+      stars: modules.filter(m => m.classList.contains('is-star')).length,
+      copyBound: !!(firstCopy && (firstCopy.getAttribute('data-copy') || '').length > 10),
+      laneCounts: [...document.querySelectorAll('.lane-filter [data-filter-count]')]
+        .map(c => c.textContent).join(','),
+      cmdkIndexed: document.querySelectorAll('[data-cmdk="registry"] [data-cmdk-item]').length,
+      state: document.getElementById('registry').getAttribute('data-supa-state'),
+    });
+  };
+  document.addEventListener('supa-list:render', () => setTimeout(reflect, 300));
+  window.addEventListener('load', () => setTimeout(reflect, 2000));
+</script>
+
+</body>
+</html>
