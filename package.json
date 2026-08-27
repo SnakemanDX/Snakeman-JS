@@ -1,6 +1,6 @@
 {
   "name": "snakeman-ux",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Snakeman-UX (SDX) — attribute-driven UX library for Webflow and no-code sites. Finsweet-shape API with a component lane, a zero-backend list engine, and an optional Supabase lane (supa-bind). One IIFE sitewide or named ESM exports per page.",
   "type": "module",
   "main": "dist/snakeman-ux.esm.js",

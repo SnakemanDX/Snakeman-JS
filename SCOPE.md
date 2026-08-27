@@ -245,7 +245,10 @@ verified against a MutationObserver churn test · events documented · behavior 
 `__CFG`/backend defined (works or degrades silently, never throws).
 
 ### Phase 0 — decisions (blocks everything)
-- [ ] Final product name + CDN URL scheme (§2, §9) — deferred, not blocking (aliases make it a find-replace later)
+- [x] Final product name: **Snakeman-UX** (2026-07-13). CDN scheme (2026-08-26): push to
+      GitHub → jsDelivr serves tagged builds free:
+      `https://cdn.jsdelivr.net/gh/<user>/snakeman-ux@v0.7.0/dist/snakeman-ux.iife.min.js`
+      (per-module standalones under `/dist/modules/`). Docs deploy via GitHub Pages from `docs/`.
 - [x] TS policy: new & ported code in TS, shipped JS modules stay JS until touched;
       esbuild bundles the mix natively (work repo already proves it)
 - [x] Two-prefix scheme confirmed: `data-sdx-*` / `data-supa-*` (decided 2026-07-13)
@@ -429,9 +432,16 @@ coexistence re-verified both directions.
 ### 1.0 criteria
 - [ ] Docs site (module pages generated from the catalog above)
 - [ ] Every module meets definition-of-done; examples for all
-- [ ] CHANGELOG + semver + versioned CDN URLs
-- [ ] Decide alias removal or keep-forever
-- [ ] Retire: `js-templates/` (mine README first), legacy JS supa-list family (work),
+- [x] CHANGELOG (Keep a Changelog, seeded 0.6.0 + 0.7.0) + semver (package at 0.7.0) +
+      versioned CDN URLs via jsDelivr tags (2026-08-26)
+- [x] Alias decision (2026-08-26): **keep `data-supa-*` and bare aliases indefinitely** —
+      they cost bytes, not correctness, and they are the work-site migration path
+- [x] Retired (2026-08-26): root `filter.js`, `cmsSort.js`, empty `js-templates/` →
+      `M-Tek Framework/Ref/retired-2026-08-pre-snakeman/`. All M-Tek pages except
+      data.html (intentional dual-load coexistence proof) now load
+      `vendor/snakeman-ux.iife.min.js`; global-behaviors.js stays shippable per the
+      Phase 3 decision. Original line follows:
+- [x] ~~Retire~~: `js-templates/` (mine README first), legacy JS supa-list family (work),
       root `filter.js`/`cmsSort.js` (superseded), global-behaviors.js as source
 
 ---
