@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- 
+    SVG Icon Sprite Template for snakemanUX
+    
+    ⚠️ IMPORTANT: This is a TEMPLATE file for editing - it is NOT deployed!
+    
+    WORKFLOW:
+    1. Edit this file (icons-template.svg) - add your icon symbols here
+    2. Save as icons.svg (save it anywhere locally, e.g., frontend/snakeman-ux/icons.svg)
+    3. Upload icons.svg to Supabase Storage at path: public-assets/svg/icons.svg
+    4. Configure the sprite URL in your HTML (see DEPLOYMENT.md)
+    
+    Format for each icon:
+    <symbol id="icon-NAME" viewBox="0 0 24 24">
+      <path d="..." stroke="currentColor" fill="none"/>
+    </symbol>
+    
+    Usage in HTML:
+    <span data-icon="NAME" data-icon-size="24"></span>
+    
+    NOTE: The icons.svg file must be uploaded separately to Supabase Storage.
+    It is NOT bundled with the JavaScript - it's loaded at runtime via fetch().
+  -->
+  
+  <!-- Example icons - replace with your actual icons -->
+  
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  
+  <symbol id="icon-close" viewBox="0 0 24 24">
+    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  
+  <symbol id="icon-check" viewBox="0 0 24 24">
+    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  
+  <symbol id="icon-circle" viewBox="0 0 24 24">
+    <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2z" fill="currentColor"/>
+  </symbol>
+  
+  <symbol id="icon-dealer" viewBox="0 0 16 16">
+    <path d="M9 9.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5zm1 1.5h1v-1h-1zM4.188 1.11l-2.5 2c-.166.132-.188.36-.188.56V5.5c0 .563.186 1.082.5 1.5v7.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V7c.314-.418.5-.937.5-1.5V3.666c0-.2-.022-.424-.188-.556l-2.5-2A.5.5 0 0 0 11.5 1h-7a.5.5 0 0 0-.312.11M5.5 4v1.5a1.5 1.5 0 1 1-3 0V4zm4 0v1.5a1.5 1.5 0 1 1-3 0V4zm4 0v1.5a1.5 1.5 0 0 1-3 0V4zM6.029 2l-.375 1H3.425l1.25-1zm.693 1l.375-1H8.89l.333 1zm3.222-1h1.38l1.25 1h-2.297zM13 7.792V14H8V9.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5V14H3V7.792A2.496 2.496 0 0 0 6 7c.456.607 1.182 1 2 1s1.544-.393 2-1a2.496 2.496 0 0 0 3 .792M7 14H5v-4h2z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-dealer-inverse" viewBox="0 0 16 16">
+    <path d="M10 10v1h1v-1zM4.188 1.11l-2.5 2c-.166.132-.188.36-.188.56V5.5c0 .563.186 1.082.5 1.5v7.5a.5.5 0 0 0 .5.5H4V9.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h5.5a.5.5 0 0 0 .5-.5V7c.314-.418.5-.937.5-1.5V3.666c0-.2-.022-.424-.188-.556l-2.5-2A.5.5 0 0 0 11.5 1h-7a.5.5 0 0 0-.312.11M2.5 5.5V4h3v1.5a1.5 1.5 0 1 1-3 0m4 0V4h3v1.5a1.5 1.5 0 1 1-3 0m4 0V4h3v1.5a1.5 1.5 0 0 1-3 0M3.425 3l1.25-1H6.03l-.375 1zm3.297 0l.375-1H8.89l.333 1zm3.222-1h1.38l1.25 1h-2.297zM9 9.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5zM5 15h2v-5H5z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-directions" viewBox="0 0 24 24">
+    <path d="m22.43 10.59l-9.01-9.01c-.75-.75-2.07-.76-2.83 0l-9 9c-.78.78-.78 2.04 0 2.82l9 9c.39.39.9.58 1.41.58s1.02-.19 1.41-.58l8.99-8.99c.79-.76.8-2.02.03-2.82m-10.42 10.4l-9-9l9-9l9 9zM8 11v4h2v-3h4v2.5l3.5-3.5L14 7.5V10H9c-.55 0-1 .45-1 1" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-download" viewBox="0 0 256 256">
+    <path d="M228 144v64a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12v-64a12 12 0 0 1 24 0v52h152v-52a12 12 0 0 1 24 0m-108.49 8.49a12 12 0 0 0 17 0l40-40a12 12 0 0 0-17-17L140 115V32a12 12 0 0 0-24 0v83L96.49 95.51a12 12 0 0 0-17 17Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-draft" viewBox="0 0 24 24">
+    <path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m-4-4v-3.075l5.525-5.5q.225-.225.5-.325t.55-.1q.3 0 .575.113t.5.337l.925.925q.2.225.313.5t.112.55t-.1.563t-.325.512l-5.5 5.5zm7.5-6.575l-.925-.925zm-6 5.075h.95l3.025-3.05l-.45-.475l-.475-.45L9.5 13.55zm3.525-3.525l-.475-.45l.925.925z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-edit" viewBox="0 0 24 24">
+    <path d="M3 21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2-2.92l9.06-9.06l.92.92L5.92 19H5zM18.37 3.29a.996.996 0 0 0-1.41 0l-1.83 1.83l3.75 3.75l1.83-1.83a.996.996 0 0 0 0-1.41z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-outbox" viewBox="0 0 24 24">
+    <path d="M11 16h2V7h3l-4-5l-4 5h3z" fill="currentColor"/>
+    <path d="M5 22h14c1.103 0 2-.897 2-2v-9c0-1.103-.897-2-2-2h-4v2h4v9H5v-9h4V9H5c-1.103 0-2 .897-2 2v9c0 1.103.897 2 2 2z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-filter" viewBox="0 0 16 16">
+    <path d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z" fill-rule="evenodd" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-glass" viewBox="0 0 24 24">
+    <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396l1.414-1.414l-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8s3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6s-6-2.691-6-6s2.691-6 6-6z" fill="currentColor"/>
+    <path d="M11.412 8.586c.379.38.588.882.588 1.414h2a3.977 3.977 0 0 0-1.174-2.828c-1.514-1.512-4.139-1.512-5.652 0l1.412 1.416c.76-.758 2.07-.756 2.826-.002z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-grid" viewBox="0 0 24 24">
+    <path d="M14 20.4v-5.8a.6.6 0 0 1 .6-.6h5.8a.6.6 0 0 1 .6.6v5.8a.6.6 0 0 1-.6.6h-5.8a.6.6 0 0 1-.6-.6Zm-11 0v-5.8a.6.6 0 0 1 .6-.6h5.8a.6.6 0 0 1 .6.6v5.8a.6.6 0 0 1-.6.6H3.6a.6.6 0 0 1-.6-.6Zm11-11V3.6a.6.6 0 0 1 .6-.6h5.8a.6.6 0 0 1 .6.6v5.8a.6.6 0 0 1-.6.6h-5.8a.6.6 0 0 1-.6-.6Zm-11 0V3.6a.6.6 0 0 1 .6-.6h5.8a.6.6 0 0 1 .6.6v5.8a.6.6 0 0 1-.6.6H3.6a.6.6 0 0 1-.6-.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="icon-handshake" viewBox="0 0 32 32">
+    <path d="m28.32 15.91l-.61-.62l-.25-.24A11 11 0 0 0 28 12a8 8 0 0 0-8-8h-3.68c-.415 0-.823.1-1.19.29q-.673-.165-1.36-.24H13a8 8 0 0 0-8 8v2.1L3.81 15.3A2.76 2.76 0 0 0 5.76 20q.174.015.35 0c.124.463.365.886.7 1.23a2.75 2.75 0 0 0 1.71.77a2.77 2.77 0 0 0 .79 1.71a2.66 2.66 0 0 0 1.71.78a2.7 2.7 0 0 0 .78 1.71a2.74 2.74 0 0 0 3.68.19l.82.81a2.75 2.75 0 0 0 3.9 0a2.66 2.66 0 0 0 .8-1.72a2.66 2.66 0 0 0 1.71-.78a2.77 2.77 0 0 0 .77-1.7a2.77 2.77 0 0 0 1.71-.79a2.7 2.7 0 0 0 .73-1.33a2.67 2.67 0 0 0 2.4-.8a2.94 2.94 0 0 0 0-4.17M16.32 6H20a6 6 0 0 1 6 6a8 8 0 0 1-.18 1.41l-4.11-4.12A1 1 0 0 0 21 9h-4.48a1 1 0 0 0-.62.21l-2 1.53a1.21 1.21 0 0 1-1.49-1.9l3.45-2.7a.66.66 0 0 1 .46-.14M5.22 17.79a.78.78 0 0 1 0-1.08l1.49-1.49a.75.75 0 0 1 .54-.22a.73.73 0 0 1 .53.22a.76.76 0 0 1 0 1.08L6.3 17.79a.8.8 0 0 1-1.08 0M8 19.25a.72.72 0 0 1 .23-.53l1.48-1.49a.76.76 0 0 1 1.08 1.07L9.3 19.79a.77.77 0 0 1-1.242-.246A.7.7 0 0 1 8 19.25m2.72 2l1.49-1.49a.75.75 0 0 1 .54-.22a.73.73 0 0 1 .53.22a.76.76 0 0 1 0 1.08l-1.48 1.45a.764.764 0 0 1-1.08-1.08zm2.5 3.57a.76.76 0 0 1 0-1.08l1.48-1.48a.78.78 0 0 1 .54-.23a.76.76 0 0 1 .756.765a.77.77 0 0 1-.216.535l-1.49 1.49a.77.77 0 0 1-1.07-.04zm13-5.88a2.34 2.34 0 0 1-1-.56v-.05l-2-2a1.004 1.004 0 1 0-1.42 1.42l2 2a.76.76 0 0 1-1.07 1.07a1.001 1.001 0 1 0-1.42 1.41a.75.75 0 0 1 0 1.07a.76.76 0 0 1-1.08 0a1 1 0 0 0-1.41 0a1 1 0 0 0 0 1.41a.76.76 0 0 1-1.07 1.08l-.8-.8l.28-.27a2.76 2.76 0 0 0 0-3.91a2.7 2.7 0 0 0-1.75-.81a2.7 2.7 0 0 0-.78-1.71a2.77 2.77 0 0 0-1.7-.77a2.77 2.77 0 0 0-.79-1.71A2.74 2.74 0 0 0 9.9 15A2.7 2.7 0 0 0 7 13v-1a6 6 0 0 1 5.83-6l-1.6 1.25a3.21 3.21 0 0 0 3.95 5.06L16.86 11h3.73l3.94 4l2.37 2.36a1 1 0 0 1 0 1.34a.69.69 0 0 1-.7.2z" fill="currentColor"/>
+  </symbol>
+
+  <!-- Home icon (outlined) - use for inactive state -->
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1" stroke="currentColor" stroke-width="1.75" fill="none"/>
+  </symbol>
+
+  <!-- Home icon (filled) - use for active state -->
+  <symbol id="icon-home-filled" viewBox="0 0 24 24">
+    <path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="icon-pull" viewBox="0 0 24 24">
+    <path d="M11 5.75c-2.674 0-4.881 2-5.208 4.584l-.059.464l-.443.151A3.752 3.752 0 0 0 6.5 18.25a.75.75 0 0 1 0 1.5a5.23 5.23 0 0 1-3.3-1.167a5.25 5.25 0 0 1 1.176-8.885A6.752 6.752 0 0 1 17.52 9.25a5.25 5.25 0 0 1-.021 10.5a.75.75 0 0 1 0-1.5c.894 0 1.713-.312 2.357-.833a3.75 3.75 0 0 0-2.839-6.636l-.72.092l-.115-.717A5.25 5.25 0 0 0 11 5.75" fill="currentColor" stroke="currentColor" stroke-width="0.5"/>
+    <path d="m12.53 21.53l2.5-2.5a.75.75 0 1 0-1.06-1.06l-1.22 1.22V13a.75.75 0 0 0-1.5 0v6.19l-1.22-1.22a.75.75 0 1 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0" stroke="currentColor" stroke-width="0.25" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-push" viewBox="0 0 24 24">
+    <path d="M11 5.75c-2.674 0-4.881 2-5.208 4.584l-.059.464l-.443.151A3.752 3.752 0 0 0 6.5 18.25a.75.75 0 0 1 0 1.5a5.23 5.23 0 0 1-3.3-1.167a5.25 5.25 0 0 1 1.176-8.885A6.752 6.752 0 0 1 17.52 9.25a5.25 5.25 0 0 1-.021 10.5a.75.75 0 0 1 0-1.5c.894 0 1.713-.312 2.357-.833a3.75 3.75 0 0 0-2.839-6.636l-.72.092l-.115-.717A5.25 5.25 0 0 0 11 5.75" fill="currentColor" stroke="currentColor" stroke-width="0.5"/>
+    <path d="m12.53 12.47l2.5 2.5a.75.75 0 1 1-1.06 1.06l-1.22-1.22V21a.75.75 0 0 1-1.5 0v-6.19l-1.22 1.22a.75.75 0 1 1-1.06-1.06l2.5-2.5a.75.75 0 0 1 1.06 0" stroke="currentColor" stroke-width="0.25" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-pin" viewBox="0 0 24 24">
+    <g fill="none" fill-rule="evenodd">
+      <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/>
+      <path d="M7 7a5 5 0 1 1 6 4.9V17a1 1 0 1 1-2 0v-5.1A5 5 0 0 1 7 7m2.489 9.1a1 1 0 0 1-.838 1.14c-1.278.195-2.293.489-2.96.815c-.335.164-.534.313-.637.422l-.021.023c.033.039.09.096.19.169c.28.207.749.435 1.418.644C7.968 19.728 9.863 20 12 20s4.032-.272 5.359-.687c.67-.209 1.138-.437 1.418-.644c.1-.073.157-.13.19-.169l-.021-.023c-.103-.109-.302-.258-.637-.422c-.667-.326-1.682-.62-2.96-.815a1 1 0 1 1 .301-1.977c1.388.21 2.622.547 3.539.996c.457.224.884.5 1.208.842c.33.347.603.82.603 1.399c0 .811-.524 1.4-1.034 1.777c-.53.392-1.233.702-2.01.945c-1.57.49-3.674.778-5.956.778s-4.387-.288-5.955-.778c-.778-.243-1.48-.553-2.01-.945C3.524 19.9 3 19.311 3 18.5c0-.58.273-1.052.603-1.4c.325-.342.751-.617 1.208-.84c.917-.45 2.152-.786 3.538-.997a1 1 0 0 1 1.14.838Z" fill="currentColor"/>
+    </g>
+  </symbol>
+
+  <!-- Optimized: shared attributes moved to <g> wrapper for smaller file size -->
+  <symbol id="icon-mag" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
+      <path d="M21 21l-6 -6"/>
+    </g>
+  </symbol>
+
+  <symbol id="icon-mail" viewBox="0 0 24 24">
+    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 14H4V8l8 5l8-5zm-8-7L4 6h16z" fill="currentColor"/>
+  </symbol>
+
+
+  <symbol id="icon-more" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 10c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2zm0 12c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2z"/>
+  </symbol>
+
+  <symbol id="icon-note" viewBox="0 0 36 36">
+    <path d="M28 30H6V8h13.22l2-2H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V15l-2 2Z" stroke-width="0.5" stroke="currentColor" fill="currentColor"/>
+    <path d="m33.53 5.84l-3.37-3.37a1.61 1.61 0 0 0-2.28 0L14.17 16.26l-1.11 4.81A1.61 1.61 0 0 0 14.63 23a1.7 1.7 0 0 0 .37 0l4.85-1.07L33.53 8.12a1.61 1.61 0 0 0 0-2.28M18.81 20.08l-3.66.81l.85-3.63L26.32 6.87l2.82 2.82ZM30.27 8.56l-2.82-2.82L29 4.16L31.84 7Z" stroke-width="0.5" stroke="currentColor" fill="currentColor"/>
+    <path d="M0 0h36v36H0z"  stroke-width="0.5" stroke="currentColor" fill="none"/>
+  </symbol>
+
+  <symbol id="icon-export" viewBox="0 0 16 16">
+    <path d="M11.78 5.841a.75.75 0 0 1-1.06 0l-1.97-1.97v7.379a.75.75 0 0 1-1.5 0V3.871l-1.97 1.97a.75.75 0 0 1-1.06-1.06l3.25-3.25L8 1l.53.53l3.25 3.25a.75.75 0 0 1 0 1.061M2.5 9.75a.75.75 0 0 0-1.5 0V13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.75a.75.75 0 0 0-1.5 0V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+
+  <symbol id="icon-phone" viewBox="0 0 256 256">
+    <path d="m222.37 158.46l-47.11-21.11l-.13-.06a16 16 0 0 0-15.17 1.4a8 8 0 0 0-.75.56L134.87 160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16 16 0 0 0 1.32-15.06v-.12L97.54 33.64a16 16 0 0 0-16.62-9.52A56.26 56.26 0 0 0 32 80c0 79.4 64.6 144 144 144a56.26 56.26 0 0 0 55.88-48.92a16 16 0 0 0-9.51-16.62M176 208A128.14 128.14 0 0 1 48 80a40.2 40.2 0 0 1 34.87-40a.6.6 0 0 0 0 .12l21 47l-20.67 24.74a6 6 0 0 0-.57.77a16 16 0 0 0-1 15.7c9.06 18.53 27.73 37.06 46.46 46.11a16 16 0 0 0 15.75-1.14a8 8 0 0 0 .74-.56L168.89 152l47 21.05h.11A40.21 40.21 0 0 1 176 208" fill="currentColor" stroke-width="5" stroke="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-product" viewBox="0 0 24 24">
+    <path d="M10.385 21.788a1 1 0 0 0 .857.182l8-2A1 1 0 0 0 20 19V5a1 1 0 0 0-.758-.97l-8-2A1.003 1.003 0 0 0 10 3v1H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4v1c0 .308.142.599.385.788M12 4.281l6 1.5v12.438l-6 1.5zM7 18V6h3v12z" fill="currentColor"/>
+    <path d="M14.242 13.159c.446-.112.758-.512.758-.971v-.377a1 1 0 1 0-2 .001v.377a1 1 0 0 0 1.242.97" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-product-filled" viewBox="0 0 24 24">
+    <path d="M5 5v14a1 1 0 0 0 1 1h3v-2H7V6h2V4H6a1 1 0 0 0-1 1zm14.242-.97l-8-2A1 1 0 0 0 10 3v18a.998.998 0 0 0 1.242.97l8-2A1 1 0 0 0 20 19V5a1 1 0 0 0-.758-.97zM15 12.188a1.001 1.001 0 0 1-2 0v-.377a1 1 0 1 1 2 .001v.376z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-publish" viewBox="0 0 24 24">
+    <path d="m11 11.85l-1.875 1.875q-.3.3-.712.288T7.7 13.7q-.275-.3-.288-.7t.288-.7l3.6-3.6q.15-.15.325-.212T12 8.425t.375.063t.325.212l3.6 3.6q.3.3.288.7t-.288.7q-.3.3-.712.313t-.713-.288L13 11.85V19q0 .425-.288.713T12 20t-.712-.288T11 19zM4 8V6q0-.825.588-1.412T6 4h12q.825 0 1.413.588T20 6v2q0 .425-.288.713T19 9t-.712-.288T18 8V6H6v2q0 .425-.288.713T5 9t-.712-.288T4 8" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-refresh" viewBox="0 0 24 24">
+    <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/>
+  </symbol>
+
+  <symbol id="icon-save" viewBox="0 0 24 24">
+    <path d="M5 21h14a2 2 0 0 0 2-2V8l-5-5H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2zM7 5h4v2h2V5h2v4H7V5zm0 8h10v6H7v-6z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-sync" viewBox="1.5 0 24 24">
+    <path d="M6 12q0 1.35.538 2.488T8 16.45V15q0-.425.288-.712T9 14t.713.288T10 15v4q0 .425-.288.713T9 20H5q-.425 0-.712-.288T4 19t.288-.712T5 18h1.725q-1.275-1.1-2-2.65T4 12q0-2.375 1.237-4.275t3.213-2.9q.35-.2.725-.012t.5.587t-.038.775t-.512.575q-1.4.775-2.262 2.163T6 12m9 8q-1.25 0-2.125-.875T12 17q0-1.2.825-2.062t2.025-.913q.425-.9 1.263-1.463T18 12q1.325 0 2.288.863T21.45 15q1.05 0 1.8.725t.75 1.75q0 1.05-.725 1.788T21.5 20zm1-12.45V9q0 .425-.288.713T15 10t-.712-.288T14 9V5q0-.425.288-.712T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6h-1.725q.825.725 1.438 1.663T19.65 9.7q.125.4-.1.725t-.65.4t-.762-.162t-.488-.638q-.25-.725-.675-1.35T16 7.55M15 18h6.5q.2 0 .35-.15t.15-.35t-.15-.35t-.35-.15h-1.75v-1.25q0-.725-.513-1.237T18 14t-1.237.513t-.513 1.237V16H15q-.425 0-.712.288T14 17t.288.713T15 18m3-2" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-table" viewBox="0 0 24 24">
+    <path d="M4 21h15.893c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2m0-2v-5h4v5zM14 7v5h-4V7zM8 7v5H4V7zm2 12v-5h4v5zm6 0v-5h3.894v5zm3.893-7H16V7h3.893z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-trash" viewBox="0 0 24 24">
+    <path d="m14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21q.512.078 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48 48 0 0 0-3.478-.397m-12 .562q.51-.088 1.022-.165m0 0a48 48 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a52 52 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a49 49 0 0 0-7.5 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/>
+  </symbol>
+
+  <symbol id="icon-upload" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="M7 18a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1"/>
+        <path d="m9 15l3-3l3 3m-3-3v9"/>
+    </g>
+  </symbol>
+
+  <symbol id="icon-view" viewBox="0 0 24 24">
+    <path d="M12 6.5a9.77 9.77 0 0 1 8.82 5.5c-1.65 3.37-5.02 5.5-8.82 5.5S4.83 15.37 3.18 12A9.77 9.77 0 0 1 12 6.5m0-2C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5m0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0-5m0-2c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5s4.5-2.02 4.5-4.5s-2.02-4.5-4.5-4.5" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-wrench" viewBox="0 0 20 20">
+    <path d="M19 5.5a4.5 4.5 0 0 1-4.791 4.49c-.873-.055-1.808.128-2.368.8l-6.024 7.23a2.724 2.724 0 1 1-3.837-3.837L9.21 8.16c.672-.56.855-1.495.8-2.368a4.5 4.5 0 0 1 5.873-4.575c.324.105.39.51.15.752L13.34 4.66a.455.455 0 0 0-.11.494a3 3 0 0 0 1.617 1.617c.17.07.363.02.493-.111l2.692-2.692c.241-.241.647-.174.752.15c.14.435.216.9.216 1.382M4 17a1 1 0 1 0 0-2a1 1 0 0 0 0 2" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+
+  <!-- 
+    ADD YOUR ICONS BELOW THIS LINE
+    Copy/paste icon symbols here
+  -->
+</svg>
+
+

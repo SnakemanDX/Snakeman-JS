@@ -72,7 +72,7 @@
 
   <!-- ═══ A. Zero-backend Webflow list + 100-item breaker ═══ -->
   <section data-filter-scope>
-    <h2><code>data-sdx-list</code> + <code>data-sdx-load="all"</code> — the Finsweet lane</h2>
+    <h2 data-scroll-anchor><code>data-sdx-list</code> + <code>data-sdx-load="all"</code> — the Finsweet lane</h2>
     <p class="note">Watch the item count: 8 at parse time → <strong>20</strong> once the two fake pagination pages merge. Facet counts update live; the Drum checkbox greys out when other filters exclude all drums (<code>data-filter-zero="disable"</code>).</p>
 
     <div class="controls" data-filter-zero="disable">
@@ -123,7 +123,8 @@
 
     <p class="statusline">Showing <strong data-visible-results>…</strong> of <strong data-total-results>…</strong> items · load-all: <strong id="load-status">pending…</strong></p>
 
-    <div id="gear" data-sdx-list="gear" data-sdx-load="all" data-sdx-limit="6">
+    <div id="gear" data-sdx-list="gear" data-sdx-load="all" data-sdx-limit="6"
+         data-scroll-on-filter data-scroll-offset="70">
       <div class="w-dyn-items grid">
         <article class="w-dyn-item"><h3 data-supa-text="name">Salt Guitar Custom</h3><p class="meta">Guitar · Vintage · $1,299</p>
           <span hidden data-filter-category="type" data-filter-value="Guitar"></span>
@@ -417,6 +418,17 @@
 
     // the two lists never cross-talk
     T.listsIsolated = gearShown() === 6;
+
+    // scroll-on-filter (restored legacy behavior): a filter change scrolls
+    // back to [data-scroll-anchor] minus data-scroll-offset
+    window.scrollTo(0, document.body.scrollHeight);
+    await sleep(80);
+    typeCbs()[2].click(); // Synth on
+    await sleep(450);
+    const anchorTop = document.querySelector('[data-scroll-anchor]').getBoundingClientRect().top;
+    T.scrollOnFilter = Math.abs(anchorTop - 70) < 40;
+    typeCbs()[2].click(); // reset
+    await sleep(250);
 
     const passed = Object.values(T).filter(Boolean).length;
     T._summary = `${passed}/${Object.keys(T).length} filter-surface checks passed`;

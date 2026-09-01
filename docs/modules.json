@@ -5,7 +5,7 @@
     "lane": "SITE",
     "trigger": "data-icon",
     "star": false,
-    "summary": "Sprite-based SVG icons from any static host. Size, color, stroke, and accessible titles via attributes.",
+    "summary": "Sprite-based SVG icons from any static host. Size, color, stroke, and accessible titles via attributes. A 40-icon starter sprite, the 39 source SVGs, and a converter tool ship in assets/.",
     "snippet": "<span data-icon=\"arrow-right\"></span>\n<span data-icon=\"check\" data-icon-color=\"#5ecc6e\" data-icon-title=\"Done\"></span>",
     "id": "S-01"
   },

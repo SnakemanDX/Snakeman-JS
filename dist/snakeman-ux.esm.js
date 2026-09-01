@@ -3116,6 +3116,7 @@ var SupaList = class {
         this.loadServerPage();
       }
       this.updateUrlState();
+      this.maybeScrollToAnchor();
     }, 50);
     this.filterElements.events.on("filter:change", (state) => {
       this.filterState.value = state;
@@ -3148,6 +3149,24 @@ var SupaList = class {
         this.loadServerPage();
       }
       this.updateUrlState();
+      this.maybeScrollToAnchor();
+    });
+  }
+  /**
+   * data-scroll-on-filter (restored legacy filter.js behavior): after a filter
+   * or sort change, scroll back to [data-scroll-anchor] (else the list) minus
+   * data-scroll-offset — so the user sees the top of the fresh results instead
+   * of a random mid-list position. Search deliberately does not scroll.
+   */
+  maybeScrollToAnchor() {
+    if (!this.config.scrollOnFilter) return;
+    const listEl = this.config.element;
+    const scope = listEl.closest("[data-filter-scope]") || document;
+    const anchor = scope.querySelector("[data-scroll-anchor]") || listEl;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - this.config.scrollOffset;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
     });
   }
   // ─── Pagination setup ───────────────────────────────────────

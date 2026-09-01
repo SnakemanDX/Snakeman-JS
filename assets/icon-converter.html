@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SVG Icon Converter - snakemanUX</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #f5f5f5;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .panel h2 {
+        margin-bottom: 15px;
+        color: #333;
+        font-size: 18px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        resize: vertical;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+      }
+
+      .input-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #555;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #3b82f6;
+      }
+
+      button {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        margin-right: 10px;
+        margin-bottom: 10px;
+      }
+
+      button:hover {
+        background: #2563eb;
+      }
+
+      button.secondary {
+        background: #6b7280;
+      }
+
+      button.secondary:hover {
+        background: #4b5563;
+      }
+
+      .preview {
+        margin-top: 20px;
+        padding: 20px;
+        background: #f9f9f9;
+        border-radius: 4px;
+        border: 2px dashed #ddd;
+      }
+
+      .preview svg {
+        width: 48px;
+        height: 48px;
+        display: inline-block;
+        margin: 10px;
+        color: #333;
+      }
+
+      .instructions {
+        background: #eff6ff;
+        border-left: 4px solid #3b82f6;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+
+      .instructions h3 {
+        margin-bottom: 10px;
+        color: #1e40af;
+      }
+
+      .instructions ol {
+        margin-left: 20px;
+      }
+
+      .instructions li {
+        margin-bottom: 8px;
+        color: #1e3a8a;
+      }
+
+      .example {
+        background: #f3f4f6;
+        padding: 10px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        margin-top: 10px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>SVG Icon Converter</h1>
+    <p class="subtitle">Convert between SVG icons and snakemanUX symbol format</p>
+
+    <div class="instructions">
+      <h3>How to Use:</h3>
+      <ol>
+        <li>
+          <strong>SVG → Symbol:</strong> Paste your SVG icon code in the left panel, enter an icon name, and click
+          "Convert to Symbol"
+        </li>
+        <li>
+          <strong>Symbol → SVG:</strong> Paste a symbol element in the left panel and click "Convert to SVG" (icon name
+          will be extracted automatically)
+        </li>
+        <li>Copy the result and use as needed</li>
+      </ol>
+    </div>
+
+    <div class="container">
+      <div class="panel">
+        <h2>Input: SVG or Symbol</h2>
+        <div class="input-group">
+          <label for="iconName">Icon Name (without "icon-" prefix):</label>
+          <input type="text" id="iconName" placeholder="e.g., menu, user, settings" value="my-icon" />
+          <small style="color: #666; font-size: 12px; display: block; margin-top: 4px"
+            >(Auto-filled when converting from symbol)</small
+          >
+        </div>
+        <!-- htmlhint-disable -->
+        <textarea
+          id="inputSvg"
+          placeholder='Paste your SVG code or symbol here...
+
+SVG Example:
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+
+Symbol Example:
+<symbol id="icon-menu" viewBox="0 0 24 24">
+  <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2"/>
+</symbol>'
+          oninput="detectInputType()"></textarea>
+        <button type="button" id="convertBtn" onclick="convert()">Convert to Symbol</button>
+        <button type="button" class="secondary" onclick="clearInput()">Clear</button>
+      </div>
+
+      <div class="panel">
+        <h2>Output: <span id="outputLabel">Symbol Format</span></h2>
+        <textarea id="outputSvg" readonly placeholder="Converted output will appear here..."></textarea>
+        <button type="button" onclick="copyOutput()">Copy to Clipboard</button>
+        <button type="button" class="secondary" onclick="clearOutput()">Clear</button>
+        <div class="preview" id="preview">
+          <strong>Preview:</strong><br />
+          <span id="previewContent">Convert an icon to see preview</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px">
+      <h2>Quick Examples</h2>
+      <div style="margin-bottom: 10px">
+        <strong>SVG Examples:</strong>
+        <button type="button" onclick="loadExample('menu')">Menu Icon</button>
+        <button type="button" onclick="loadExample('heart')">Heart Icon</button>
+        <button type="button" onclick="loadExample('star')">Star Icon</button>
+        <button type="button" onclick="loadExample('download')">Download Icon</button>
+      </div>
+      <div>
+        <strong>Symbol Examples:</strong>
+        <button type="button" onclick="loadSymbolExample('menu')">Menu Symbol</button>
+        <button type="button" onclick="loadSymbolExample('heart')">Heart Symbol</button>
+      </div>
+    </div>
+
+    <script>
+      function detectInputType() {
+        const input = document.getElementById("inputSvg").value.trim();
+        const convertBtn = document.getElementById("convertBtn");
+        const outputLabel = document.getElementById("outputLabel");
+
+        if (!input) {
+          convertBtn.textContent = "Convert to Symbol";
+          outputLabel.textContent = "Symbol Format";
+          return;
+        }
+
+        // Check if input is a symbol
+        const isSymbol = /<symbol\s+[^>]*id\s*=/i.test(input) || input.trim().startsWith("<symbol");
+
+        if (isSymbol) {
+          convertBtn.textContent = "Convert to SVG";
+          outputLabel.textContent = "SVG Format";
+        } else {
+          convertBtn.textContent = "Convert to Symbol";
+          outputLabel.textContent = "Symbol Format";
+        }
+      }
+
+      function convert() {
+        const input = document.getElementById("inputSvg").value.trim();
+
+        if (!input) {
+          alert("Please paste an SVG icon or symbol first");
+          return;
+        }
+
+        // Check if input is a symbol
+        const isSymbol = /<symbol\s+[^>]*id\s*=/i.test(input) || input.trim().startsWith("<symbol");
+
+        if (isSymbol) {
+          convertSymbolToSvg();
+        } else {
+          convertSvgToSymbol();
+        }
+      }
+
+      function convertSvgToSymbol() {
+        const input = document.getElementById("inputSvg").value.trim();
+        const iconName = document.getElementById("iconName").value.trim() || "my-icon";
+
+        try {
+          // Parse the input SVG
+          const parser = new DOMParser();
+          const svgDoc = parser.parseFromString(input, "image/svg+xml");
+          const svgElement = svgDoc.querySelector("svg");
+
+          if (!svgElement) {
+            throw new Error("No SVG element found");
+          }
+
+          // Get viewBox (default to 0 0 24 24)
+          const viewBox = svgElement.getAttribute("viewBox") || "0 0 24 24";
+
+          // Get all paths and other elements
+          const paths = svgElement.querySelectorAll("path, circle, rect, line, polyline, polygon");
+
+          if (paths.length === 0) {
+            throw new Error("No path elements found in SVG");
+          }
+
+          // Build symbol content
+          let symbolContent = "";
+          paths.forEach((path) => {
+            const tagName = path.tagName;
+            let attrs = "";
+
+            // Copy relevant attributes
+            const attrsToCopy = ["d", "cx", "cy", "r", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points"];
+
+            attrsToCopy.forEach((attr) => {
+              if (path.hasAttribute(attr)) {
+                attrs += ` ${attr}="${path.getAttribute(attr)}"`;
+              }
+            });
+
+            // Always add stroke and fill for consistency
+            const stroke = path.getAttribute("stroke") || "currentColor";
+            const strokeWidth = path.getAttribute("stroke-width") || "2";
+            const fill = path.getAttribute("fill") || "none";
+            const strokeLinecap = path.getAttribute("stroke-linecap") || "round";
+            const strokeLinejoin = path.getAttribute("stroke-linejoin") || "round";
+
+            symbolContent += `    <${tagName}${attrs} stroke="${stroke}" stroke-width="${strokeWidth}" fill="${fill}" stroke-linecap="${strokeLinecap}" stroke-linejoin="${strokeLinejoin}"/>\n`;
+          });
+
+          // Build final symbol
+          const symbol = `<symbol id="icon-${iconName}" viewBox="${viewBox}">\n${symbolContent}</symbol>`;
+
+          document.getElementById("outputSvg").value = symbol;
+
+          // Show preview
+          const previewSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" style="width: 48px; height: 48px; color: #333;">${svgElement.innerHTML}</svg>`;
+          document.getElementById("previewContent").innerHTML = previewSvg;
+        } catch (error) {
+          alert("Error converting SVG: " + error.message);
+          console.error(error);
+        }
+      }
+
+      function convertSymbolToSvg() {
+        const input = document.getElementById("inputSvg").value.trim();
+
+        try {
+          // Parse the input symbol
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(input, "image/svg+xml");
+          const symbolElement = doc.querySelector("symbol");
+
+          if (!symbolElement) {
+            throw new Error("No symbol element found");
+          }
+
+          // Extract icon name from id attribute
+          const id = symbolElement.getAttribute("id") || "";
+          const iconName = id.replace(/^icon-/, "") || "my-icon";
+          document.getElementById("iconName").value = iconName;
+
+          // Get viewBox
+          const viewBox = symbolElement.getAttribute("viewBox") || "0 0 24 24";
+
+          // Get all child elements
+          const children = Array.from(symbolElement.children);
+
+          if (children.length === 0) {
+            throw new Error("No elements found in symbol");
+          }
+
+          // Build SVG content from symbol children
+          let svgContent = "";
+          children.forEach((child) => {
+            // Clone the element and get its outer HTML
+            const clone = child.cloneNode(true);
+            svgContent += clone.outerHTML + "\n  ";
+          });
+
+          // Build final SVG
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="${viewBox}" stroke="currentColor">\n  ${svgContent.trim()}\n</svg>`;
+
+          document.getElementById("outputSvg").value = svg;
+
+          // Show preview
+          const previewSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" style="width: 48px; height: 48px; color: #333;">${symbolElement.innerHTML}</svg>`;
+          document.getElementById("previewContent").innerHTML = previewSvg;
+        } catch (error) {
+          alert("Error converting symbol: " + error.message);
+          console.error(error);
+        }
+      }
+
+      function copyOutput() {
+        const output = document.getElementById("outputSvg");
+        output.select();
+        document.execCommand("copy");
+        alert("Copied to clipboard!");
+      }
+
+      function clearInput() {
+        document.getElementById("inputSvg").value = "";
+        document.getElementById("iconName").value = "my-icon";
+        detectInputType();
+      }
+
+      function clearOutput() {
+        document.getElementById("outputSvg").value = "";
+        document.getElementById("previewContent").textContent = "Convert an icon to see preview";
+      }
+
+      function loadExample(type) {
+        const examples = {
+          menu: {
+            name: "menu",
+            svg: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+</svg>`,
+          },
+          heart: {
+            name: "heart",
+            svg: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+</svg>`,
+          },
+          star: {
+            name: "star",
+            svg: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+</svg>`,
+          },
+          download: {
+            name: "download",
+            svg: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+</svg>`,
+          },
+        };
+
+        const example = examples[type];
+        if (example) {
+          document.getElementById("iconName").value = example.name;
+          document.getElementById("inputSvg").value = example.svg;
+          detectInputType();
+          convert();
+        }
+      }
+
+      function loadSymbolExample(type) {
+        const symbolExamples = {
+          menu: `<symbol id="icon-menu" viewBox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</symbol>`,
+          heart: `<symbol id="icon-heart" viewBox="0 0 24 24">
+    <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</symbol>`,
+        };
+
+        const symbol = symbolExamples[type];
+        if (symbol) {
+          document.getElementById("inputSvg").value = symbol;
+          detectInputType();
+          convert();
+        }
+      }
+
+      // Initialize on page load
+      window.addEventListener("DOMContentLoaded", () => {
+        detectInputType();
+      });
+    </script>
+  </body>
+</html>
