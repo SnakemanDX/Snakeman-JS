@@ -2,8 +2,8 @@
 // Copy-to-clipboard. Ported from global-behaviors.js — contract unchanged.
 //
 // USAGE
-//   <button data-copy="npm i snakeman-ux" data-copy-feedback="Copied!">
-//     npm i snakeman-ux
+//   <button data-copy="npm i snakeman-js" data-copy-feedback="Copied!">
+//     npm i snakeman-js
 //   </button>
 //
 // On success the trigger's content swaps to the feedback text for 1.5s and

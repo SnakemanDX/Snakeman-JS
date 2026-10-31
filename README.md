@@ -1,9 +1,9 @@
-# Snakeman-UX (SDX)
+# Snakeman-JS (SDX)
 
 Declarative Supabase + Webflow attribute layer. Finsweet-shape API, but with the backend you actually own.
 
 > **Unification status (July 2026):** this repo is the merge target for the
-> Snakeman-UX unification — see [SCOPE.md](SCOPE.md). Phase 1 is done: the
+> Snakeman-JS unification — see [SCOPE.md](SCOPE.md). Phase 1 is done: the
 > canonical global is now `window.SDX` (`window.SupaBind` stays as an alias of
 > the same object), frontend-only modules answer to `data-sdx-*` with all
 > legacy spellings aliased, and the work repo's icon / mask / tabs / hscroll /
@@ -12,7 +12,7 @@ Declarative Supabase + Webflow attribute layer. Finsweet-shape API, but with the
 
 ```html
 <!-- marketing page: drop a script in <head>, use attributes -->
-<script src="https://your-cdn/snakeman-ux.iife.min.js" defer></script>
+<script src="https://your-cdn/snakeman-js.iife.min.js" defer></script>
 
 <form data-supa-form data-supa-endpoint="contact">
   <input name="email" type="email" required>
@@ -44,7 +44,7 @@ The pitch:
 - **Attribute-driven for marketing pages** — drop `data-supa-list` on a container, point it at an endpoint, get a bound list. No per-page scripts.
 - **Auto-init for CMS content** — `MutationObserver` re-wires anything Webflow injects after page load.
 - **Module exports for admin pages** — `import { apiGet, supaForm }` for the pages where you actually write JS.
-- **Two outputs, one source** — `dist/snakeman-ux.iife.min.js` (sitewide) and `dist/snakeman-ux.esm.js` (named imports) build from the same modules.
+- **Two outputs, one source** — `dist/snakeman-js.iife.min.js` (sitewide) and `dist/snakeman-js.esm.js` (named imports) build from the same modules.
 - **Idempotent init** — every module uses a `data-supa-init` sentinel so the MutationObserver re-run is free.
 
 ---
@@ -52,7 +52,7 @@ The pitch:
 ## Install (development)
 
 ```bash
-cd Snakeman-UX
+cd Snakeman-JS
 npm install
 npm run build       # one-shot
 npm run dev         # watch mode
@@ -62,8 +62,8 @@ Outputs land in `dist/`. Three bundle families come out of one source tree:
 
 | Output | Format | When to use |
 |---|---|---|
-| `dist/snakeman-ux.iife.min.js` | sitewide IIFE | One `<script>` in `<head>`, every module available via `data-*` attributes. The umbrella bundle the Snakeman-UX one-URL distribution embeds. |
-| `dist/snakeman-ux.esm.js` | named exports | `import { apiGet, initShield } from 'supa-bind'` — for admin pages where you author JS directly. No auto-boot. |
+| `dist/snakeman-js.iife.min.js` | sitewide IIFE | One `<script>` in `<head>`, every module available via `data-*` attributes. The umbrella bundle the Snakeman-JS one-URL distribution embeds. |
+| `dist/snakeman-js.esm.js` | named exports | `import { apiGet, initShield } from 'supa-bind'` — for admin pages where you author JS directly. No auto-boot. |
 | `dist/modules/supa-<name>.iife.min.js` | per-module IIFE | Drop one feature on a page that doesn't need the rest. Same `window.SupaBind.*` API as the all-in-one, just smaller. |
 
 ### Per-module standalones
@@ -98,7 +98,7 @@ In Webflow: **Project Settings → Custom Code → Head**
     debug: false
   };
 </script>
-<script src="https://your-cdn/snakeman-ux.iife.min.js" defer></script>
+<script src="https://your-cdn/snakeman-js.iife.min.js" defer></script>
 ```
 
 ---

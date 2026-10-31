@@ -4,6 +4,11 @@ All notable changes to Snakeman-UX. Format follows [Keep a Changelog](https://ke
 versioning follows [SemVer](https://semver.org) (pre-1.0: minor bumps may include breaking changes,
 though the alias layer means there have been none yet).
 
+## [Unreleased]
+
+### Changed
+- **Renamed to Snakeman-JS** (2026-10-30): the library is a JavaScript library, not a UX tool, and the Snakeman-UX name now belongs to the design workbench and browser inspector. Package `snakeman-js`, dist `snakeman-js.iife.min.js` and `snakeman-js.esm.js`, log prefix `[snakeman-js]`. The `SDX` global, `data-sdx-*` attributes, and module file names are unchanged.
+
 ## [0.7.0] — 2026-08-26
 
 ### Added — the supa lane is complete (Phase 5)

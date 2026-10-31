@@ -1,7 +1,7 @@
 // esbuild.config.js
 // Three output families from one source tree:
-//   dist/snakeman-ux.iife.min.js          — sitewide all-in-one IIFE
-//   dist/snakeman-ux.esm.js               — named exports for per-page imports
+//   dist/snakeman-js.iife.min.js          — sitewide all-in-one IIFE
+//   dist/snakeman-js.esm.js               — named exports for per-page imports
 //   dist/modules/<name>.iife.min.js     — standalone IIFE per module (the
 //                                          expansion-pack flavor — drop one
 //                                          script for one feature)
@@ -96,7 +96,7 @@ const builds = [
   {
     ...shared,
     entryPoints: ['src/flavors/iife.js'],
-    outfile: 'dist/snakeman-ux.iife.min.js',
+    outfile: 'dist/snakeman-js.iife.min.js',
     format: 'iife',
     minify: true,
     sourcemap: true,
@@ -105,7 +105,7 @@ const builds = [
   {
     ...shared,
     entryPoints: ['src/flavors/esm.js'],
-    outfile: 'dist/snakeman-ux.esm.js',
+    outfile: 'dist/snakeman-js.esm.js',
     format: 'esm',
   },
   // Standalone IIFE per module
@@ -122,8 +122,8 @@ const builds = [
 if (watch) {
   const ctxs = await Promise.all(builds.map(b => esbuild.context(b)));
   await Promise.all(ctxs.map(c => c.watch()));
-  console.log(`[snakeman-ux] watching ${builds.length} bundles…`);
+  console.log(`[snakeman-js] watching ${builds.length} bundles…`);
 } else {
   await Promise.all(builds.map(b => esbuild.build(b)));
-  console.log(`[snakeman-ux] built ${builds.length} bundles`);
+  console.log(`[snakeman-js] built ${builds.length} bundles`);
 }

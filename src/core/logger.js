@@ -1,10 +1,10 @@
 // core/logger.js
 // Debug-flag-aware logger. debug() is silent unless window.__CFG.debug is true.
-// warn/error always pass through. Prefixes everything with [snakeman-ux].
+// warn/error always pass through. Prefixes everything with [snakeman-js].
 
 import { getDebug } from './config.js';
 
-const PREFIX = '[snakeman-ux]';
+const PREFIX = '[snakeman-js]';
 
 export const logger = {
   debug(...args) {

@@ -1,7 +1,7 @@
-# Snakeman-UX — Unified Scope & Module Catalog
+# Snakeman-JS — Unified Scope & Module Catalog
 
-> **Status:** working scope doc, July 2026. NAME RESOLVED 2026-07-13: **Snakeman-UX**,
-> repo moved to `D:ProgrammingSnakeman-UX`, package/dist renamed `snakeman-ux`.
+> **Status:** working scope doc, July 2026. NAME RESOLVED 2026-07-13: **Snakeman-JS**,
+> repo moved to `D:ProgrammingSnakeman-JS`, package/dist renamed `snakeman-js`.
 > Prefix decision made 2026-07-13:
 > **`data-sdx-*`** for frontend modules, `window.SDX` as the canonical global (the work
 > repo's existing namespace). This is the merge plan for the "final push":
@@ -43,7 +43,7 @@ Proposal (final product name still open — see §9):
 
 | Thing | Canonical | Migration aliases kept until 1.0 |
 |---|---|---|
-| Library / package | `snakeman-ux` (SDX) | `supa-bind` stays as the npm/dist name until rename ships |
+| Library / package | `snakeman-js` (SDX) | `supa-bind` stays as the npm/dist name until rename ships |
 | Frontend-only attributes | `data-sdx-*` | `data-supa-validate`, `data-mask`, `data-tabs-sync`, `data-modal-open`, … (see §6) |
 | Backend-flavored attributes | `data-supa-*` (unchanged) | — |
 | Global | `window.SDX` (work repo's existing namespace — its API surface grows, nothing breaks) | `window.SupaBind`, `window.MTek` as thin aliases |
@@ -70,7 +70,7 @@ shipped catalog is majority-frontend on day one.
 | # | Codebase | Where | State | What it contributes |
 |---|---|---|---|---|
 | 1 | **supa-bind** | `supa-bind/` (this repo) | ✅ editable, the merge target | Best core (named registry + selector-scoped MutationObserver + idempotent init), 7 shipped modules, per-module standalone builds, examples/, preflight edge function |
-| 2 | **snakeman-ux** (work) | `I:\Webflow Scripts\frontend\snakeman-ux` | 🔒 reference-only — port, never edit | The TS list engine (`src/lib/` + `src/list/`, ~3,600 lines: hook pipeline, url-sync, filter/sort/pagination elements, CSV export, client+server modes), plus icons, imask, tabs-url-sync, hscroll, select-placeholder, the bigger attribution fork |
+| 2 | **snakeman-js** (work) | `I:\Webflow Scripts\frontend\snakeman-js` | 🔒 reference-only — port, never edit | The TS list engine (`src/lib/` + `src/list/`, ~3,600 lines: hook pipeline, url-sync, filter/sort/pagination elements, CSV export, client+server modes), plus icons, imask, tabs-url-sync, hscroll, select-placeholder, the bigger attribution fork |
 | 3 | **M-Tek global-behaviors.js** | repo root, 1,821 lines | ✅ editable, live on M-Tek demo pages | Component behaviors already written: modal (native dialog + focus restore), toast (variants/position/duration), cmdk palette, copy-to-clipboard, drawer, popover, tabs (+autoplay), accordion, carousel, date picker (single/range), OTP input, number stepper, combobox — currently one IIFE, needs modularizing |
 | 4 | **js-templates/** | repo root | 📦 empty scaffold (subfolders have no files) | Retire. Mine its README/EXAMPLES for docs-site prose, then delete |
 
@@ -227,7 +227,7 @@ attributes co-exist:
   [data-supa-validate]`). Old spelling logs a one-time deprecation notice in debug mode.
 - `window.SupaBind`, `window.MTek`, `setLoadingState`, `showMessage`
   survive as thin aliases until 1.0. (`window.SDX` is canonical, not an alias.)
-- **Work site path:** swap the `snakeman-ux.v1.x` script URL for the unified bundle.
+- **Work site path:** swap the `snakeman-js.v1.x` script URL for the unified bundle.
   Markup untouched — `data-mask`, `data-icon`, `data-tabs-sync`, `data-hscroll`,
   legacy `data-supa-list`/`data-supa-mode` all alias into the new modules.
 - **M-Tek demo pages path:** swap `global-behaviors.js` for the unified bundle once
@@ -245,9 +245,9 @@ verified against a MutationObserver churn test · events documented · behavior 
 `__CFG`/backend defined (works or degrades silently, never throws).
 
 ### Phase 0 — decisions (blocks everything)
-- [x] Final product name: **Snakeman-UX** (2026-07-13). CDN scheme (2026-08-26): push to
+- [x] Final product name: **Snakeman-JS** (2026-07-13). CDN scheme (2026-08-26): push to
       GitHub → jsDelivr serves tagged builds free:
-      `https://cdn.jsdelivr.net/gh/<user>/snakeman-ux@v0.7.0/dist/snakeman-ux.iife.min.js`
+      `https://cdn.jsdelivr.net/gh/<user>/snakeman-js@v0.7.0/dist/snakeman-js.iife.min.js`
       (per-module standalones under `/dist/modules/`). Docs deploy via GitHub Pages from `docs/`.
 - [x] TS policy: new & ported code in TS, shipped JS modules stay JS until touched;
       esbuild bundles the mix natively (work repo already proves it)
@@ -430,7 +430,7 @@ value-aware: only stamps from the real global-behaviors.js are foreign. Dual-loa
 coexistence re-verified both directions.
 
 ### 1.0 criteria
-- [x] Docs site (2026-08-26): `docs/` — landing + module registry. Identity: Snakeman-UX
+- [x] Docs site (2026-08-26): `docs/` — landing + module registry. Identity: Snakeman-JS
       as a Millennium Dream Corp product (deadpan-megacorp DNA per the MDC design brief:
       charcoal, mono designations, building-directory motif; venom green as SDX's own
       rationed accent, gold reserved for the MDC seal). The registry DOGFOODS the
@@ -450,7 +450,7 @@ coexistence re-verified both directions.
 - [x] Retired (2026-08-26): root `filter.js`, `cmsSort.js`, empty `js-templates/` →
       `M-Tek Framework/Ref/retired-2026-08-pre-snakeman/`. All M-Tek pages except
       data.html (intentional dual-load coexistence proof) now load
-      `vendor/snakeman-ux.iife.min.js`; global-behaviors.js stays shippable per the
+      `vendor/snakeman-js.iife.min.js`; global-behaviors.js stays shippable per the
       Phase 3 decision. Original line follows:
 - [x] ~~Retire~~: `js-templates/` (mine README first), legacy JS supa-list family (work),
       root `filter.js`/`cmsSort.js` (superseded), global-behaviors.js as source
@@ -461,8 +461,8 @@ coexistence re-verified both directions.
 
 | Output | Use |
 |---|---|
-| `dist/snakeman-ux.iife.min.js` | one URL sitewide — everything |
-| `dist/snakeman-ux.esm.js` | named imports for admin pages |
+| `dist/snakeman-js.iife.min.js` | one URL sitewide — everything |
+| `dist/snakeman-js.esm.js` | named imports for admin pages |
 | `dist/modules/sdx-<name>.iife.min.js` | cherry-pick one feature |
 | `dist/modules/components.iife.min.js` | Lane B bundle — the M-Tek behavior layer (replaces global-behaviors.js) |
 
@@ -472,7 +472,7 @@ All standalones share the `window.SDX` namespace and compose on one page.
 
 ## 9. Open decisions
 
-1. ~~The name~~ **RESOLVED (2026-07-13): Snakeman-UX** — package `snakeman-ux`, repo `D:ProgrammingSnakeman-UX`; "supa-bind" lives on as the backend lane's name. Was: blocks CDN paths,
+1. ~~The name~~ **RESOLVED (2026-07-13): Snakeman-JS** — package `snakeman-js`, repo `D:ProgrammingSnakeman-JS`; "supa-bind" lives on as the backend lane's name. Was: blocks CDN paths,
    npm name, docs domain. (The two-prefix scheme works under any of them.)
 2. Does **sdx-time-gate** stay standalone or fold into sdx-shield? (Lean: keep standalone —
    it's the "I just want the cheap thing" entry point.)

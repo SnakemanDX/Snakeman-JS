@@ -75,7 +75,7 @@ function checkConfig() {
 }
 
 // src/core/logger.js
-var PREFIX = "[snakeman-ux]";
+var PREFIX = "[snakeman-js]";
 var logger = {
   debug(...args) {
     if (safeGetDebug()) console.log(PREFIX, ...args);
@@ -243,7 +243,7 @@ function initAll(root) {
     try {
       init(root);
     } catch (err) {
-      logger.warn(`[snakeman-ux] ${name} init failed`, err);
+      logger.warn(`[snakeman-js] ${name} init failed`, err);
     }
   });
 }
@@ -252,7 +252,7 @@ function startAutoReinit() {
   started = true;
   const allSelectors = modules.flatMap((m) => m.selectors).filter(Boolean).join(",");
   if (!allSelectors) {
-    logger.debug("[snakeman-ux] no selectors registered, skipping MutationObserver");
+    logger.debug("[snakeman-js] no selectors registered, skipping MutationObserver");
     return;
   }
   const target = document.body || document.documentElement;
@@ -272,7 +272,7 @@ function startAutoReinit() {
     if (!shouldRerun) return;
     clearTimeout(pendingRerun);
     pendingRerun = setTimeout(() => {
-      logger.debug("[snakeman-ux] DOM mutation detected \u2014 re-running init");
+      logger.debug("[snakeman-js] DOM mutation detected \u2014 re-running init");
       initAll();
     }, 150);
   });
@@ -347,7 +347,7 @@ var Emitter = class {
       try {
         fn(value);
       } catch (err) {
-        console.warn(`[snakeman-ux] Event handler error for "${String(event)}":`, err);
+        console.warn(`[snakeman-js] Event handler error for "${String(event)}":`, err);
       }
     }
   }
@@ -381,7 +381,7 @@ var Ref = class {
       try {
         sub(this._value);
       } catch (err) {
-        console.warn("[snakeman-ux] Ref subscriber error:", err);
+        console.warn("[snakeman-js] Ref subscriber error:", err);
       }
     }
   }

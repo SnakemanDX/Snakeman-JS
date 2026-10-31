@@ -36,7 +36,7 @@ export function initAll(root) {
     try {
       init(root);
     } catch (err) {
-      logger.warn(`[snakeman-ux] ${name} init failed`, err);
+      logger.warn(`[snakeman-js] ${name} init failed`, err);
     }
   });
 }
@@ -57,7 +57,7 @@ export function startAutoReinit() {
     .join(',');
 
   if (!allSelectors) {
-    logger.debug('[snakeman-ux] no selectors registered, skipping MutationObserver');
+    logger.debug('[snakeman-js] no selectors registered, skipping MutationObserver');
     return;
   }
 
@@ -83,7 +83,7 @@ export function startAutoReinit() {
 
     clearTimeout(pendingRerun);
     pendingRerun = setTimeout(() => {
-      logger.debug('[snakeman-ux] DOM mutation detected — re-running init');
+      logger.debug('[snakeman-js] DOM mutation detected — re-running init');
       initAll();
     }, 150);
   });

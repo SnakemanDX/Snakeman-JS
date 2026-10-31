@@ -176,7 +176,7 @@
     "trigger": "data-copy",
     "star": false,
     "summary": "Copies the attribute value and swaps the trigger to feedback text for 1.5 seconds.",
-    "snippet": "<button data-copy=\"npm i snakeman-ux\" data-copy-feedback=\"Copied.\">npm i snakeman-ux</button>",
+    "snippet": "<button data-copy=\"npm i snakeman-js\" data-copy-feedback=\"Copied.\">npm i snakeman-js</button>",
     "id": "C-03"
   },
   {

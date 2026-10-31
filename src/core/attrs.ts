@@ -4,7 +4,7 @@
 // Canonical prefix is `data-sdx-`. Legacy spellings stay working:
 //   • `data-supa-<suffix>`  — pre-unification supa-bind attributes
 //   • `data-<suffix>`       — bare attributes inherited from the work-repo
-//                             snakeman-ux modules (data-mask, data-icon, …),
+//                             snakeman-js modules (data-mask, data-icon, …),
 //                             only honored when a module opts in via {bare:true}
 //
 // Also owns the init-sentinel convention. Sentinels are PER MODULE

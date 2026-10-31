@@ -40,7 +40,7 @@ export class Emitter<Events extends { [K in keyof Events]: Events[K] }> {
       try {
         (fn as Listener<Events[K]>)(value);
       } catch (err) {
-        console.warn(`[snakeman-ux] Event handler error for "${String(event)}":`, err);
+        console.warn(`[snakeman-js] Event handler error for "${String(event)}":`, err);
       }
     }
   }
@@ -89,7 +89,7 @@ export class Ref<T> {
       try {
         sub(this._value);
       } catch (err) {
-        console.warn("[snakeman-ux] Ref subscriber error:", err);
+        console.warn("[snakeman-js] Ref subscriber error:", err);
       }
     }
   }
