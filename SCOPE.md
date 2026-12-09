@@ -247,7 +247,7 @@ verified against a MutationObserver churn test · events documented · behavior 
 ### Phase 0 — decisions (blocks everything)
 - [x] Final product name: **Snakeman-JS** (2026-07-13). CDN scheme (2026-08-26): push to
       GitHub → jsDelivr serves tagged builds free:
-      `https://cdn.jsdelivr.net/gh/<user>/snakeman-js@v0.7.0/dist/snakeman-js.iife.min.js`
+      `https://cdn.jsdelivr.net/gh/SnakemanDX/Snakeman-JS@v0.7.0/dist/snakeman-js.iife.min.js`
       (per-module standalones under `/dist/modules/`). Docs deploy via GitHub Pages from `docs/`.
 - [x] TS policy: new & ported code in TS, shipped JS modules stay JS until touched;
       esbuild bundles the mix natively (work repo already proves it)
