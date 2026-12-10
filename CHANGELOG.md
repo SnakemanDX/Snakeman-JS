@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Snakeman-UX. Format follows [Keep a Changelog](https://keepachangelog.com);
+All notable changes to Snakeman-JS. Format follows [Keep a Changelog](https://keepachangelog.com);
 versioning follows [SemVer](https://semver.org) (pre-1.0: minor bumps may include breaking changes,
 though the alias layer means there have been none yet).
 
